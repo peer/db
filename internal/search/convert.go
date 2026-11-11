@@ -3354,7 +3354,7 @@ func (c *Converter) addInverseClaims(ctx context.Context, doc *document.D, inver
 // property. The copies are ordinary sub-claims, so the single conversion indexes them exactly like the
 // reference claim's own sub-claims, with no embedding-specific conversion. It should run before addInverseClaims
 // so it walks only the document's own references, not the synthetic inverse ones (an optimization, because
-// we do not have a way to specficy for synthetic inverse claims what, if anything, to embed).
+// we do not have a way to specify for synthetic inverse claims what, if anything, to embed).
 func (c *Converter) addEmbeddedClaims(ctx context.Context, doc *document.D) errors.E {
 	tasks, errE := c.collectEmbedTasks(doc)
 	if errE != nil {

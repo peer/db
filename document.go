@@ -547,8 +547,8 @@ func (s *Service) DocumentCreatePostAPI(w http.ResponseWriter, req *http.Request
 			// Attempt to discard the session to cleanup.
 			_ = site.Base.EndEditDocument(systemCtx, session, true)
 			// TODO: Support mapping errors to 500 Internal Server Error.
-			//       Currently RequestedClaimsChanges returns only errors which should b mapped to 400 Bad Request, but non-default implementations
-			//       might return other errors (like transient errors) which should te mapped to 500 Internal Server Error or even something else.
+			//       Currently RequestedClaimsChanges returns only errors which should be mapped to 400 Bad Request, but non-default implementations
+			//       might return other errors (like transient errors) which should be mapped to 500 Internal Server Error or even something else.
 			s.BadRequestWithError(w, req, errE)
 			return
 		}
