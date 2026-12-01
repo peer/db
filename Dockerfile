@@ -28,12 +28,11 @@ WORKDIR /src/peerdb
 ARG BUILD_TIMESTAMP
 ARG VERSION
 ARG PEERDB_BUILD_FLAGS
-ARG GOEXPERIMENT
 # We run make with "-o dist" which prevents dist from being build here as it was done
 # in the node-build stage and we cannot (missing node, etc.) and do not want to build
 # it again, but it might have file timestamps which would otherwise trigger a build.
 RUN \
-  VERSION=$VERSION BUILD_TIMESTAMP=$BUILD_TIMESTAMP PEERDB_BUILD_FLAGS="$PEERDB_BUILD_FLAGS" GOEXPERIMENT="$GOEXPERIMENT" make -o dist build-static && \
+  VERSION=$VERSION BUILD_TIMESTAMP=$BUILD_TIMESTAMP PEERDB_BUILD_FLAGS="$PEERDB_BUILD_FLAGS" make -o dist build-static && \
   mv peerdb /go/bin/peerdb
 
 FROM alpine:3.24 AS debug
