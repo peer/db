@@ -45,19 +45,18 @@ const SPECIES_ROLE = "researcher"
 // is one the application has a view for and the test does not depend on a title.
 const LINKED_DOCUMENT_ID = await documentIdOf("PLANET", "G1_HOLLIS_III")
 
-// The addresses the link form is given. The first two are taken, the third is refused: the schemes a
-// link may use are an allowlist which the editor shares with the backend, and a scheme which runs code
-// is not on it. The contact scheme is taken for the address of a link and refused for the source of a
-// quotation, which is the one place the two lists differ.
+// The addresses the link form is given. The first two are accepted, the third is refused: the schemes a link may use are an allowlist which the
+// editor shares with the backend, and a scheme which runs code is not on it. The contact scheme is accepted for the address of a link and refused
+// for the source of a quotation, which is the one place the two lists differ.
 const EXTERNAL_URL = "https://anchor.ccx.example/notes/html-keyboard"
 const CONTACT_URL = "tel:+38612345678"
 const REFUSED_URL = "javascript:alert(1)"
 const QUOTE_SOURCE_URL = "https://anchor.ccx.example/sources/tide-table"
 const QUOTE_SOURCE_REFUSED_URL = "mailto:archive@anchor.ccx.example"
 
-// A value set on the window before an internal link is clicked. A page which is loaded again gets a
-// fresh window and loses it, while a route the application takes on its own leaves it in place, which
-// is how a link the application routed is told from one which reloaded the page.
+// A value set on the window before an internal link is clicked. Loading the page again creates a fresh window without the value, while
+// navigation which the application routes itself leaves the value in place. This is how a link the application routed is told apart from one
+// which reloaded the page.
 const ROUTING_MARKER = "peerdbHtmlKeyboardMarker"
 
 // The toolbar buttons which are enabled with the cursor at the start of an empty note, in the order the
@@ -136,7 +135,7 @@ async function expectEditorHtml(page: Page, expected: string, message: string): 
   await expectHtmlEditorValue(notesSlot(page), expected, message)
 }
 
-// The form at the bottom of the editor which takes the address of a link or the source of a quotation.
+// The form at the bottom of the editor where the address of a link or the source of a quotation is entered.
 function linkForm(page: Page): Locator {
   return notesSlot(page).locator(".pd-inputhtml-form-link")
 }
@@ -241,7 +240,7 @@ async function selectNextLine(page: Page, text: string): Promise<void> {
 
 // Creates a species with the given name and opens it for editing, which is where every test here starts.
 // Nothing is checkpointed on the way: what these tests are about is the editor of the saved document,
-// and each of them takes its own screenshots of it.
+// and each of them captures its own screenshots of it.
 async function createSpeciesAndEdit(page: Page, name: string): Promise<void> {
   await createNamed(page, SPECIES_CLASS, `${NAME_PREFIX} ${name}`)
 
@@ -388,7 +387,7 @@ test.describe("PeerDB HTML Editor Keyboard Flows", () => {
     expect(await tabbableButton(page), "the toolbar of an untouched editor offers its first enabled button as its tab stop").toBe(ENABLED_BUTTONS[0])
 
     await toolbarButton(page, ENABLED_BUTTONS[0]).focus()
-    expect(await focusedButton(page), "the first enabled button takes focus").toBe(ENABLED_BUTTONS[0])
+    expect(await focusedButton(page), "the first enabled button receives focus").toBe(ENABLED_BUTTONS[0])
     await checkpointElement(page, toolbar(page), "htmlkeyboard-roving-first-button")
 
     // The arrow keys step through the enabled buttons, and the tab stop follows focus so that only one
@@ -494,7 +493,7 @@ test.describe("PeerDB HTML Editor Keyboard Flows", () => {
     const notes = notesSlot(page)
     await content.click()
 
-    // A heading takes the block the cursor is in, so it is typed first and turned into one afterwards.
+    // The heading button converts the block the cursor is in, so the text is typed first and converted into a heading afterwards.
     await page.keyboard.type("A third level heading")
     await toolbarButton(page, "heading3").click()
     await expectEditorHtml(page, "<h3>A third level heading</h3>", "the heading button turns the block into a heading")
@@ -567,7 +566,7 @@ test.describe("PeerDB HTML Editor Keyboard Flows", () => {
     console.log("Successfully built a note of 6 blocks with the heading, list, indent, outdent, code, line break and rule buttons of the toolbar.")
   })
 
-  test("Test the quote button and the source it takes", async ({ context }) => {
+  test("Test the quote button and the sources it accepts", async ({ context }) => {
     const page = await context.newPage()
 
     await signIn(page, [SPECIES_ROLE])
@@ -581,10 +580,9 @@ test.describe("PeerDB HTML Editor Keyboard Flows", () => {
     await expectEditorHtml(page, "<blockquote><p>The table was read back twice.</p></blockquote>", "the quote button turns the block into a quotation")
     await expect(toolbarButton(page, "blockquote"), "the quote button shows the block it made").toHaveAttribute("aria-pressed", "true")
 
-    // A quotation is asked where it was quoted from, which is a second address the editor takes, in the
-    // same form as the address of a link.
+    // The editor asks for the source of a quotation, a second address which is entered in the same form as the address of a link.
     const form = linkForm(page)
-    await expect(form, "the form which takes the source of the quotation").toBeVisible()
+    await expect(form, "the form where the source of the quotation is entered").toBeVisible()
     const input = form.locator(".pd-inputhtml-input-link .pd-inputlink-input")
     await expect(input, "the address input of the source form").toBeVisible()
     await checkpointElement(page, notes, "htmlkeyboard-quote-form")
@@ -613,7 +611,7 @@ test.describe("PeerDB HTML Editor Keyboard Flows", () => {
     console.log("Successfully quoted 1 block, had 1 source refused for its scheme, and saved the quotation with the source which was accepted.")
   })
 
-  test("Test the link button and the addresses it takes", async ({ context }) => {
+  test("Test the link button and the addresses it accepts", async ({ context }) => {
     const page = await context.newPage()
 
     await signIn(page, [SPECIES_ROLE])
@@ -642,10 +640,10 @@ test.describe("PeerDB HTML Editor Keyboard Flows", () => {
     await page.keyboard.press("Control+Home")
     await selectLine(page, "An outside page")
     await toolbarButton(page, "link").click()
-    await expect(form, "the form which takes the address of the link").toBeVisible()
+    await expect(form, "the form where the address of the link is entered").toBeVisible()
     await expect(input, "the address input of the link form").toBeVisible()
-    // The two screenshots taken while the form is open are of the toolbar the form sits in rather than of
-    // the whole field: opening the form takes focus off the editable area, and how much of the selection
+    // The two screenshots captured while the form is open are of the toolbar the form sits in rather than of
+    // the whole field: opening the form moves focus out of the editable area, and how much of the selection
     // the browser keeps painting in an editable area which no longer holds focus is not the same from one
     // run to the next.
     await checkpointElement(page, bottomToolbar(page), "htmlkeyboard-link-form")
@@ -680,7 +678,7 @@ test.describe("PeerDB HTML Editor Keyboard Flows", () => {
     await expect(internalLink, "the class of the link to a document of this site").toHaveClass(/pd-link-internal/)
     await expect(internalLink, "the link to a document of this site is one the application routes").not.toHaveClass(/pd-link-internal-noview/)
 
-    // A contact scheme is taken for the address of a link, and it is neither of this site nor a page, so
+    // A contact scheme is accepted for the address of a link, and it is neither of this site nor a page, so
     // it is left unmarked.
     await selectNextLine(page, "The station")
     await toolbarButton(page, "link").click()
