@@ -24,16 +24,6 @@
       "decision": "ignore",
       "madeAt": 1796092621048,
       "reason": "escapeParameter is false in src/i18n.ts; vue-i18n is pinned to 11.1.12 because of https://github.com/intlify/vue-i18n/issues/2335"
-    },
-    "1244623|nyc>glob>minimatch": {
-      "decision": "ignore",
-      "madeAt": 1796093266203,
-      "reason": "glob patterns come from the project's own .nycrc.json and vite.config.ts, not from attackers; no fixed minimatch 10.x (https://github.com/isaacs/minimatch/issues/333); waiting for https://github.com/istanbuljs/test-exclude/pull/79 and nyc to move to glob 14"
-    },
-    "1244623|vite-plugin-istanbul>test-exclude>glob>minimatch": {
-      "decision": "ignore",
-      "madeAt": 1796093266203,
-      "reason": "glob patterns come from the project's own .nycrc.json and vite.config.ts, not from attackers; no fixed minimatch 10.x (https://github.com/isaacs/minimatch/issues/333); waiting for https://github.com/istanbuljs/test-exclude/pull/79 and nyc to move to glob 14"
     }
   },
   "rules": {},
