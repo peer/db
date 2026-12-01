@@ -49,6 +49,7 @@ codeclimate.json
 /test-results
 /a11y-report
 /.nyc_output
+/artifacts*
 
 # Data
 /.cache
