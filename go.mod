@@ -15,7 +15,7 @@ require (
 	github.com/elastic/elastic-transport-go/v8 v8.11.0
 	github.com/elastic/go-elasticsearch/v9 v9.5.2
 	github.com/foolin/pagser v0.1.6
-	github.com/gabriel-vasile/mimetype v1.4.15
+	github.com/gabriel-vasile/mimetype v1.4.16
 	github.com/go-jose/go-jose/v4 v4.1.5
 	github.com/goccy/go-yaml v1.19.2
 	github.com/hashicorp/go-cleanhttp v0.5.3-0.20260825063055-2901fbf3e0ec
@@ -32,13 +32,13 @@ require (
 	github.com/rs/zerolog v1.35.1
 	github.com/stretchr/testify v1.12.1
 	github.com/temoto/robotstxt v1.1.2
-	gitlab.com/tozd/go/cli v0.8.0
+	gitlab.com/tozd/go/cli v0.8.1
 	gitlab.com/tozd/go/errors v0.12.0
 	gitlab.com/tozd/go/prosemirror v0.3.0
 	gitlab.com/tozd/go/x v0.0.0-20261130220629-c5455e421e50
 	gitlab.com/tozd/go/zerolog v0.12.0
 	gitlab.com/tozd/identifier v0.9.0
-	gitlab.com/tozd/waf v0.25.0
+	gitlab.com/tozd/waf v0.25.1
 	golang.org/x/oauth2 v0.37.0
 	golang.org/x/sync v0.25.0
 	golang.org/x/text v0.44.0
