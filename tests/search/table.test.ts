@@ -83,6 +83,9 @@ async function expectView(page: Page, view: "feed" | "table"): Promise<void> {
   if (view === "table") {
     await expect(page.locator(".pd-searchresultstable-table"), "the table").toBeVisible({ timeout: LOADING_TIMEOUT })
     await expect(tableRows(page).first(), "the first row of the table").toBeVisible({ timeout: LOADING_TIMEOUT })
+    // The facet columns come from the facet list of the search, which the table fetches apart from the results and which can arrive well
+    // after the rows, so the first of them is waited for with the time loading is allowed.
+    await expect(tableColumns(page).first(), "the first facet column of the table").toBeVisible({ timeout: LOADING_TIMEOUT })
     await expect(page.locator(".pd-searchresultsfeed"), "the feed is replaced by the table").toHaveCount(0)
   } else {
     await expect(page.locator(".pd-searchresultsfeed"), "the feed").toBeVisible({ timeout: LOADING_TIMEOUT })
