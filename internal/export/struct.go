@@ -363,8 +363,6 @@ func setPtrFieldFromClaim(
 }
 
 // setSingleFieldFromClaim sets a single (non-slice, non-pointer) field from a claim.
-//
-
 func setSingleFieldFromClaim(
 	ctx context.Context, logger *zerolog.Logger,
 	fieldVal reflect.Value, fieldType reflect.Type,

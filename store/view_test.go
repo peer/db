@@ -38,8 +38,8 @@ func TestChangesetIDInsert(t *testing.T) {
 	changesetID := identifier.New()
 
 	commitMeta := &testCommitMetadata{
-		TestMetadata: testutils.TestMetadata{Metadata: "commit"},
-		ID:           changesetID,
+		Metadata: "commit",
+		ID:       changesetID,
 	}
 
 	insertVersion, errE := s.Insert(
@@ -88,8 +88,8 @@ func TestChangesetIDReplace(t *testing.T) {
 		&testutils.TestData{Data: 1, Patch: false},
 		&testutils.TestMetadata{Metadata: "m"},
 		&testCommitMetadata{
-			TestMetadata: testutils.TestMetadata{Metadata: "insert"},
-			ID:           insertChangesetID,
+			Metadata: "insert",
+			ID:       insertChangesetID,
 		},
 	)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -102,8 +102,8 @@ func TestChangesetIDReplace(t *testing.T) {
 		&testutils.TestData{Data: 2, Patch: false},
 		&testutils.TestMetadata{Metadata: "m2"},
 		&testCommitMetadata{
-			TestMetadata: testutils.TestMetadata{Metadata: "replace"},
-			ID:           replaceChangesetID,
+			Metadata: "replace",
+			ID:       replaceChangesetID,
 		},
 	)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -137,8 +137,8 @@ func TestChangesetIDUpdate(t *testing.T) {
 		&testutils.TestData{Data: 1, Patch: false},
 		&testutils.TestMetadata{Metadata: "m"},
 		&testCommitMetadata{
-			TestMetadata: testutils.TestMetadata{Metadata: "insert"},
-			ID:           insertChangesetID,
+			Metadata: "insert",
+			ID:       insertChangesetID,
 		},
 	)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -151,8 +151,8 @@ func TestChangesetIDUpdate(t *testing.T) {
 		&testutils.TestPatch{Patch: true},
 		&testutils.TestMetadata{Metadata: "m2"},
 		&testCommitMetadata{
-			TestMetadata: testutils.TestMetadata{Metadata: "update"},
-			ID:           updateChangesetID,
+			Metadata: "update",
+			ID:       updateChangesetID,
 		},
 	)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -176,8 +176,8 @@ func TestChangesetIDMerge(t *testing.T) {
 		&testutils.TestData{Data: 1, Patch: false},
 		&testutils.TestMetadata{Metadata: "m"},
 		&testCommitMetadata{
-			TestMetadata: testutils.TestMetadata{Metadata: "insert"},
-			ID:           identifier.New(),
+			Metadata: "insert",
+			ID:       identifier.New(),
 		},
 	)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -214,8 +214,8 @@ func TestChangesetIDMerge(t *testing.T) {
 		[]*testutils.TestPatch{{Patch: true}, {Patch: true}},
 		&testutils.TestMetadata{Metadata: "merged"},
 		&testCommitMetadata{
-			TestMetadata: testutils.TestMetadata{Metadata: "merge"},
-			ID:           mergeChangesetID,
+			Metadata: "merge",
+			ID:       mergeChangesetID,
 		},
 	)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -243,8 +243,8 @@ func TestChangesetIDDelete(t *testing.T) {
 		&testutils.TestData{Data: 1, Patch: false},
 		&testutils.TestMetadata{Metadata: "m"},
 		&testCommitMetadata{
-			TestMetadata: testutils.TestMetadata{Metadata: "insert"},
-			ID:           identifier.New(),
+			Metadata: "insert",
+			ID:       identifier.New(),
 		},
 	)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -255,8 +255,8 @@ func TestChangesetIDDelete(t *testing.T) {
 		ctx, expectedID, insertVersion.Changeset,
 		&testutils.TestMetadata{Metadata: "del"},
 		&testCommitMetadata{
-			TestMetadata: testutils.TestMetadata{Metadata: "delete"},
-			ID:           deleteChangesetID,
+			Metadata: "delete",
+			ID:       deleteChangesetID,
 		},
 	)
 	require.NoError(t, errE, "% -+#.1v", errE)

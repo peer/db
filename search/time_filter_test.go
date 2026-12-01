@@ -255,8 +255,8 @@ func TestTimeFilterGetExtendedBoundsIntegration(t *testing.T) {
 	// Session filter with wider range [0, 10000] than data [4000, 6000].
 	gte := float64(0)
 	lte := float64(10000)
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop: []identifier.Identifier{timeProp},
 			Time: &search.TimeFilter{Gte: &gte, Lte: &lte, Exists: false},
 		}},
@@ -312,8 +312,8 @@ func TestTimeFilterGetHardBoundsIntegration(t *testing.T) {
 	// Both documents match because their ranges overlap [1000, 9000].
 	gte := float64(1000)
 	lte := float64(9000)
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop: []identifier.Identifier{timeProp},
 			Time: &search.TimeFilter{Gte: &gte, Lte: &lte, Exists: false},
 		}},
@@ -515,8 +515,8 @@ func TestTimeFilterGetPointBoundsIntegration(t *testing.T) {
 	// A point inside the window [1000, 1001) of the first document.
 	gte := 1000.5
 	lte := 1000.5
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop: []identifier.Identifier{timeProp},
 			Time: &search.TimeFilter{Gte: &gte, Lte: &lte, Exists: false},
 		}},
@@ -534,8 +534,8 @@ func TestTimeFilterGetPointBoundsIntegration(t *testing.T) {
 	// A point in the gap between the documents matches nothing.
 	gapGte := float64(3000)
 	gapLte := float64(3000)
-	gapSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	gapSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop: []identifier.Identifier{timeProp},
 			Time: &search.TimeFilter{Gte: &gapGte, Lte: &gapLte, Exists: false},
 		}},
@@ -568,8 +568,8 @@ func TestTimeFilterGetSingleValueActiveIntegration(t *testing.T) {
 
 	gte := float64(999)
 	lte := float64(1000)
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop: []identifier.Identifier{timeProp},
 			Time: &search.TimeFilter{Gte: &gte, Lte: &lte, Exists: false},
 		}},
@@ -670,8 +670,8 @@ func TestTimeFilterGetExistsIntegration(t *testing.T) {
 	}))
 	refreshIndex(t, ctx, esClient, index)
 
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop: []identifier.Identifier{timeProp},
 			Time: &search.TimeFilter{Gte: nil, Lte: nil, Exists: true},
 		}},
@@ -753,7 +753,7 @@ func TestTimeFilterGetFullyUnknownIntegration(t *testing.T) {
 	t1000 := float64(1000)
 
 	// The indexed shape of an interval claim with both endpoints unknown after conversion.
-	indexDocument(t, ctx, esClient, index, claimsDoc("fullyUnknownTimeDoc1", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("fullyUnknownTimeDoc1", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: internalSearch.RelClaims{simpleRelRecord(internalSearch.ClaimTypeUnknown, timeProp, nil)},
 	}))
 	indexTimeIntervalDoc(t, ctx, esClient, index, "fullyUnknownTimeDoc2", timeProp, &t1000, nil)
@@ -795,17 +795,17 @@ func TestTimeFilterGetSubTimeIntegration(t *testing.T) {
 	// An open-ended sub time claim: the single known endpoint value 5000 collapses the histogram
 	// to a single bucket, keeping the merge assertions simple.
 	subClaims := func() *internalSearch.ClaimTypes {
-		return &internalSearch.ClaimTypes{ //nolint:exhaustruct
+		return &internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 			Time: internalSearch.TimeClaims{timeRecord(subProp, &t5000, nil, nil)},
 		}
 	}
 
 	// A parent ref claim carrying the sub time in its Sub container.
-	indexDocument(t, ctx, esClient, index, claimsDoc("subTimeDoc1", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("subTimeDoc1", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: internalSearch.RelClaims{refRecord(parentProp, target, subClaims())},
 	}))
 	// A parent claim without the sub time: missing for the sub facet.
-	indexDocument(t, ctx, esClient, index, claimsDoc("subTimeDoc2", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("subTimeDoc2", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: internalSearch.RelClaims{refRecord(parentProp, target, nil)},
 	}))
 	// No parent claim at all: outside the sub facet's universe.
@@ -814,7 +814,7 @@ func TestTimeFilterGetSubTimeIntegration(t *testing.T) {
 	}))
 	// A parent time claim (a different parent collection) carrying the same sub time: the
 	// histogram and the counts merge across parent collections.
-	indexDocument(t, ctx, esClient, index, claimsDoc("subTimeDoc4", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("subTimeDoc4", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Time: internalSearch.TimeClaims{timeRecord(parentProp, &parentFrom, &parentTo, subClaims())},
 	}))
 	refreshIndex(t, ctx, esClient, index)

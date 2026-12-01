@@ -33,7 +33,7 @@ func TestRequestedClaimsChanges(t *testing.T) {
 	require.NoError(t, errE, "% -+#.1v", errE)
 	require.Len(t, changes, 1)
 	docID := identifier.New()
-	doc := &document.D{CoreDocument: document.CoreDocument{ID: docID, Base: []string{"test", docID.String()}}}
+	doc := &document.D{ID: docID, Base: []string{"test", docID.String()}}
 	errE = changes.Apply(doc)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	assert.Len(t, doc.Get(prop), 1)
@@ -56,7 +56,7 @@ func TestRequestedPermissionClaimsChanges(t *testing.T) {
 	actions := []identifier.Identifier{auth.ActionRead, auth.ActionUpdate}
 
 	changes := base.RequestedPermissionClaimsChanges("user1", actions, "why not", session, docBase, 0)
-	doc := &document.D{CoreDocument: document.CoreDocument{ID: docID, Base: docBase}}
+	doc := &document.D{ID: docID, Base: docBase}
 	errE := changes.Apply(doc)
 	require.NoError(t, errE, "% -+#.1v", errE)
 
@@ -79,7 +79,7 @@ func TestRequestedPermissionClaimsChanges(t *testing.T) {
 
 	// Without a note there is no claim describing the request.
 	changes = base.RequestedPermissionClaimsChanges("user1", []identifier.Identifier{auth.ActionRead}, "", session, docBase, 0)
-	doc = &document.D{CoreDocument: document.CoreDocument{ID: docID, Base: docBase}}
+	doc = &document.D{ID: docID, Base: docBase}
 	errE = changes.Apply(doc)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	claims = document.GetClaimsOfTypeWithConfidence[document.ReferenceClaim](doc, internalCore.HasRequestedPermissionPropID, document.LowConfidence)

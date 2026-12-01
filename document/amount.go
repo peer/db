@@ -23,8 +23,6 @@ import (
 // as provided by the user. The format is a decimal number with
 // an optional sign and an optional decimal part separated by
 // a dot or comma.
-//
-//nolint:recvcheck
 type Amount string
 
 var amountRegex = regexp.MustCompile(`^(-?\d+)(?:[.,](\d+))?$`)

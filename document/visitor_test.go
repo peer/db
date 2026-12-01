@@ -21,16 +21,16 @@ func TestVisitorStopBehavior(t *testing.T) {
 	ct := &document.ClaimTypes{
 		String: document.StringClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: idStr, Confidence: 1.0},
-				Prop:      document.Reference{ID: prop},
-				String:    "s1",
+				ID: idStr, Confidence: 1.0,
+				Prop:   document.Reference{ID: prop},
+				String: "s1",
 			},
 		},
 		HTML: document.HTMLClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: idHTML, Confidence: 1.0},
-				Prop:      document.Reference{ID: prop},
-				HTML:      "<p>h1</p>",
+				ID: idHTML, Confidence: 1.0,
+				Prop: document.Reference{ID: prop},
+				HTML: "<p>h1</p>",
 			},
 		},
 	}

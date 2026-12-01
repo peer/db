@@ -169,10 +169,8 @@ func (b *B) rebuildSessionDocument(
 		} else {
 			// Create session: start from an empty document with the pre-allocated id/base.
 			doc = &document.D{
-				CoreDocument: document.CoreDocument{
-					ID:   beginMetadata.DocumentID,
-					Base: slices.Clone(beginMetadata.Base),
-				},
+				ID:   beginMetadata.DocumentID,
+				Base: slices.Clone(beginMetadata.Base),
 			}
 		}
 	}
@@ -215,10 +213,8 @@ func (b *B) completeDocumentSession(ctx context.Context, session identifier.Iden
 		// Create session: start from an empty document with the pre-allocated id/base.
 		// The actual store insert happens in completeDocumentSessionTx.
 		doc = document.D{
-			CoreDocument: document.CoreDocument{
-				ID:   beginMetadata.DocumentID,
-				Base: slices.Clone(beginMetadata.Base),
-			},
+			ID:   beginMetadata.DocumentID,
+			Base: slices.Clone(beginMetadata.Base),
 		}
 	}
 
@@ -365,10 +361,8 @@ func (b *B) completeDocumentSessionTx(
 		parentChangeset = data.ParentVersion.Changeset
 	} else {
 		emptyDoc := &document.D{
-			CoreDocument: document.CoreDocument{
-				ID:   data.BeginMetadata.DocumentID,
-				Base: data.BeginMetadata.Base,
-			},
+			ID:   data.BeginMetadata.DocumentID,
+			Base: data.BeginMetadata.Base,
 		}
 		emptyJSON, errE := x.MarshalWithoutEscapeHTML(emptyDoc)
 		if errE != nil {

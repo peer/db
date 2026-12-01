@@ -52,8 +52,6 @@ func ChangeMarshalJSON(change Change) ([]byte, errors.E) {
 }
 
 // Changes is a slice of Change operations to apply to a document.
-//
-//nolint:recvcheck
 type Changes []Change
 
 // Apply applies all changes in order to the given document. It does not check that change bases and
@@ -306,8 +304,6 @@ var (
 )
 
 // AddClaimChange represents a change that adds a new claim to a document.
-//
-//nolint:recvcheck
 type AddClaimChange struct {
 	Under *identifier.Identifier `json:"under,omitempty"`
 	ID    identifier.Identifier  `json:"id"`
@@ -412,8 +408,6 @@ func (c AddClaimChange) MarshalJSON() ([]byte, error) {
 }
 
 // SetClaimChange represents a change that modifies an existing claim in a document.
-//
-//nolint:recvcheck
 type SetClaimChange struct {
 	ID    identifier.Identifier `json:"id"`
 	Patch ClaimPatch            `json:"patch"`
@@ -482,8 +476,6 @@ func (c SetClaimChange) MarshalJSON() ([]byte, error) {
 }
 
 // RemoveClaimChange represents a change that removes a claim from a document.
-//
-//nolint:recvcheck
 type RemoveClaimChange struct {
 	ID identifier.Identifier `json:"id"`
 }
@@ -546,8 +538,6 @@ func (c RemoveClaimChange) MarshalJSON() ([]byte, error) {
 // preserving its ID and its sub-claims. The patch must be a complete patch of the new type:
 // it fully replaces the claim's value, property, and confidence. The new type must differ
 // from the current type; use SetClaimChange to modify a claim of the same type.
-//
-//nolint:recvcheck
 type CastClaimChange struct {
 	ID    identifier.Identifier `json:"id"`
 	Patch ClaimPatch            `json:"patch"`
@@ -637,12 +627,10 @@ func (c CastClaimChange) MarshalJSON() ([]byte, error) {
 }
 
 // IdentifierClaimPatch represents a patch for an identifier claim.
-//
-//nolint:recvcheck
 type IdentifierClaimPatch struct {
-	Confidence *Confidence            `exhaustruct:"optional" json:"confidence,omitempty"`
-	Prop       *identifier.Identifier `exhaustruct:"optional" json:"prop,omitempty"`
-	Value      string                 `exhaustruct:"optional" json:"value,omitempty"`
+	Confidence *Confidence            `json:"confidence,omitempty"` //exhaustruct:optional
+	Prop       *identifier.Identifier `json:"prop,omitempty"`       //exhaustruct:optional
+	Value      string                 `json:"value,omitempty"`      //exhaustruct:optional
 }
 
 // New creates a new identifier claim from the patch.
@@ -652,10 +640,8 @@ func (p IdentifierClaimPatch) New(id identifier.Identifier) (Claim, errors.E) { 
 	}
 
 	c := &IdentifierClaim{
-		CoreClaim: CoreClaim{
-			ID:         id,
-			Confidence: *p.Confidence,
-		},
+		ID:         id,
+		Confidence: *p.Confidence,
 		Prop: Reference{
 			ID: *p.Prop,
 		},
@@ -737,12 +723,10 @@ func (p IdentifierClaimPatch) MarshalJSON() ([]byte, error) {
 }
 
 // StringClaimPatch represents a patch for a string claim.
-//
-//nolint:recvcheck
 type StringClaimPatch struct {
-	Confidence *Confidence            `exhaustruct:"optional" json:"confidence,omitempty"`
-	Prop       *identifier.Identifier `exhaustruct:"optional" json:"prop,omitempty"`
-	String     string                 `exhaustruct:"optional" json:"string,omitempty"`
+	Confidence *Confidence            `json:"confidence,omitempty"` //exhaustruct:optional
+	Prop       *identifier.Identifier `json:"prop,omitempty"`       //exhaustruct:optional
+	String     string                 `json:"string,omitempty"`     //exhaustruct:optional
 }
 
 // New creates a new string claim from the patch.
@@ -752,10 +736,8 @@ func (p StringClaimPatch) New(id identifier.Identifier) (Claim, errors.E) { //no
 	}
 
 	c := &StringClaim{
-		CoreClaim: CoreClaim{
-			ID:         id,
-			Confidence: *p.Confidence,
-		},
+		ID:         id,
+		Confidence: *p.Confidence,
 		Prop: Reference{
 			ID: *p.Prop,
 		},
@@ -837,12 +819,10 @@ func (p StringClaimPatch) MarshalJSON() ([]byte, error) {
 }
 
 // HTMLClaimPatch represents a patch for an HTML claim.
-//
-//nolint:recvcheck
 type HTMLClaimPatch struct {
-	Confidence *Confidence            `exhaustruct:"optional" json:"confidence,omitempty"`
-	Prop       *identifier.Identifier `exhaustruct:"optional" json:"prop,omitempty"`
-	HTML       string                 `exhaustruct:"optional" json:"html,omitempty"`
+	Confidence *Confidence            `json:"confidence,omitempty"` //exhaustruct:optional
+	Prop       *identifier.Identifier `json:"prop,omitempty"`       //exhaustruct:optional
+	HTML       string                 `json:"html,omitempty"`       //exhaustruct:optional
 }
 
 // New creates a new HTML claim from the patch.
@@ -852,10 +832,8 @@ func (p HTMLClaimPatch) New(id identifier.Identifier) (Claim, errors.E) { //noli
 	}
 
 	c := &HTMLClaim{
-		CoreClaim: CoreClaim{
-			ID:         id,
-			Confidence: *p.Confidence,
-		},
+		ID:         id,
+		Confidence: *p.Confidence,
 		Prop: Reference{
 			ID: *p.Prop,
 		},
@@ -952,13 +930,11 @@ func (p HTMLClaimPatch) MarshalJSON() ([]byte, error) {
 }
 
 // AmountClaimPatch represents a patch for an amount claim.
-//
-//nolint:recvcheck
 type AmountClaimPatch struct {
-	Confidence *Confidence            `exhaustruct:"optional" json:"confidence,omitempty"`
-	Prop       *identifier.Identifier `exhaustruct:"optional" json:"prop,omitempty"`
-	Amount     *Amount                `exhaustruct:"optional" json:"amount,omitempty"`
-	Precision  *float64               `exhaustruct:"optional" json:"precision,omitempty"`
+	Confidence *Confidence            `json:"confidence,omitempty"` //exhaustruct:optional
+	Prop       *identifier.Identifier `json:"prop,omitempty"`       //exhaustruct:optional
+	Amount     *Amount                `json:"amount,omitempty"`     //exhaustruct:optional
+	Precision  *float64               `json:"precision,omitempty"`  //exhaustruct:optional
 }
 
 // New creates a new amount claim from the patch.
@@ -968,10 +944,8 @@ func (p AmountClaimPatch) New(id identifier.Identifier) (Claim, errors.E) { //no
 	}
 
 	c := &AmountClaim{
-		CoreClaim: CoreClaim{
-			ID:         id,
-			Confidence: *p.Confidence,
-		},
+		ID:         id,
+		Confidence: *p.Confidence,
 		Prop: Reference{
 			ID: *p.Prop,
 		},
@@ -1061,23 +1035,21 @@ func (p AmountClaimPatch) MarshalJSON() ([]byte, error) {
 }
 
 // AmountIntervalClaimPatch represents a patch for an amount interval claim.
-//
-//nolint:recvcheck
 type AmountIntervalClaimPatch struct {
-	Confidence *Confidence            `exhaustruct:"optional" json:"confidence,omitempty"`
-	Prop       *identifier.Identifier `exhaustruct:"optional" json:"prop,omitempty"`
+	Confidence *Confidence            `json:"confidence,omitempty"` //exhaustruct:optional
+	Prop       *identifier.Identifier `json:"prop,omitempty"`       //exhaustruct:optional
 
-	From          *Amount  `exhaustruct:"optional" json:"from,omitempty"`
-	FromPrecision *float64 `exhaustruct:"optional" json:"fromPrecision,omitempty"`
-	FromIsOpen    *bool    `exhaustruct:"optional" json:"fromIsOpen,omitempty"`
-	FromIsUnknown *bool    `exhaustruct:"optional" json:"fromIsUnknown,omitempty"`
-	FromIsNone    *bool    `exhaustruct:"optional" json:"fromIsNone,omitempty"`
+	From          *Amount  `json:"from,omitempty"`          //exhaustruct:optional
+	FromPrecision *float64 `json:"fromPrecision,omitempty"` //exhaustruct:optional
+	FromIsOpen    *bool    `json:"fromIsOpen,omitempty"`    //exhaustruct:optional
+	FromIsUnknown *bool    `json:"fromIsUnknown,omitempty"` //exhaustruct:optional
+	FromIsNone    *bool    `json:"fromIsNone,omitempty"`    //exhaustruct:optional
 
-	To          *Amount  `exhaustruct:"optional" json:"to,omitempty"`
-	ToPrecision *float64 `exhaustruct:"optional" json:"toPrecision,omitempty"`
-	ToIsOpen    *bool    `exhaustruct:"optional" json:"toIsOpen,omitempty"`
-	ToIsUnknown *bool    `exhaustruct:"optional" json:"toIsUnknown,omitempty"`
-	ToIsNone    *bool    `exhaustruct:"optional" json:"toIsNone,omitempty"`
+	To          *Amount  `json:"to,omitempty"`          //exhaustruct:optional
+	ToPrecision *float64 `json:"toPrecision,omitempty"` //exhaustruct:optional
+	ToIsOpen    *bool    `json:"toIsOpen,omitempty"`    //exhaustruct:optional
+	ToIsUnknown *bool    `json:"toIsUnknown,omitempty"` //exhaustruct:optional
+	ToIsNone    *bool    `json:"toIsNone,omitempty"`    //exhaustruct:optional
 }
 
 // New creates a new amount interval claim from the patch.
@@ -1087,10 +1059,8 @@ func (p AmountIntervalClaimPatch) New(id identifier.Identifier) (Claim, errors.E
 	}
 
 	c := &AmountIntervalClaim{
-		CoreClaim: CoreClaim{
-			ID:         id,
-			Confidence: *p.Confidence,
-		},
+		ID:         id,
+		Confidence: *p.Confidence,
 		Prop: Reference{
 			ID: *p.Prop,
 		},
@@ -1256,13 +1226,11 @@ func (p AmountIntervalClaimPatch) MarshalJSON() ([]byte, error) {
 }
 
 // TimeClaimPatch represents a patch for a time claim.
-//
-//nolint:recvcheck
 type TimeClaimPatch struct {
-	Confidence *Confidence            `exhaustruct:"optional" json:"confidence,omitempty"`
-	Prop       *identifier.Identifier `exhaustruct:"optional" json:"prop,omitempty"`
-	Time       *Time                  `exhaustruct:"optional" json:"time,omitempty"`
-	Precision  *TimePrecision         `exhaustruct:"optional" json:"precision,omitempty"`
+	Confidence *Confidence            `json:"confidence,omitempty"` //exhaustruct:optional
+	Prop       *identifier.Identifier `json:"prop,omitempty"`       //exhaustruct:optional
+	Time       *Time                  `json:"time,omitempty"`       //exhaustruct:optional
+	Precision  *TimePrecision         `json:"precision,omitempty"`  //exhaustruct:optional
 }
 
 // New creates a new time claim from the patch.
@@ -1272,10 +1240,8 @@ func (p TimeClaimPatch) New(id identifier.Identifier) (Claim, errors.E) { //noli
 	}
 
 	c := &TimeClaim{
-		CoreClaim: CoreClaim{
-			ID:         id,
-			Confidence: *p.Confidence,
-		},
+		ID:         id,
+		Confidence: *p.Confidence,
 		Prop: Reference{
 			ID: *p.Prop,
 		},
@@ -1365,23 +1331,21 @@ func (p TimeClaimPatch) MarshalJSON() ([]byte, error) {
 }
 
 // TimeIntervalClaimPatch represents a patch for a time interval claim.
-//
-//nolint:recvcheck
 type TimeIntervalClaimPatch struct {
-	Confidence *Confidence            `exhaustruct:"optional" json:"confidence,omitempty"`
-	Prop       *identifier.Identifier `exhaustruct:"optional" json:"prop,omitempty"`
+	Confidence *Confidence            `json:"confidence,omitempty"` //exhaustruct:optional
+	Prop       *identifier.Identifier `json:"prop,omitempty"`       //exhaustruct:optional
 
-	From          *Time          `exhaustruct:"optional" json:"from,omitempty"`
-	FromPrecision *TimePrecision `exhaustruct:"optional" json:"fromPrecision,omitempty"`
-	FromIsOpen    *bool          `exhaustruct:"optional" json:"fromIsOpen,omitempty"`
-	FromIsUnknown *bool          `exhaustruct:"optional" json:"fromIsUnknown,omitempty"`
-	FromIsNone    *bool          `exhaustruct:"optional" json:"fromIsNone,omitempty"`
+	From          *Time          `json:"from,omitempty"`          //exhaustruct:optional
+	FromPrecision *TimePrecision `json:"fromPrecision,omitempty"` //exhaustruct:optional
+	FromIsOpen    *bool          `json:"fromIsOpen,omitempty"`    //exhaustruct:optional
+	FromIsUnknown *bool          `json:"fromIsUnknown,omitempty"` //exhaustruct:optional
+	FromIsNone    *bool          `json:"fromIsNone,omitempty"`    //exhaustruct:optional
 
-	To          *Time          `exhaustruct:"optional" json:"to,omitempty"`
-	ToPrecision *TimePrecision `exhaustruct:"optional" json:"toPrecision,omitempty"`
-	ToIsOpen    *bool          `exhaustruct:"optional" json:"toIsOpen,omitempty"`
-	ToIsUnknown *bool          `exhaustruct:"optional" json:"toIsUnknown,omitempty"`
-	ToIsNone    *bool          `exhaustruct:"optional" json:"toIsNone,omitempty"`
+	To          *Time          `json:"to,omitempty"`          //exhaustruct:optional
+	ToPrecision *TimePrecision `json:"toPrecision,omitempty"` //exhaustruct:optional
+	ToIsOpen    *bool          `json:"toIsOpen,omitempty"`    //exhaustruct:optional
+	ToIsUnknown *bool          `json:"toIsUnknown,omitempty"` //exhaustruct:optional
+	ToIsNone    *bool          `json:"toIsNone,omitempty"`    //exhaustruct:optional
 }
 
 // New creates a new time interval claim from the patch.
@@ -1391,10 +1355,8 @@ func (p TimeIntervalClaimPatch) New(id identifier.Identifier) (Claim, errors.E) 
 	}
 
 	c := &TimeIntervalClaim{
-		CoreClaim: CoreClaim{
-			ID:         id,
-			Confidence: *p.Confidence,
-		},
+		ID:         id,
+		Confidence: *p.Confidence,
 		Prop: Reference{
 			ID: *p.Prop,
 		},
@@ -1560,12 +1522,10 @@ func (p TimeIntervalClaimPatch) MarshalJSON() ([]byte, error) {
 }
 
 // LinkClaimPatch represents a patch for a link claim.
-//
-//nolint:recvcheck
 type LinkClaimPatch struct {
-	Confidence *Confidence            `exhaustruct:"optional" json:"confidence,omitempty"`
-	Prop       *identifier.Identifier `exhaustruct:"optional" json:"prop,omitempty"`
-	IRI        string                 `exhaustruct:"optional" json:"iri,omitempty"`
+	Confidence *Confidence            `json:"confidence,omitempty"` //exhaustruct:optional
+	Prop       *identifier.Identifier `json:"prop,omitempty"`       //exhaustruct:optional
+	IRI        string                 `json:"iri,omitempty"`        //exhaustruct:optional
 }
 
 // New creates a new link claim from the patch.
@@ -1575,10 +1535,8 @@ func (p LinkClaimPatch) New(id identifier.Identifier) (Claim, errors.E) { //noli
 	}
 
 	c := &LinkClaim{
-		CoreClaim: CoreClaim{
-			ID:         id,
-			Confidence: *p.Confidence,
-		},
+		ID:         id,
+		Confidence: *p.Confidence,
 		Prop: Reference{
 			ID: *p.Prop,
 		},
@@ -1667,12 +1625,10 @@ func (p LinkClaimPatch) MarshalJSON() ([]byte, error) {
 }
 
 // ReferenceClaimPatch represents a patch for a reference claim.
-//
-//nolint:recvcheck
 type ReferenceClaimPatch struct {
-	Confidence *Confidence            `exhaustruct:"optional" json:"confidence,omitempty"`
-	Prop       *identifier.Identifier `exhaustruct:"optional" json:"prop,omitempty"`
-	To         *identifier.Identifier `exhaustruct:"optional" json:"to,omitempty"`
+	Confidence *Confidence            `json:"confidence,omitempty"` //exhaustruct:optional
+	Prop       *identifier.Identifier `json:"prop,omitempty"`       //exhaustruct:optional
+	To         *identifier.Identifier `json:"to,omitempty"`         //exhaustruct:optional
 }
 
 // New creates a new reference claim from the patch.
@@ -1682,10 +1638,8 @@ func (p ReferenceClaimPatch) New(id identifier.Identifier) (Claim, errors.E) { /
 	}
 
 	c := &ReferenceClaim{
-		CoreClaim: CoreClaim{
-			ID:         id,
-			Confidence: *p.Confidence,
-		},
+		ID:         id,
+		Confidence: *p.Confidence,
 		Prop: Reference{
 			ID: *p.Prop,
 		},
@@ -1769,11 +1723,9 @@ func (p ReferenceClaimPatch) MarshalJSON() ([]byte, error) {
 }
 
 // HasClaimPatch represents a patch for a has claim.
-//
-//nolint:recvcheck
 type HasClaimPatch struct {
-	Confidence *Confidence            `exhaustruct:"optional" json:"confidence,omitempty"`
-	Prop       *identifier.Identifier `exhaustruct:"optional" json:"prop,omitempty"`
+	Confidence *Confidence            `json:"confidence,omitempty"` //exhaustruct:optional
+	Prop       *identifier.Identifier `json:"prop,omitempty"`       //exhaustruct:optional
 }
 
 // New creates a new has claim from the patch.
@@ -1783,10 +1735,8 @@ func (p HasClaimPatch) New(id identifier.Identifier) (Claim, errors.E) { //nolin
 	}
 
 	c := &HasClaim{
-		CoreClaim: CoreClaim{
-			ID:         id,
-			Confidence: *p.Confidence,
-		},
+		ID:         id,
+		Confidence: *p.Confidence,
 		Prop: Reference{
 			ID: *p.Prop,
 		},
@@ -1864,11 +1814,9 @@ func (p HasClaimPatch) MarshalJSON() ([]byte, error) {
 }
 
 // NoneClaimPatch represents a patch for a none claim.
-//
-//nolint:recvcheck
 type NoneClaimPatch struct {
-	Confidence *Confidence            `exhaustruct:"optional" json:"confidence,omitempty"`
-	Prop       *identifier.Identifier `exhaustruct:"optional" json:"prop,omitempty"`
+	Confidence *Confidence            `json:"confidence,omitempty"` //exhaustruct:optional
+	Prop       *identifier.Identifier `json:"prop,omitempty"`       //exhaustruct:optional
 }
 
 // New creates a new none claim from the patch.
@@ -1878,10 +1826,8 @@ func (p NoneClaimPatch) New(id identifier.Identifier) (Claim, errors.E) { //noli
 	}
 
 	c := &NoneClaim{
-		CoreClaim: CoreClaim{
-			ID:         id,
-			Confidence: *p.Confidence,
-		},
+		ID:         id,
+		Confidence: *p.Confidence,
 		Prop: Reference{
 			ID: *p.Prop,
 		},
@@ -1959,11 +1905,9 @@ func (p NoneClaimPatch) MarshalJSON() ([]byte, error) {
 }
 
 // UnknownClaimPatch represents a patch for an unknown claim.
-//
-//nolint:recvcheck
 type UnknownClaimPatch struct {
-	Confidence *Confidence            `exhaustruct:"optional" json:"confidence,omitempty"`
-	Prop       *identifier.Identifier `exhaustruct:"optional" json:"prop,omitempty"`
+	Confidence *Confidence            `json:"confidence,omitempty"` //exhaustruct:optional
+	Prop       *identifier.Identifier `json:"prop,omitempty"`       //exhaustruct:optional
 }
 
 // New creates a new unknown claim from the patch.
@@ -1973,10 +1917,8 @@ func (p UnknownClaimPatch) New(id identifier.Identifier) (Claim, errors.E) { //n
 	}
 
 	c := &UnknownClaim{
-		CoreClaim: CoreClaim{
-			ID:         id,
-			Confidence: *p.Confidence,
-		},
+		ID:         id,
+		Confidence: *p.Confidence,
 		Prop: Reference{
 			ID: *p.Prop,
 		},

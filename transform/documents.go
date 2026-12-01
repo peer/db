@@ -398,10 +398,8 @@ func transformDocument(mnemonics map[string][]string, doc any) (*document.D, err
 	}
 
 	result := &document.D{
-		CoreDocument: document.CoreDocument{
-			ID:   identifier.From(docID...),
-			Base: docID,
-		},
+		ID:     identifier.From(docID...),
+		Base:   docID,
 		Claims: &document.ClaimTypes{},
 	}
 
@@ -611,11 +609,9 @@ func (tr *transformer) processField(
 			for range minCardinality - count {
 				claimID := newClaimID(idPath, propertyID, claims)
 				noneClaim := &document.NoneClaim{
-					CoreClaim: document.CoreClaim{
-						ID:         claimID,
-						Confidence: confidence,
-					},
-					Prop: document.Reference{ID: propertyID},
+					ID:         claimID,
+					Confidence: confidence,
+					Prop:       document.Reference{ID: propertyID},
 				}
 				errE := tr.Claims.Add(noneClaim)
 				if errE != nil {
@@ -628,11 +624,9 @@ func (tr *transformer) processField(
 			for range minCardinality - count {
 				claimID := newClaimID(idPath, propertyID, claims)
 				unknownClaim := &document.UnknownClaim{
-					CoreClaim: document.CoreClaim{
-						ID:         claimID,
-						Confidence: confidence,
-					},
-					Prop: document.Reference{ID: propertyID},
+					ID:         claimID,
+					Confidence: confidence,
+					Prop:       document.Reference{ID: propertyID},
 				}
 				errE := tr.Claims.Add(unknownClaim)
 				if errE != nil {
@@ -734,28 +728,22 @@ func (tr *transformer) processSingleValue(
 			switch e.Default {
 			case defaultNone:
 				claim = &document.NoneClaim{
-					CoreClaim: document.CoreClaim{
-						ID:         claimID,
-						Confidence: confidence,
-					},
-					Prop: document.Reference{ID: propertyID},
+					ID:         claimID,
+					Confidence: confidence,
+					Prop:       document.Reference{ID: propertyID},
 				}
 			case defaultUnknown:
 				claim = &document.UnknownClaim{
-					CoreClaim: document.CoreClaim{
-						ID:         claimID,
-						Confidence: confidence,
-					},
-					Prop: document.Reference{ID: propertyID},
+					ID:         claimID,
+					Confidence: confidence,
+					Prop:       document.Reference{ID: propertyID},
 				}
 			default:
 				// By default, we make nested claims.
 				claim = &document.HasClaim{
-					CoreClaim: document.CoreClaim{
-						ID:         claimID,
-						Confidence: confidence,
-					},
-					Prop: document.Reference{ID: propertyID},
+					ID:         claimID,
+					Confidence: confidence,
+					Prop:       document.Reference{ID: propertyID},
 				}
 			}
 		} else if errors.Is(errE, errValueClaimNotFound) {
@@ -768,11 +756,9 @@ func (tr *transformer) processSingleValue(
 			// Value claim is not defined, so these are nested claims.
 			claimID := newClaimID(idPath, propertyID, claims)
 			claim = &document.HasClaim{
-				CoreClaim: document.CoreClaim{
-					ID:         claimID,
-					Confidence: confidence,
-				},
-				Prop: document.Reference{ID: propertyID},
+				ID:         claimID,
+				Confidence: confidence,
+				Prop:       document.Reference{ID: propertyID},
 			}
 		} else if errE != nil {
 			return errE
@@ -995,12 +981,10 @@ func makeClaim(
 
 		claimID := newClaimID(idPath, propertyID, claims)
 		return &document.ReferenceClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop: document.Reference{ID: propertyID},
-			To:   document.Reference{ID: refID},
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
+			To:         document.Reference{ID: refID},
 		}, nil
 	}
 
@@ -1035,13 +1019,11 @@ func makeClaim(
 
 		claimID := newClaimID(idPath, propertyID, claims)
 		return &document.TimeClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop:      document.Reference{ID: propertyID},
-			Time:      document.NewTime(goTime, precision, loc),
-			Precision: precision,
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
+			Time:       document.NewTime(goTime, precision, loc),
+			Precision:  precision,
 		}, nil
 	}
 
@@ -1069,13 +1051,11 @@ func makeClaim(
 
 		claimID := newClaimID(idPath, propertyID, claims)
 		return &document.TimeClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop:      document.Reference{ID: propertyID},
-			Time:      document.NewTime(timeVal.Time, timeVal.Precision, loc),
-			Precision: timeVal.Precision,
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
+			Time:       document.NewTime(timeVal.Time, timeVal.Precision, loc),
+			Precision:  timeVal.Precision,
 		}, nil
 	}
 
@@ -1105,12 +1085,10 @@ func makeClaim(
 		}
 
 		claimID := newClaimID(idPath, propertyID, claims)
-		claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop: document.Reference{ID: propertyID},
+		claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
 		}
 
 		// Map From bound.
@@ -1184,12 +1162,10 @@ func makeClaim(
 		}
 
 		claimID := newClaimID(idPath, propertyID, claims)
-		claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop: document.Reference{ID: propertyID},
+		claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
 		}
 
 		// Map From bound.
@@ -1304,13 +1280,11 @@ func makeClaim(
 
 		claimID := newClaimID(idPath, propertyID, claims)
 		return &document.AmountClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop:      document.Reference{ID: propertyID},
-			Amount:    document.NewAmount(amount, precision),
-			Precision: precision,
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
+			Amount:     document.NewAmount(amount, precision),
+			Precision:  precision,
 		}, nil
 	}
 
@@ -1338,12 +1312,10 @@ func makeClaim(
 		claimID := newClaimID(idPath, propertyID, claims)
 
 		return &document.IdentifierClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop:  document.Reference{ID: propertyID},
-			Value: string(identifier),
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
+			Value:      string(identifier),
 		}, nil
 	}
 
@@ -1370,12 +1342,10 @@ func makeClaim(
 
 		claimID := newClaimID(idPath, propertyID, claims)
 		return &document.LinkClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop: document.Reference{ID: propertyID},
-			IRI:  string(link),
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
+			IRI:        string(link),
 		}, nil
 	}
 
@@ -1402,12 +1372,10 @@ func makeClaim(
 
 		claimID := newClaimID(idPath, propertyID, claims)
 		return &document.LinkClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop: document.Reference{ID: propertyID},
-			IRI:  string(file),
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
+			IRI:        string(file),
 		}, nil
 	}
 
@@ -1440,12 +1408,10 @@ func makeClaim(
 
 		claimID := newClaimID(idPath, propertyID, claims)
 		return &document.HTMLClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop: document.Reference{ID: propertyID},
-			HTML: canonical,
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
+			HTML:       canonical,
 		}, nil
 	}
 
@@ -1478,12 +1444,10 @@ func makeClaim(
 
 		claimID := newClaimID(idPath, propertyID, claims)
 		return &document.HTMLClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop: document.Reference{ID: propertyID},
-			HTML: canonical,
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
+			HTML:       canonical,
 		}, nil
 	}
 
@@ -1510,11 +1474,9 @@ func makeClaim(
 
 		claimID := newClaimID(idPath, propertyID, claims)
 		return &document.NoneClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop: document.Reference{ID: propertyID},
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
 		}, nil
 	}
 
@@ -1541,11 +1503,9 @@ func makeClaim(
 
 		claimID := newClaimID(idPath, propertyID, claims)
 		return &document.UnknownClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop: document.Reference{ID: propertyID},
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
 		}, nil
 	}
 
@@ -1570,12 +1530,10 @@ func makeClaim(
 
 		if typeTag == typeID {
 			return &document.IdentifierClaim{
-				CoreClaim: document.CoreClaim{
-					ID:         claimID,
-					Confidence: confidence,
-				},
-				Prop:  document.Reference{ID: propertyID},
-				Value: str,
+				ID:         claimID,
+				Confidence: confidence,
+				Prop:       document.Reference{ID: propertyID},
+				Value:      str,
 			}, nil
 		}
 
@@ -1586,12 +1544,10 @@ func makeClaim(
 				return nil, errE
 			}
 			return &document.HTMLClaim{
-				CoreClaim: document.CoreClaim{
-					ID:         claimID,
-					Confidence: confidence,
-				},
-				Prop: document.Reference{ID: propertyID},
-				HTML: canonical,
+				ID:         claimID,
+				Confidence: confidence,
+				Prop:       document.Reference{ID: propertyID},
+				HTML:       canonical,
 			}, nil
 		}
 
@@ -1602,23 +1558,19 @@ func makeClaim(
 				return nil, errE
 			}
 			return &document.HTMLClaim{
-				CoreClaim: document.CoreClaim{
-					ID:         claimID,
-					Confidence: confidence,
-				},
-				Prop: document.Reference{ID: propertyID},
-				HTML: canonical,
+				ID:         claimID,
+				Confidence: confidence,
+				Prop:       document.Reference{ID: propertyID},
+				HTML:       canonical,
 			}, nil
 		}
 
 		if typeTag == typeLink || typeTag == typeFile {
 			return &document.LinkClaim{
-				CoreClaim: document.CoreClaim{
-					ID:         claimID,
-					Confidence: confidence,
-				},
-				Prop: document.Reference{ID: propertyID},
-				IRI:  str,
+				ID:         claimID,
+				Confidence: confidence,
+				Prop:       document.Reference{ID: propertyID},
+				IRI:        str,
 			}, nil
 		}
 
@@ -1627,12 +1579,10 @@ func makeClaim(
 		}
 
 		return &document.StringClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop:   document.Reference{ID: propertyID},
-			String: str,
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
+			String:     str,
 		}, nil
 	}
 
@@ -1656,21 +1606,17 @@ func makeClaim(
 
 		if typeTag == typeNone {
 			return &document.NoneClaim{
-				CoreClaim: document.CoreClaim{
-					ID:         claimID,
-					Confidence: confidence,
-				},
-				Prop: document.Reference{ID: propertyID},
+				ID:         claimID,
+				Confidence: confidence,
+				Prop:       document.Reference{ID: propertyID},
 			}, nil
 		}
 
 		if typeTag == typeUnknown {
 			return &document.UnknownClaim{
-				CoreClaim: document.CoreClaim{
-					ID:         claimID,
-					Confidence: confidence,
-				},
-				Prop: document.Reference{ID: propertyID},
+				ID:         claimID,
+				Confidence: confidence,
+				Prop:       document.Reference{ID: propertyID},
 			}, nil
 		}
 
@@ -1679,11 +1625,9 @@ func makeClaim(
 		}
 
 		return &document.HasClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop: document.Reference{ID: propertyID},
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
 		}, nil
 	}
 
@@ -1722,13 +1666,11 @@ func makeClaim(
 
 		claimID := newClaimID(idPath, propertyID, claims)
 		return &document.AmountClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: confidence,
-			},
-			Prop:      document.Reference{ID: propertyID},
-			Amount:    document.NewAmount(amount, precision),
-			Precision: precision,
+			ID:         claimID,
+			Confidence: confidence,
+			Prop:       document.Reference{ID: propertyID},
+			Amount:     document.NewAmount(amount, precision),
+			Precision:  precision,
 		}, nil
 	}
 

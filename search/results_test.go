@@ -50,7 +50,7 @@ func TestResultsGetIntegration(t *testing.T) {
 	assert.Equal(t, expectedIDs, gotIDs)
 
 	// Query "hello" returns 2 documents.
-	helloSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	helloSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Query: "hello",
 	})
 
@@ -70,7 +70,7 @@ func TestResultsGetIntegration(t *testing.T) {
 	assert.Equal(t, expectedIDs, gotIDs)
 
 	// Query "goodbye" returns 1 document.
-	goodbyeSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	goodbyeSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Query: "goodbye",
 	})
 
@@ -80,7 +80,7 @@ func TestResultsGetIntegration(t *testing.T) {
 	assert.Equal(t, int64(1), metadata["total"])
 
 	// Query "nonexistent" returns 0 documents.
-	noResultsSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	noResultsSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Query: "nonexistent",
 	})
 
@@ -113,7 +113,7 @@ func TestResultsGetWithIDsIntegration(t *testing.T) {
 	refreshIndex(t, ctx, esClient, index)
 
 	// IDs scope alone returns exactly the listed documents.
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		IDs: []identifier.Identifier{doc1ID, doc3ID},
 	})
 
@@ -132,7 +132,7 @@ func TestResultsGetWithIDsIntegration(t *testing.T) {
 	assert.Equal(t, expectedIDs, gotIDs)
 
 	// IDs scope combines with a full-text query: only listed documents matching the query.
-	querySession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	querySession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Query: "world",
 		IDs:   []identifier.Identifier{doc1ID, doc3ID},
 	})
@@ -154,7 +154,7 @@ func TestResultsGetWithRefFilterIntegration(t *testing.T) {
 	doc1ID := identifier.From("doc1")
 	doc2ID := identifier.From("doc2")
 
-	indexDocument(t, ctx, esClient, index, claimsDoc("doc1", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("doc1", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: internalSearch.RelClaims{refRecord(refProp, refTarget, nil)},
 	}))
 	indexDocument(t, ctx, esClient, index, claimsDoc("doc2", internalSearch.ClaimTypes{
@@ -163,8 +163,8 @@ func TestResultsGetWithRefFilterIntegration(t *testing.T) {
 	refreshIndex(t, ctx, esClient, index)
 
 	// Filter by reference value.
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop: []identifier.Identifier{refProp},
 			Ref:  &search.RefFilter{To: []search.ToValue{{ID: refTarget}}, Direct: nil},
 		}},
@@ -175,8 +175,8 @@ func TestResultsGetWithRefFilterIntegration(t *testing.T) {
 	assert.Equal(t, []search.Result{{Count: nil, Col: 0, Group: nil, ID: doc1ID.String()}}, results)
 
 	// Filter by the missing special: documents that state nothing facetable for the property.
-	missingSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	missingSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:     []identifier.Identifier{refProp},
 			Specials: &search.SpecialsFilter{Missing: true, None: false, Unknown: false, HasProperty: false},
 		}},
@@ -214,8 +214,8 @@ func TestResultsGetWithAmountFilterIntegration(t *testing.T) {
 	// Filter: amount in [10, 100] - matches doc2 (15) but not doc1 (5).
 	gte := 10.0
 	lteBig := 100.0
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:   []identifier.Identifier{amountProp},
 			Amount: &search.AmountFilter{Unit: &unitID, Gte: &gte, Lte: &lteBig, Exists: false},
 		}},
@@ -228,8 +228,8 @@ func TestResultsGetWithAmountFilterIntegration(t *testing.T) {
 	// Filter: amount in [0, 10] - matches doc1 (5) but not doc2 (15).
 	gteSmall := 0.0
 	lte := 10.0
-	session2 := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session2 := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:   []identifier.Identifier{amountProp},
 			Amount: &search.AmountFilter{Unit: &unitID, Gte: &gteSmall, Lte: &lte, Exists: false},
 		}},
@@ -240,8 +240,8 @@ func TestResultsGetWithAmountFilterIntegration(t *testing.T) {
 	assert.Equal(t, []search.Result{{Count: nil, Col: 0, Group: nil, ID: doc1ID.String()}}, results)
 
 	// The missing special selects the document without any claim for the property.
-	session3 := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session3 := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:     []identifier.Identifier{amountProp},
 			Specials: &search.SpecialsFilter{Missing: true, None: false, Unknown: false, HasProperty: false},
 		}},
@@ -277,8 +277,8 @@ func TestResultsGetWithTimeFilterIntegration(t *testing.T) {
 	// Filter: time in [1500, 10000] - matches doc2 (2000) but not doc1 (1000).
 	gte := float64(1500)
 	lteBig := float64(10000)
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop: []identifier.Identifier{timeProp},
 			Time: &search.TimeFilter{Gte: &gte, Lte: &lteBig, Exists: false},
 		}},
@@ -289,8 +289,8 @@ func TestResultsGetWithTimeFilterIntegration(t *testing.T) {
 	assert.Equal(t, []search.Result{{Count: nil, Col: 0, Group: nil, ID: doc2ID.String()}}, results)
 
 	// The missing special selects the document without any claim for the property.
-	session2 := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session2 := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:     []identifier.Identifier{timeProp},
 			Specials: &search.SpecialsFilter{Missing: true, None: false, Unknown: false, HasProperty: false},
 		}},
@@ -313,13 +313,13 @@ func TestResultsGetWithMultipleFiltersIntegration(t *testing.T) {
 	refTarget2 := identifier.From("refTarget2")
 	doc3ID := identifier.From("doc3")
 
-	indexDocument(t, ctx, esClient, index, claimsDoc("doc1", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("doc1", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: internalSearch.RelClaims{refRecord(refProp1, refTarget1, nil)},
 	}))
-	indexDocument(t, ctx, esClient, index, claimsDoc("doc2", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("doc2", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: internalSearch.RelClaims{refRecord(refProp2, refTarget2, nil)},
 	}))
-	indexDocument(t, ctx, esClient, index, claimsDoc("doc3", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("doc3", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: internalSearch.RelClaims{
 			refRecord(refProp1, refTarget1, nil),
 			refRecord(refProp2, refTarget2, nil),
@@ -328,13 +328,13 @@ func TestResultsGetWithMultipleFiltersIntegration(t *testing.T) {
 	refreshIndex(t, ctx, esClient, index)
 
 	// Multiple filters in the slice act as AND: both references must match.
-	andSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	andSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Filters: []search.Filter{
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop: []identifier.Identifier{refProp1},
 				Ref:  &search.RefFilter{To: []search.ToValue{{ID: refTarget1}}, Direct: nil},
 			},
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop: []identifier.Identifier{refProp2},
 				Ref:  &search.RefFilter{To: []search.ToValue{{ID: refTarget2}}, Direct: nil},
 			},
@@ -418,7 +418,7 @@ func TestResultsGetScoreBoost(t *testing.T) {
 	indexScoreDoc(t, ctx, esClient, index, zeroID, "hello world", &zero)
 	refreshIndex(t, ctx, esClient, index)
 
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Query: "hello world",
 	})
 
@@ -481,7 +481,7 @@ func TestResultsGetExtraFiltersIntegration(t *testing.T) {
 	docA2 := identifier.From("docA2")
 
 	indexInstanceOf := func(id string, class identifier.Identifier) {
-		indexDocument(t, ctx, esClient, index, claimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct
+		indexDocument(t, ctx, esClient, index, claimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 			Rel: internalSearch.RelClaims{refRecord(instanceOf, class, nil)},
 		}))
 	}

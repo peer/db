@@ -51,8 +51,8 @@ func dummyMetadata() *store.DocumentMetadata {
 // makeDocJSON creates a valid document.D JSON for a given ID.
 func makeDocJSON(t *testing.T, id identifier.Identifier) json.RawMessage {
 	t.Helper()
-	doc := document.D{
-		CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
+	doc := document.D{ //nolint:exhaustruct_v5
+		ID: id,
 	}
 	data, errE := x.MarshalWithoutEscapeHTML(doc)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -63,8 +63,8 @@ func makeDocJSON(t *testing.T, id identifier.Identifier) json.RawMessage {
 func newTestBridgeConverter(t *testing.T) *internalSearch.Converter {
 	t.Helper()
 	c, errE := internalSearch.NewConverter(nil, nil, nil, nil, func(_ context.Context, id identifier.Identifier) (*document.D, errors.E) {
-		return &document.D{
-			CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
+		return &document.D{ //nolint:exhaustruct_v5
+			ID: id,
 		}, nil
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -473,20 +473,20 @@ func makePropertyDocJSON(t *testing.T, id identifier.Identifier, inverseOf *iden
 	t.Helper()
 	claims := &document.ClaimTypes{}
 	claims.Reference = append(claims.Reference, document.ReferenceClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-		Prop:      document.Reference{ID: internalCore.InstanceOfPropID},
-		To:        document.Reference{ID: internalCore.PropertyClassID},
+		ID: identifier.New(), Confidence: document.HighConfidence,
+		Prop: document.Reference{ID: internalCore.InstanceOfPropID},
+		To:   document.Reference{ID: internalCore.PropertyClassID},
 	})
 	if inverseOf != nil {
 		claims.Reference = append(claims.Reference, document.ReferenceClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-			Prop:      document.Reference{ID: internalCore.InversePropertyOfPropID},
-			To:        document.Reference{ID: *inverseOf},
+			ID: identifier.New(), Confidence: document.HighConfidence,
+			Prop: document.Reference{ID: internalCore.InversePropertyOfPropID},
+			To:   document.Reference{ID: *inverseOf},
 		})
 	}
-	doc := document.D{
-		CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
-		Claims:       claims,
+	doc := document.D{ //nolint:exhaustruct_v5
+		ID:     id,
+		Claims: claims,
 	}
 	data, errE := x.MarshalWithoutEscapeHTML(doc)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -496,14 +496,14 @@ func makePropertyDocJSON(t *testing.T, id identifier.Identifier, inverseOf *iden
 // makeDocWithRelationJSON creates a document with a relation claim.
 func makeDocWithRelationJSON(t *testing.T, docID, propID, targetID identifier.Identifier) json.RawMessage {
 	t.Helper()
-	doc := document.D{
-		CoreDocument: document.CoreDocument{ID: docID}, //nolint:exhaustruct
+	doc := document.D{ //nolint:exhaustruct_v5
+		ID: docID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
-					CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-					Prop:      document.Reference{ID: propID},
-					To:        document.Reference{ID: targetID},
+					ID: identifier.New(), Confidence: document.HighConfidence,
+					Prop: document.Reference{ID: propID},
+					To:   document.Reference{ID: targetID},
 				},
 			},
 		},
@@ -518,21 +518,19 @@ func makeDocWithRelationJSON(t *testing.T, docID, propID, targetID identifier.Id
 // reference is indexed as a rel record inside the string record's sub container.
 func makeDocWithSubRelationJSON(t *testing.T, docID, parentProp, refProp, targetID identifier.Identifier) json.RawMessage {
 	t.Helper()
-	doc := document.D{
-		CoreDocument: document.CoreDocument{ID: docID}, //nolint:exhaustruct
+	doc := document.D{ //nolint:exhaustruct_v5
+		ID: docID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
-					CoreClaim: document.CoreClaim{
-						ID:         identifier.New(),
-						Confidence: document.HighConfidence,
-						Sub: &document.ClaimTypes{
-							Reference: []document.ReferenceClaim{
-								{
-									CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-									Prop:      document.Reference{ID: refProp},
-									To:        document.Reference{ID: targetID},
-								},
+					ID:         identifier.New(),
+					Confidence: document.HighConfidence,
+					Sub: &document.ClaimTypes{
+						Reference: []document.ReferenceClaim{
+							{
+								ID: identifier.New(), Confidence: document.HighConfidence,
+								Prop: document.Reference{ID: refProp},
+								To:   document.Reference{ID: targetID},
 							},
 						},
 					},
@@ -553,34 +551,34 @@ func makeEmbedClassDoc(classID, relProp, destProp, sourceProp identifier.Identif
 	fieldSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: internalCore.HasPropertyPropID},
-				To:        document.Reference{ID: relProp},
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop: document.Reference{ID: internalCore.HasPropertyPropID},
+				To:   document.Reference{ID: relProp},
 			},
 		},
 		String: []document.StringClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: internalCore.EmbedPropertyPropID},
-				String:    destProp.String() + "=" + sourceProp.String(),
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop:   document.Reference{ID: internalCore.EmbedPropertyPropID},
+				String: destProp.String() + "=" + sourceProp.String(),
 			},
 		},
 	}
 	fieldsSub := &document.ClaimTypes{
 		Has: []document.HasClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence, Sub: fieldSub},
-				Prop:      document.Reference{ID: internalCore.FieldPropID},
+				ID: identifier.New(), Confidence: document.HighConfidence, Sub: fieldSub,
+				Prop: document.Reference{ID: internalCore.FieldPropID},
 			},
 		},
 	}
-	return &document.D{
-		CoreDocument: document.CoreDocument{ID: classID}, //nolint:exhaustruct
+	return &document.D{ //nolint:exhaustruct_v5
+		ID: classID,
 		Claims: &document.ClaimTypes{
 			Has: []document.HasClaim{
 				{
-					CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence, Sub: fieldsSub},
-					Prop:      document.Reference{ID: internalCore.FieldsPropID},
+					ID: identifier.New(), Confidence: document.HighConfidence, Sub: fieldsSub,
+					Prop: document.Reference{ID: internalCore.FieldsPropID},
 				},
 			},
 		},
@@ -594,22 +592,22 @@ func makeEmbedDocJSON(t *testing.T, docID, classID, relProp identifier.Identifie
 	claims := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: internalCore.InstanceOfPropID},
-				To:        document.Reference{ID: classID},
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop: document.Reference{ID: internalCore.InstanceOfPropID},
+				To:   document.Reference{ID: classID},
 			},
 		},
 	}
 	if target != nil {
 		claims.Reference = append(claims.Reference, document.ReferenceClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-			Prop:      document.Reference{ID: relProp},
-			To:        document.Reference{ID: *target},
+			ID: identifier.New(), Confidence: document.HighConfidence,
+			Prop: document.Reference{ID: relProp},
+			To:   document.Reference{ID: *target},
 		})
 	}
-	doc := document.D{
-		CoreDocument: document.CoreDocument{ID: docID}, //nolint:exhaustruct
-		Claims:       claims,
+	doc := document.D{ //nolint:exhaustruct_v5
+		ID:     docID,
+		Claims: claims,
 	}
 	data, errE := x.MarshalWithoutEscapeHTML(doc)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -624,8 +622,8 @@ func makeConverterWithEmbed(t *testing.T, classDoc *document.D, s *bridgeStore) 
 	c, errE := internalSearch.NewConverter(nil, nil, []*document.D{classDoc}, nil, func(ctx context.Context, id identifier.Identifier) (*document.D, errors.E) {
 		data, _, _, _, errE := s.GetLatest(ctx, id)
 		if errors.Is(errE, store.ErrValueNotFound) {
-			return &document.D{
-				CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
+			return &document.D{ //nolint:exhaustruct_v5
+				ID: id,
 			}, nil
 		} else if errE != nil {
 			return nil, errE
@@ -649,31 +647,31 @@ func makeConverterWithInverse(
 ) *internalSearch.Converter {
 	t.Helper()
 
-	propXDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: propX}, //nolint:exhaustruct
+	propXDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: propX,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
-					CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-					Prop:      document.Reference{ID: internalCore.InstanceOfPropID},
-					To:        document.Reference{ID: internalCore.PropertyClassID},
+					ID: identifier.New(), Confidence: document.HighConfidence,
+					Prop: document.Reference{ID: internalCore.InstanceOfPropID},
+					To:   document.Reference{ID: internalCore.PropertyClassID},
 				},
 				{
-					CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-					Prop:      document.Reference{ID: internalCore.InversePropertyOfPropID},
-					To:        document.Reference{ID: propY},
+					ID: identifier.New(), Confidence: document.HighConfidence,
+					Prop: document.Reference{ID: internalCore.InversePropertyOfPropID},
+					To:   document.Reference{ID: propY},
 				},
 			},
 		},
 	}
-	propYDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: propY}, //nolint:exhaustruct
+	propYDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: propY,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
-					CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-					Prop:      document.Reference{ID: internalCore.InstanceOfPropID},
-					To:        document.Reference{ID: internalCore.PropertyClassID},
+					ID: identifier.New(), Confidence: document.HighConfidence,
+					Prop: document.Reference{ID: internalCore.InstanceOfPropID},
+					To:   document.Reference{ID: internalCore.PropertyClassID},
 				},
 			},
 		},
@@ -685,8 +683,8 @@ func makeConverterWithInverse(
 		data, _, _, _, errE := s.GetLatest(ctx, id)
 		if errors.Is(errE, store.ErrValueNotFound) {
 			// Return a minimal document for IDs not in the store (e.g., core property/class IDs).
-			return &document.D{
-				CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
+			return &document.D{ //nolint:exhaustruct_v5
+				ID: id,
 			}, nil
 		} else if errE != nil {
 			return nil, errE
@@ -1838,36 +1836,36 @@ func makeClassDocWithFieldInverse(classID, sourceProp, inverseProp identifier.Id
 	fieldSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: internalCore.HasPropertyPropID},
-				To:        document.Reference{ID: sourceProp},
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop: document.Reference{ID: internalCore.HasPropertyPropID},
+				To:   document.Reference{ID: sourceProp},
 			},
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: internalCore.InversePropertyPropID},
-				To:        document.Reference{ID: inverseProp},
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop: document.Reference{ID: internalCore.InversePropertyPropID},
+				To:   document.Reference{ID: inverseProp},
 			},
 		},
 	}
 	fieldsSub := &document.ClaimTypes{
 		Has: []document.HasClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence, Sub: fieldSub},
-				Prop:      document.Reference{ID: internalCore.FieldPropID},
+				ID: identifier.New(), Confidence: document.HighConfidence, Sub: fieldSub,
+				Prop: document.Reference{ID: internalCore.FieldPropID},
 			},
 		},
 	}
 	claims := &document.ClaimTypes{
 		Has: []document.HasClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence, Sub: fieldsSub},
-				Prop:      document.Reference{ID: internalCore.FieldsPropID},
+				ID: identifier.New(), Confidence: document.HighConfidence, Sub: fieldsSub,
+				Prop: document.Reference{ID: internalCore.FieldsPropID},
 			},
 		},
 	}
-	return &document.D{
-		CoreDocument: document.CoreDocument{ID: classID}, //nolint:exhaustruct
-		Claims:       claims,
+	return &document.D{ //nolint:exhaustruct_v5
+		ID:     classID,
+		Claims: claims,
 	}
 }
 
@@ -1883,8 +1881,8 @@ func makeConverterWithFieldInverse(
 		data, _, _, _, errE := s.GetLatest(ctx, id)
 		if errors.Is(errE, store.ErrValueNotFound) {
 			// Return a minimal document for IDs not in the store (e.g., the class or core property IDs).
-			return &document.D{
-				CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
+			return &document.D{ //nolint:exhaustruct_v5
+				ID: id,
 			}, nil
 		} else if errE != nil {
 			return nil, errE
@@ -1904,26 +1902,26 @@ func makeConverterWithFieldInverse(
 // NAMING string (its display label), and references targetID via refProp.
 func makeSourceDocWithNameJSON(t *testing.T, docID, classID, refProp, targetID identifier.Identifier, name string) json.RawMessage {
 	t.Helper()
-	doc := document.D{
-		CoreDocument: document.CoreDocument{ID: docID}, //nolint:exhaustruct
+	doc := document.D{ //nolint:exhaustruct_v5
+		ID: docID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
-					CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-					Prop:      document.Reference{ID: internalCore.InstanceOfPropID},
-					To:        document.Reference{ID: classID},
+					ID: identifier.New(), Confidence: document.HighConfidence,
+					Prop: document.Reference{ID: internalCore.InstanceOfPropID},
+					To:   document.Reference{ID: classID},
 				},
 				{
-					CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-					Prop:      document.Reference{ID: refProp},
-					To:        document.Reference{ID: targetID},
+					ID: identifier.New(), Confidence: document.HighConfidence,
+					Prop: document.Reference{ID: refProp},
+					To:   document.Reference{ID: targetID},
 				},
 			},
 			String: []document.StringClaim{
 				{
-					CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-					Prop:      document.Reference{ID: internalCore.NamingPropID},
-					String:    name,
+					ID: identifier.New(), Confidence: document.HighConfidence,
+					Prop:   document.Reference{ID: internalCore.NamingPropID},
+					String: name,
 				},
 			},
 		},
@@ -2011,24 +2009,24 @@ func makeMarkedDocWithRelationJSON(t *testing.T, docID, relProp, targetID, marke
 	claims := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: relProp},
-				To:        document.Reference{ID: targetID},
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop: document.Reference{ID: relProp},
+				To:   document.Reference{ID: targetID},
 			},
 		},
 	}
 	if marked {
 		claims.String = []document.StringClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: markerProp},
-				String:    "hidden",
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop:   document.Reference{ID: markerProp},
+				String: "hidden",
 			},
 		}
 	}
-	doc := document.D{
-		CoreDocument: document.CoreDocument{ID: docID}, //nolint:exhaustruct
-		Claims:       claims,
+	doc := document.D{ //nolint:exhaustruct_v5
+		ID:     docID,
+		Claims: claims,
 	}
 	data, errE := x.MarshalWithoutEscapeHTML(doc)
 	require.NoError(t, errE, "% -+#.1v", errE)

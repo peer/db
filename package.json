@@ -9,7 +9,7 @@
     "url": "https://gitlab.com/peerdb/peerdb"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "repository": {
     "type": "git",

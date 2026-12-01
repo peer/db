@@ -69,7 +69,7 @@ func TestErrorDetailsEmptyFields(t *testing.T) {
 func TestErrorDetailsPartialFields(t *testing.T) {
 	t.Parallel()
 
-	e := &pgconn.PgError{ //nolint:exhaustruct
+	e := &pgconn.PgError{ //nolint:exhaustruct_v5
 		Severity: "WARNING",
 		Code:     "42P01",
 		Message:  "relation does not exist",
@@ -102,7 +102,7 @@ func TestWithPgxErrorPlainError(t *testing.T) {
 func TestWithPgxErrorPgError(t *testing.T) {
 	t.Parallel()
 
-	pgErr := &pgconn.PgError{ //nolint:exhaustruct
+	pgErr := &pgconn.PgError{ //nolint:exhaustruct_v5
 		Severity: "ERROR",
 		Code:     "23505",
 		Message:  "unique violation",

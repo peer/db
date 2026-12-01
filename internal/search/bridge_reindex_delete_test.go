@@ -24,22 +24,22 @@ func makeInversePropertyDoc(id, inverseOf identifier.Identifier) *document.D {
 	claims := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: internalCore.InstanceOfPropID},
-				To:        document.Reference{ID: internalCore.PropertyClassID},
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop: document.Reference{ID: internalCore.InstanceOfPropID},
+				To:   document.Reference{ID: internalCore.PropertyClassID},
 			},
 		},
 	}
 	if inverseOf != (identifier.Identifier{}) {
 		claims.Reference = append(claims.Reference, document.ReferenceClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-			Prop:      document.Reference{ID: internalCore.InversePropertyOfPropID},
-			To:        document.Reference{ID: inverseOf},
+			ID: identifier.New(), Confidence: document.HighConfidence,
+			Prop: document.Reference{ID: internalCore.InversePropertyOfPropID},
+			To:   document.Reference{ID: inverseOf},
 		})
 	}
-	return &document.D{
-		CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
-		Claims:       claims,
+	return &document.D{ //nolint:exhaustruct_v5
+		ID:     id,
+		Claims: claims,
 	}
 }
 
@@ -79,8 +79,8 @@ func TestBridgeReindexDoesNotResurrectDeletedDocument(t *testing.T) {
 	getDocument := func(ctx context.Context, id identifier.Identifier) (*document.D, errors.E) {
 		data, _, _, _, errE := s.GetLatest(ctx, id)
 		if errors.Is(errE, store.ErrValueNotFound) { // ErrValueDeleted wraps ErrValueNotFound.
-			return &document.D{
-				CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
+			return &document.D{ //nolint:exhaustruct_v5
+				ID: id,
 			}, nil
 		} else if errE != nil {
 			return nil, errE

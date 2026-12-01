@@ -551,7 +551,7 @@ func TestDocuments_TimeIntervalWithNoneBounds(t *testing.T) {
 	docs := []any{
 		&DocWithInterval{
 			ID: []string{"test", "doc1"},
-			Period: core.Interval[core.Time]{ //nolint:exhaustruct
+			Period: core.Interval[core.Time]{ //nolint:exhaustruct_v5
 				From:     &core.Time{Time: start, Precision: document.TimePrecisionDay},
 				ToIsNone: true,
 			},
@@ -579,7 +579,7 @@ func TestDocuments_TimeIntervalWithOpenBound(t *testing.T) {
 	docs := []any{
 		&DocWithInterval{
 			ID: []string{"test", "doc1"},
-			Period: core.Interval[core.Time]{ //nolint:exhaustruct
+			Period: core.Interval[core.Time]{ //nolint:exhaustruct_v5
 				From:       &core.Time{Time: start, Precision: document.TimePrecisionDay},
 				FromIsOpen: true,
 				To:         &core.Time{Time: end, Precision: document.TimePrecisionDay},
@@ -609,7 +609,7 @@ func TestDocuments_TimeIntervalMissingBound(t *testing.T) {
 	docs := []any{
 		&DocWithInterval{
 			ID: []string{"test", "doc1"},
-			Period: core.Interval[core.Time]{ //nolint:exhaustruct
+			Period: core.Interval[core.Time]{ //nolint:exhaustruct_v5
 				To: &core.Time{Time: end, Precision: document.TimePrecisionDay},
 			},
 		},
@@ -631,7 +631,7 @@ func TestDocuments_AmountIntervalWithUnknownBounds(t *testing.T) {
 	docs := []any{
 		&DocWithAmountInterval{
 			ID: []string{"test", "doc1"},
-			Cardinality: core.Interval[core.Amount[int]]{ //nolint:exhaustruct
+			Cardinality: core.Interval[core.Amount[int]]{ //nolint:exhaustruct_v5
 				FromIsUnknown: true,
 				To:            &core.Amount[int]{Amount: 10, Precision: 1},
 			},
@@ -662,7 +662,7 @@ func TestDocuments_AmountIntervalWithNoneBounds(t *testing.T) {
 	docs := []any{
 		&DocWithAmountInterval{
 			ID: []string{"test", "doc1"},
-			Cardinality: core.Interval[core.Amount[int]]{ //nolint:exhaustruct
+			Cardinality: core.Interval[core.Amount[int]]{ //nolint:exhaustruct_v5
 				From:     &core.Amount[int]{Amount: 1, Precision: 1},
 				ToIsNone: true,
 			},
@@ -693,7 +693,7 @@ func TestDocuments_AmountIntervalWithOpenBound(t *testing.T) {
 	docs := []any{
 		&DocWithAmountInterval{
 			ID: []string{"test", "doc1"},
-			Cardinality: core.Interval[core.Amount[int]]{ //nolint:exhaustruct
+			Cardinality: core.Interval[core.Amount[int]]{ //nolint:exhaustruct_v5
 				From:       &core.Amount[int]{Amount: 1, Precision: 1},
 				FromIsOpen: true,
 				To:         &core.Amount[int]{Amount: 10, Precision: 1},
@@ -726,7 +726,7 @@ func TestDocuments_AmountIntervalMissingBound(t *testing.T) {
 	docs := []any{
 		&DocWithAmountInterval{
 			ID: []string{"test", "doc1"},
-			Cardinality: core.Interval[core.Amount[int]]{ //nolint:exhaustruct
+			Cardinality: core.Interval[core.Amount[int]]{ //nolint:exhaustruct_v5
 				From: &core.Amount[int]{Amount: 1, Precision: 1},
 				// To is nil with no flags.
 			},
@@ -845,7 +845,7 @@ func TestDocuments_AmountRangeClaim(t *testing.T) {
 	docs := []any{
 		&DocWithAmountInterval{
 			ID: []string{"test", "doc1"},
-			Cardinality: core.Interval[core.Amount[int]]{ //nolint:exhaustruct
+			Cardinality: core.Interval[core.Amount[int]]{ //nolint:exhaustruct_v5
 				From: &core.Amount[int]{Amount: 1, Precision: 1},
 				To:   &core.Amount[int]{Amount: 10, Precision: 1},
 			},
@@ -1354,8 +1354,8 @@ func TestDocuments_EmbeddedDocID(t *testing.T) {
 	mnemonics := createMnemonics()
 	docs := []any{
 		&DocWithEmbedded{
-			BaseDocFields: BaseDocFields{ID: []string{"test", "doc1"}},
-			Name:          "Test Document",
+			ID:   []string{"test", "doc1"},
+			Name: "Test Document",
 		},
 	}
 
@@ -1381,11 +1381,9 @@ func TestDocuments_NestedEmbeddedDocID(t *testing.T) {
 	mnemonics := createMnemonics()
 	docs := []any{
 		&DocWithNestedEmbedded{
-			MiddleFields: MiddleFields{
-				BaseDocFields: BaseDocFields{ID: []string{"test", "doc1"}},
-				Description:   "A description",
-			},
-			Title: "A title",
+			ID:          []string{"test", "doc1"},
+			Description: "A description",
+			Title:       "A title",
 		},
 	}
 
@@ -1413,12 +1411,10 @@ func TestDocuments_EmbeddedProperties(t *testing.T) {
 
 	docs := []any{
 		&DocWithEmbeddedProperties{
-			ID: []string{"test", "doc1"},
-			EmbeddedProperties: EmbeddedProperties{
-				Name:   "John Doe",
-				Author: []core.Ref{{ID: []string{"author", "1"}}},
-			},
-			Extra: "Extra info",
+			ID:     []string{"test", "doc1"},
+			Name:   "John Doe",
+			Author: []core.Ref{{ID: []string{"author", "1"}}},
+			Extra:  "Extra info",
 		},
 	}
 
@@ -1465,14 +1461,10 @@ func TestDocuments_EmbeddedLikeCore(t *testing.T) {
 
 	docs := []any{
 		&Property{
-			PropertyFields: PropertyFields{
-				Name:     "Test Property",
-				Mnemonic: "TEST",
-			},
-			DocumentFields: DocumentFields{
-				ID:         []string{"test", "PROP"},
-				InstanceOf: []core.Ref{{ID: []string{"core", "PROPERTY"}}},
-			},
+			Name:       "Test Property",
+			Mnemonic:   "TEST",
+			ID:         []string{"test", "PROP"},
+			InstanceOf: []core.Ref{{ID: []string{"core", "PROPERTY"}}},
 		},
 	}
 
@@ -1525,9 +1517,9 @@ func TestDocuments_MultipleEmbeddedSameLevel(t *testing.T) {
 
 	docs := []any{
 		&MultiEmbedded{
-			IDFields:   IDFields{ID: []string{"test", "doc1"}},
-			NameFields: NameFields{Name: "Test"},
-			CodeFields: CodeFields{Code: "ABC"},
+			ID:   []string{"test", "doc1"},
+			Name: "Test",
+			Code: "ABC",
 		},
 	}
 
@@ -3047,13 +3039,11 @@ func TestDocuments_EmbeddedStructWithPropertySkip(t *testing.T) {
 
 	docs := []any{
 		&DocWithSkippedEmbedded{
-			SkippedEmbedded: SkippedEmbedded{
-				Field1: "Value1",
-				Field2: "Value2",
-			},
-			ID:    []string{"test", "doc1"},
-			Name:  "Test",
-			Extra: "Extra",
+			Field1: "Value1",
+			Field2: "Value2",
+			ID:     []string{"test", "doc1"},
+			Name:   "Test",
+			Extra:  "Extra",
 		},
 	}
 
@@ -3117,13 +3107,9 @@ func TestDocuments_ComplexSharedPropertyWithSubAndValue(t *testing.T) {
 
 	docs := []any{
 		&DocComplex{
-			EmbeddedSharedA: EmbeddedSharedA{
-				Field1: "From Embedded A1",
-				Field2: "From Embedded A2",
-			},
-			EmbeddedSharedB: EmbeddedSharedB{
-				Field3: []string{"From Embedded B1", "From Embedded B2"},
-			},
+			Field1:     "From Embedded A1",
+			Field2:     "From Embedded A2",
+			Field3:     []string{"From Embedded B1", "From Embedded B2"},
 			ID:         []string{"test", "complex"},
 			TopShared1: "From Top 1",
 			TopShared2: []string{"From Top 2a", "From Top 2b"},
@@ -3333,10 +3319,8 @@ func TestDocuments_EdgeCases(t *testing.T) {
 
 		docs := []any{
 			&DocWithEmbeddedStructError{
-				ID: []string{"doc1"},
-				Embedded: Embedded{
-					Invalid: make(chan int),
-				},
+				ID:      []string{"doc1"},
+				Invalid: make(chan int),
 			},
 		}
 
@@ -3409,7 +3393,7 @@ func TestDocuments_ConflictingTags(t *testing.T) {
 		t.Parallel()
 
 		docs := []any{
-			&DocWithConflictingTags{ //nolint:exhaustruct
+			&DocWithConflictingTags{ //nolint:exhaustruct_v5
 				ID:            []string{"doc1"},
 				IdentifierStr: "test-id",
 			},
@@ -3424,7 +3408,7 @@ func TestDocuments_ConflictingTags(t *testing.T) {
 		t.Parallel()
 
 		docs := []any{
-			&DocWithConflictingTags{ //nolint:exhaustruct
+			&DocWithConflictingTags{ //nolint:exhaustruct_v5
 				ID:      []string{"doc1"},
 				LinkStr: "https://example.com",
 			},
@@ -3439,7 +3423,7 @@ func TestDocuments_ConflictingTags(t *testing.T) {
 		t.Parallel()
 
 		docs := []any{
-			&DocWithConflictingTags{ //nolint:exhaustruct
+			&DocWithConflictingTags{ //nolint:exhaustruct_v5
 				ID:      []string{"doc1"},
 				HTMLStr: "test",
 			},
@@ -3618,7 +3602,7 @@ func TestDocuments_IntervalEdgeCases(t *testing.T) {
 		docs := []any{
 			&DocWithIntervalVariants{
 				ID: []string{"doc1"},
-				Interval: core.Interval[core.Time]{ //nolint:exhaustruct
+				Interval: core.Interval[core.Time]{ //nolint:exhaustruct_v5
 					From: &core.Time{
 						Time:      start,
 						Precision: document.TimePrecisionSecond,
@@ -3654,7 +3638,7 @@ func TestDocuments_IntervalEdgeCases(t *testing.T) {
 		docs := []any{
 			&DocWithIntervalVariants{
 				ID: []string{"doc1"},
-				Interval: core.Interval[core.Time]{ //nolint:exhaustruct
+				Interval: core.Interval[core.Time]{ //nolint:exhaustruct_v5
 					From: nil,
 					To: &core.Time{
 						Time:      end,
@@ -3677,7 +3661,7 @@ func TestDocuments_IntervalEdgeCases(t *testing.T) {
 		docs := []any{
 			&DocWithIntervalVariants{
 				ID: []string{"doc1"},
-				Interval: core.Interval[core.Time]{ //nolint:exhaustruct
+				Interval: core.Interval[core.Time]{ //nolint:exhaustruct_v5
 					From:          nil, // From is unknown (no concrete value).
 					FromIsUnknown: true,
 					To: &core.Time{
@@ -3744,13 +3728,11 @@ func TestDocuments_EmbeddedStructEquivalence(t *testing.T) {
 	}
 
 	embeddedDoc := &DocEmbeddedEquivalent{
-		ID: []string{"test", "doc"},
-		CommonFields: CommonFields{
-			Name:        "Test Document",
-			Description: "A test <b>description</b>",
-			Age:         42,
-			IsActive:    true,
-		},
+		ID:          []string{"test", "doc"},
+		Name:        "Test Document",
+		Description: "A test <b>description</b>",
+		Age:         42,
+		IsActive:    true,
 	}
 
 	flatResult, errE := transform.Documents(t.Context(), mnemonics, []any{flatDoc})
@@ -3802,12 +3784,8 @@ func TestDocuments_MultiLevelEmbeddedEquivalence(t *testing.T) {
 	nestedDoc := &DocMultiLevelEmbedded{
 		ID:     []string{"nested", "doc"},
 		Field0: "value0",
-		MiddleEmbeddedFields: MiddleEmbeddedFields{
-			InnerEmbeddedFields: InnerEmbeddedFields{
-				Field1: "value1",
-			},
-			Field2: "value2",
-		},
+		Field1: "value1",
+		Field2: "value2",
 		Field3: "value3",
 	}
 
@@ -6090,7 +6068,7 @@ func TestDocuments_IntervalToPrecisionHigher(t *testing.T) {
 	docs := []any{
 		&DocWithIntervalPrecision{
 			ID: []string{"test", "doc1"},
-			Duration: core.Interval[core.Time]{ //nolint:exhaustruct
+			Duration: core.Interval[core.Time]{ //nolint:exhaustruct_v5
 				From: &core.Time{
 					Time:      start,
 					Precision: document.TimePrecisionDay,
@@ -6226,9 +6204,7 @@ func TestDocuments_EmbeddedDocIDError(t *testing.T) {
 
 	_, errE := transform.Documents(t.Context(), map[string][]string{}, []any{
 		&DocWrapper{
-			OuterWithBadEmbeddedID: OuterWithBadEmbeddedID{
-				EmbeddedBadID: EmbeddedBadID{ID: 42},
-			},
+			ID: 42,
 		},
 	})
 	require.Error(t, errE)
@@ -6373,7 +6349,7 @@ func TestDocuments_NumericPrecisionOnCoreAmountErrors(t *testing.T) {
 	docs := []any{
 		&DocCoreAmountWithPrecision{
 			ID:    []string{"test", "doc1"},
-			Width: core.Amount[float64]{Amount: 1.5}, //nolint:exhaustruct
+			Width: core.Amount[float64]{Amount: 1.5}, //nolint:exhaustruct_v5
 		},
 	}
 
@@ -7345,7 +7321,7 @@ func TestDocuments_TypeTagOnTimeIntervalErrors(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Period: core.Interval[core.Time]{ //nolint:exhaustruct
+			Period: core.Interval[core.Time]{ //nolint:exhaustruct_v5
 				From: &core.Time{Time: now, Precision: document.TimePrecisionDay},
 				To:   &core.Time{Time: now.Add(time.Hour), Precision: document.TimePrecisionDay},
 			},
@@ -7370,7 +7346,7 @@ func TestDocuments_PrecisionOnTimeIntervalErrors(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Period: core.Interval[core.Time]{ //nolint:exhaustruct
+			Period: core.Interval[core.Time]{ //nolint:exhaustruct_v5
 				From: &core.Time{Time: now, Precision: document.TimePrecisionDay},
 				To:   &core.Time{Time: now.Add(time.Hour), Precision: document.TimePrecisionDay},
 			},
@@ -7395,7 +7371,7 @@ func TestDocuments_LocationOnTimeIntervalErrors(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Period: core.Interval[core.Time]{ //nolint:exhaustruct
+			Period: core.Interval[core.Time]{ //nolint:exhaustruct_v5
 				From: &core.Time{Time: now, Precision: document.TimePrecisionDay},
 				To:   &core.Time{Time: now.Add(time.Hour), Precision: document.TimePrecisionDay},
 			},
@@ -7420,7 +7396,7 @@ func TestDocuments_TimeIntervalFromIsNone(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Period: core.Interval[core.Time]{ //nolint:exhaustruct
+			Period: core.Interval[core.Time]{ //nolint:exhaustruct_v5
 				FromIsNone: true,
 				To:         &core.Time{Time: now, Precision: document.TimePrecisionDay},
 			},
@@ -7453,7 +7429,7 @@ func TestDocuments_TimeIntervalToMissing(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Period: core.Interval[core.Time]{ //nolint:exhaustruct
+			Period: core.Interval[core.Time]{ //nolint:exhaustruct_v5
 				From: &core.Time{Time: now, Precision: document.TimePrecisionDay},
 				// To is nil with no flags.
 			},
@@ -7477,7 +7453,7 @@ func TestDocuments_TypeTagOnAmountIntervalErrors(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct
+			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct_v5
 				From: &core.Amount[int]{Amount: 1, Precision: 1},
 				To:   &core.Amount[int]{Amount: 10, Precision: 1},
 			},
@@ -7501,7 +7477,7 @@ func TestDocuments_PrecisionOnAmountIntervalErrors(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct
+			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct_v5
 				From: &core.Amount[int]{Amount: 1, Precision: 1},
 				To:   &core.Amount[int]{Amount: 10, Precision: 1},
 			},
@@ -7525,7 +7501,7 @@ func TestDocuments_LocationOnAmountIntervalErrors(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct
+			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct_v5
 				From: &core.Amount[int]{Amount: 1, Precision: 1},
 				To:   &core.Amount[int]{Amount: 10, Precision: 1},
 			},
@@ -7573,7 +7549,7 @@ func TestDocuments_AmountIntervalFromMissing(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct
+			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct_v5
 				// From is nil with no flags.
 				To: &core.Amount[int]{Amount: 10, Precision: 1},
 			},
@@ -7597,7 +7573,7 @@ func TestDocuments_AmountIntervalFromIsNone(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct
+			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct_v5
 				FromIsNone: true,
 				To:         &core.Amount[int]{Amount: 10, Precision: 1},
 			},
@@ -7630,7 +7606,7 @@ func TestDocuments_AmountIntervalToIsNone(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct
+			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct_v5
 				From:     &core.Amount[int]{Amount: 1, Precision: 1},
 				ToIsNone: true,
 			},
@@ -7663,7 +7639,7 @@ func TestDocuments_AmountIntervalToIsUnknown(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct
+			Range: core.Interval[core.Amount[int]]{ //nolint:exhaustruct_v5
 				From:        &core.Amount[int]{Amount: 1, Precision: 1},
 				ToIsUnknown: true,
 			},
@@ -7695,7 +7671,7 @@ func TestDocuments_AmountIntervalInfinityFromErrors(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Range: core.Interval[core.Amount[float64]]{ //nolint:exhaustruct
+			Range: core.Interval[core.Amount[float64]]{ //nolint:exhaustruct_v5
 				From: &core.Amount[float64]{Amount: math.Inf(1), Precision: 1},
 				To:   &core.Amount[float64]{Amount: 10, Precision: 1},
 			},
@@ -7719,7 +7695,7 @@ func TestDocuments_AmountIntervalInfinityToErrors(t *testing.T) {
 	docs := []any{
 		&Doc{
 			ID: []string{"test", "doc1"},
-			Range: core.Interval[core.Amount[float64]]{ //nolint:exhaustruct
+			Range: core.Interval[core.Amount[float64]]{ //nolint:exhaustruct_v5
 				From: &core.Amount[float64]{Amount: 1, Precision: 1},
 				To:   &core.Amount[float64]{Amount: math.Inf(-1), Precision: 1},
 			},

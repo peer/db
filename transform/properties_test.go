@@ -11,7 +11,7 @@ import (
 	"gitlab.com/peerdb/peerdb/transform"
 )
 
-//nolint:exhaustruct
+//nolint:exhaustruct_v5
 func TestMnemonics(t *testing.T) {
 	t.Parallel()
 
@@ -32,12 +32,8 @@ func TestMnemonics(t *testing.T) {
 			name: "SingleProperty",
 			documents: []any{
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "NAME",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{"prop1"},
-					},
+					Mnemonic: "NAME",
+					ID:       []string{"prop1"},
 				},
 			},
 			expected: map[string][]string{
@@ -49,28 +45,16 @@ func TestMnemonics(t *testing.T) {
 			name: "MultipleProperties",
 			documents: []any{
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "NAME",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{"prop1"},
-					},
+					Mnemonic: "NAME",
+					ID:       []string{"prop1"},
 				},
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "AGE",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{"prop2"},
-					},
+					Mnemonic: "AGE",
+					ID:       []string{"prop2"},
 				},
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "EMAIL",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{"prop3"},
-					},
+					Mnemonic: "EMAIL",
+					ID:       []string{"prop3"},
 				},
 			},
 			expected: map[string][]string{
@@ -84,20 +68,12 @@ func TestMnemonics(t *testing.T) {
 			name: "PropertyWithoutMnemonic",
 			documents: []any{
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{"prop1"},
-					},
+					Mnemonic: "",
+					ID:       []string{"prop1"},
 				},
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "NAME",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{"prop2"},
-					},
+					Mnemonic: "NAME",
+					ID:       []string{"prop2"},
 				},
 			},
 			expected: map[string][]string{
@@ -109,20 +85,12 @@ func TestMnemonics(t *testing.T) {
 			name: "PropertyWithoutID",
 			documents: []any{
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "NAME",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{},
-					},
+					Mnemonic: "NAME",
+					ID:       []string{},
 				},
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "AGE",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{"prop2"},
-					},
+					Mnemonic: "AGE",
+					ID:       []string{"prop2"},
 				},
 			},
 			expected: map[string][]string{
@@ -134,20 +102,12 @@ func TestMnemonics(t *testing.T) {
 			name: "PropertyWithNilID",
 			documents: []any{
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "NAME",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: nil,
-					},
+					Mnemonic: "NAME",
+					ID:       nil,
 				},
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "AGE",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{"prop2"},
-					},
+					Mnemonic: "AGE",
+					ID:       []string{"prop2"},
 				},
 			},
 			expected: map[string][]string{
@@ -159,20 +119,12 @@ func TestMnemonics(t *testing.T) {
 			name: "DuplicateMnemonic",
 			documents: []any{
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "NAME",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{"prop1"},
-					},
+					Mnemonic: "NAME",
+					ID:       []string{"prop1"},
 				},
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "NAME",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{"prop2"},
-					},
+					Mnemonic: "NAME",
+					ID:       []string{"prop2"},
 				},
 			},
 			expected:  nil,
@@ -183,22 +135,14 @@ func TestMnemonics(t *testing.T) {
 			name: "MixedDocumentTypes",
 			documents: []any{
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "NAME",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{"prop1"},
-					},
+					Mnemonic: "NAME",
+					ID:       []string{"prop1"},
 				},
 				"not a property",
 				123,
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "AGE",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{"prop2"},
-					},
+					Mnemonic: "AGE",
+					ID:       []string{"prop2"},
 				},
 			},
 			expected: map[string][]string{
@@ -221,12 +165,8 @@ func TestMnemonics(t *testing.T) {
 			name: "PropertyWithMultiPartID",
 			documents: []any{
 				&core.Property{
-					PropertyFields: core.PropertyFields{
-						Mnemonic: "COMPLEX_ID",
-					},
-					DocumentFields: core.DocumentFields{
-						ID: []string{"part1", "part2", "part3"},
-					},
+					Mnemonic: "COMPLEX_ID",
+					ID:       []string{"part1", "part2", "part3"},
 				},
 			},
 			expected: map[string][]string{
@@ -253,7 +193,7 @@ func TestMnemonics(t *testing.T) {
 	}
 }
 
-//nolint:exhaustruct
+//nolint:exhaustruct_v5
 func TestMnemonics_ContextCancelled(t *testing.T) {
 	t.Parallel()
 
@@ -262,8 +202,8 @@ func TestMnemonics_ContextCancelled(t *testing.T) {
 
 	docs := []any{
 		&core.Property{
-			PropertyFields: core.PropertyFields{Mnemonic: "NAME"},
-			DocumentFields: core.DocumentFields{ID: []string{"p1"}},
+			Mnemonic: "NAME",
+			ID:       []string{"p1"},
 		},
 	}
 

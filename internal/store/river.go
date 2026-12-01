@@ -18,7 +18,6 @@ import (
 	"github.com/riverqueue/river/rivermigrate"
 	"github.com/riverqueue/river/rivertype"
 	"github.com/rs/zerolog"
-	slogzerolog "github.com/samber/slog-zerolog/v2"
 	"gitlab.com/tozd/go/errors"
 	"gitlab.com/tozd/go/x"
 	z "gitlab.com/tozd/go/zerolog"
@@ -389,20 +388,12 @@ func RiverDispatcher[T river.JobArgs, W river.Worker[T]](r *River, create func()
 func NewRiver(
 	ctx context.Context, logger zerolog.Logger, withContext z.WithContextFunc, dbpool *pgxpool.Pool, schema string,
 ) (*River, errors.E) {
-	l := slog.New(slogzerolog.Option{
-		Level:           slogzerolog.ZeroLogLeveler{Logger: &logger},
-		Logger:          &logger,
-		NoTimestamp:     true,
-		Converter:       nil,
-		AttrFromContext: nil,
-		AddSource:       false,
-		ReplaceAttr:     nil,
-	}.NewZerologHandler())
+	l := slog.New(zerolog.NewSlogHandler(logger))
 
 	driver := riverpgxv5.New(dbpool)
 
 	workers := river.NewWorkers()
-	riverClient, err := river.NewClient(driver, &river.Config{ //nolint:exhaustruct
+	riverClient, err := river.NewClient(driver, &river.Config{ //nolint:exhaustruct_v5
 		Workers: workers,
 		Middleware: []rivertype.Middleware{
 			&JobLoggingMiddleware{MiddlewareDefaults: river.MiddlewareDefaults{}, WithContext: withContext},

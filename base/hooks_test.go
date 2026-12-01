@@ -81,8 +81,8 @@ func addStringHook(value string) docPostHook {
 func TestWithDocumentHooksPostModifies(t *testing.T) {
 	t.Parallel()
 
-	b := &base.B{DocumentPostHooks: []docPostHook{addStringHook("injected")}}                     //nolint:exhaustruct
-	in := &document.D{CoreDocument: document.CoreDocument{ID: testDocID}}                         //nolint:exhaustruct
+	b := &base.B{DocumentPostHooks: []docPostHook{addStringHook("injected")}}                     //nolint:exhaustruct_v5
+	in := &document.D{ID: testDocID}                                                              //nolint:exhaustruct_v5
 	doc, _, _, _, errE := b.TestingWithDocumentHooks(t.Context(), testDocID, nil, fetchOf(t, in)) //nolint:dogsled
 	require.NoError(t, errE, "% -+#.1v", errE)
 	require.NotNil(t, doc)
@@ -92,8 +92,8 @@ func TestWithDocumentHooksPostModifies(t *testing.T) {
 func TestWithDocumentHooksMultiplePost(t *testing.T) {
 	t.Parallel()
 
-	b := &base.B{DocumentPostHooks: []docPostHook{addStringHook("first"), addStringHook("second")}} //nolint:exhaustruct
-	in := &document.D{CoreDocument: document.CoreDocument{ID: testDocID}}                           //nolint:exhaustruct
+	b := &base.B{DocumentPostHooks: []docPostHook{addStringHook("first"), addStringHook("second")}} //nolint:exhaustruct_v5
+	in := &document.D{ID: testDocID}                                                                //nolint:exhaustruct_v5
 	doc, _, _, _, errE := b.TestingWithDocumentHooks(t.Context(), testDocID, nil, fetchOf(t, in))   //nolint:dogsled
 	require.NoError(t, errE, "% -+#.1v", errE)
 	require.NotNil(t, doc)
@@ -110,8 +110,8 @@ func TestWithDocumentHooksPostError(t *testing.T) {
 			return nil, metadata, version, parentChangesets, errors.New("post hook failed")
 		},
 	}
-	b := &base.B{DocumentPostHooks: post}                                                       //nolint:exhaustruct
-	in := &document.D{CoreDocument: document.CoreDocument{ID: testDocID}}                       //nolint:exhaustruct
+	b := &base.B{DocumentPostHooks: post}                                                       //nolint:exhaustruct_v5
+	in := &document.D{ID: testDocID}                                                            //nolint:exhaustruct_v5
 	_, _, _, _, errE := b.TestingWithDocumentHooks(t.Context(), testDocID, nil, fetchOf(t, in)) //nolint:dogsled
 	assert.EqualError(t, errE, "post hook failed")
 }
@@ -129,7 +129,7 @@ func TestWithDocumentHooksPreErrorSkipsFetch(t *testing.T) {
 		fetched = true
 		return nil, nil, store.Version{}, nil, nil
 	}
-	b := &base.B{DocumentPreHooks: pre}                                                //nolint:exhaustruct
+	b := &base.B{DocumentPreHooks: pre}                                                //nolint:exhaustruct_v5
 	_, _, _, _, errE := b.TestingWithDocumentHooks(t.Context(), testDocID, nil, fetch) //nolint:dogsled
 	assert.EqualError(t, errE, "pre hook failed")
 	assert.False(t, fetched, "fetch must not run when a pre-hook fails")
@@ -147,7 +147,7 @@ func TestWithDocumentHooksDeleted(t *testing.T) {
 			return doc, metadata, version, parentChangesets, errE
 		},
 	}
-	b := &base.B{DocumentPostHooks: post}                                                          //nolint:exhaustruct
+	b := &base.B{DocumentPostHooks: post}                                                          //nolint:exhaustruct_v5
 	doc, _, _, _, errE := b.TestingWithDocumentHooks(t.Context(), testDocID, nil, fetchOf(t, nil)) //nolint:dogsled
 	require.NoError(t, errE, "% -+#.1v", errE)
 	assert.Nil(t, doc)
@@ -165,7 +165,7 @@ func TestDocumentPostHooksLatest(t *testing.T) {
 
 	docBase := []string{"test", identifier.New().String()}
 	id := identifier.From(docBase...)
-	in := &document.D{CoreDocument: document.CoreDocument{ID: id, Base: docBase}}
+	in := &document.D{ID: id, Base: docBase}
 	errE := b.InsertDocument(ctx, in)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	_, _, version, _, errE := b.GetDocumentLatest(ctx, id) //nolint:dogsled
@@ -257,7 +257,7 @@ func TestDocumentPostHooksLatest(t *testing.T) {
 func TestGetDocumentFromChangesetRunsPreHooks(t *testing.T) {
 	t.Parallel()
 
-	b := &base.B{ //nolint:exhaustruct
+	b := &base.B{ //nolint:exhaustruct_v5
 		DocumentPreHooks: []docPreHook{
 			func(_ context.Context, _ identifier.Identifier, _ *store.Version) errors.E {
 				return errors.WithStack(auth.ErrAccessDenied)
@@ -273,7 +273,7 @@ func TestGetDocumentFromChangesetRunsPreHooks(t *testing.T) {
 func TestGetFileFromChangesetRunsPreHooks(t *testing.T) {
 	t.Parallel()
 
-	b := &base.B{ //nolint:exhaustruct
+	b := &base.B{ //nolint:exhaustruct_v5
 		FilePreHooks: []func(ctx context.Context, id identifier.Identifier, version *store.Version) errors.E{
 			func(_ context.Context, _ identifier.Identifier, _ *store.Version) errors.E {
 				return errors.WithStack(auth.ErrAccessDenied)

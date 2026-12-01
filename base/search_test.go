@@ -20,7 +20,7 @@ func TestDefaultSearchQueryHook(t *testing.T) {
 
 	prop := identifier.From("prop")
 	class := identifier.From("class")
-	b := &base.B{ //nolint:exhaustruct
+	b := &base.B{ //nolint:exhaustruct_v5
 		Roles: map[string]auth.RoleGrants{
 			auth.RoleEveryone: auth.MustParseRoleGrants(map[string][]string{
 				auth.ActionReadCode: {prop.String() + "=" + class.String()},
@@ -54,7 +54,7 @@ func TestDefaultSearchQueryHook(t *testing.T) {
 		testutils.QueryJSON(t, q))
 
 	// A site whose grants make every document readable by everyone gets no restriction for any caller.
-	openBase := &base.B{ //nolint:exhaustruct
+	openBase := &base.B{ //nolint:exhaustruct_v5
 		Roles: map[string]auth.RoleGrants{
 			auth.RoleEveryone: auth.MustParseRoleGrants(map[string][]string{auth.ActionReadCode: {auth.ScopeDocuments}}),
 		},

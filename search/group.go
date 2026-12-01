@@ -276,7 +276,7 @@ func foldHits(aggs map[string]types.Aggregate) ([]Result, errors.E) {
 	out := make([]Result, 0, len(hits.Hits.Hits))
 	for _, hit := range hits.Hits.Hits {
 		if hit.Id_ != nil {
-			out = append(out, Result{ID: *hit.Id_}) //nolint:exhaustruct
+			out = append(out, Result{ID: *hit.Id_}) //nolint:exhaustruct_v5
 		}
 	}
 	return out, nil

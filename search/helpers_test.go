@@ -222,7 +222,7 @@ func indexAmountDoc(t *testing.T, ctx context.Context, esClient *elasticsearch.T
 
 	from := *value - 0.5
 	to := *value + 0.5
-	indexDocument(t, ctx, esClient, index, claimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Amount: internalSearch.AmountClaims{amountRecord(amountProp, &unitID, &from, &to, nil)},
 	}))
 }
@@ -235,7 +235,7 @@ func indexAmountDoc(t *testing.T, ctx context.Context, esClient *elasticsearch.T
 func indexAmountIntervalDoc(t *testing.T, ctx context.Context, esClient *elasticsearch.TypedClient, index, id string, amountProp identifier.Identifier, unit *identifier.Identifier, from, to *float64) { //nolint:revive,lll
 	t.Helper()
 
-	indexDocument(t, ctx, esClient, index, claimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Amount: internalSearch.AmountClaims{amountRecord(amountProp, unit, from, to, nil)},
 	}))
 }
@@ -250,7 +250,7 @@ func indexTimePointDoc(t *testing.T, ctx context.Context, esClient *elasticsearc
 
 	from := *value
 	to := *value + 1
-	indexDocument(t, ctx, esClient, index, claimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Time: internalSearch.TimeClaims{timeRecord(timeProp, &from, &to, nil)},
 	}))
 }
@@ -298,7 +298,7 @@ func seedTimeFilterDocs(t *testing.T, ctx context.Context, esClient *elasticsear
 func indexTimeIntervalDoc(t *testing.T, ctx context.Context, esClient *elasticsearch.TypedClient, index, id string, timeProp identifier.Identifier, from, to *float64) { //nolint:revive,lll
 	t.Helper()
 
-	indexDocument(t, ctx, esClient, index, claimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Time: internalSearch.TimeClaims{timeRecord(timeProp, from, to, nil)},
 	}))
 }

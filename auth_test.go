@@ -9,7 +9,6 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/tozd/waf"
 
 	"gitlab.com/peerdb/peerdb"
 )
@@ -114,11 +113,9 @@ func TestBasicAuthWithSiteContext(t *testing.T) {
 			ts, _ := startTestServer(t, func(globals *peerdb.Globals, serve *peerdb.ServeCommand) {
 				globals.Sites = []internalSite.Site{
 					{
-						Site: waf.Site{
-							Domain:   tt.domain,
-							CertFile: "",
-							KeyFile:  "",
-						},
+						Domain:               tt.domain,
+						CertFile:             "",
+						KeyFile:              "",
 						Build:                nil,
 						IndexPrefix:          "",
 						Schema:               "",

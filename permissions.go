@@ -56,20 +56,20 @@ func checkRoleDocumentPermission(ctx context.Context, site *internalSite.Site, a
 func checkCreateClassPermission(ctx context.Context, site *internalSite.Site, class identifier.Identifier, requested []base.RequestedClaim) bool {
 	claims := new(document.ClaimTypes)
 	claims.Reference = append(claims.Reference, document.ReferenceClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-		Prop:      document.Reference{ID: internalCore.InstanceOfPropID},
-		To:        document.Reference{ID: class},
+		ID: identifier.New(), Confidence: document.HighConfidence,
+		Prop: document.Reference{ID: internalCore.InstanceOfPropID},
+		To:   document.Reference{ID: class},
 	})
 	for _, claim := range requested {
 		claims.Reference = append(claims.Reference, document.ReferenceClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-			Prop:      document.Reference{ID: claim.Prop},
-			To:        document.Reference{ID: claim.Value},
+			ID: identifier.New(), Confidence: document.HighConfidence,
+			Prop: document.Reference{ID: claim.Prop},
+			To:   document.Reference{ID: claim.Value},
 		})
 	}
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New(), Base: nil},
-		Claims:       claims,
+		ID: identifier.New(), Base: nil,
+		Claims: claims,
 	}
 	return checkRoleDocumentPermission(ctx, site, auth.ActionCreate, doc)
 }

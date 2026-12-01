@@ -20,7 +20,7 @@ func (authCleanupJobArgs) Kind() string { return "AuthCleanup" }
 
 // InsertOpts implements river.JobArgsWithInsertOpts interface.
 func (a authCleanupJobArgs) InsertOpts() river.InsertOpts {
-	return river.InsertOpts{ //nolint:exhaustruct
+	return river.InsertOpts{ //nolint:exhaustruct_v5
 		// Every job kind runs in its own queue named after the kind.
 		Queue: base.QueueName(a.Kind()),
 	}

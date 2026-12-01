@@ -13,13 +13,11 @@ import (
 
 func instanceOfClaim(confidence document.Confidence, to identifier.Identifier) document.ReferenceClaim {
 	return document.ReferenceClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: confidence,
-			Sub:        nil,
-		},
-		Prop: document.Reference{ID: internalCore.InstanceOfPropID},
-		To:   document.Reference{ID: to},
+		ID:         identifier.New(),
+		Confidence: confidence,
+		Sub:        nil,
+		Prop:       document.Reference{ID: internalCore.InstanceOfPropID},
+		To:         document.Reference{ID: to},
 	}
 }
 
@@ -32,7 +30,7 @@ func TestInstanceOf(t *testing.T) {
 	excluded := identifier.New()
 
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New(), Base: nil},
+		ID: identifier.New(), Base: nil,
 		Claims: &document.ClaimTypes{
 			Reference: document.ReferenceClaims{
 				// Unordered on purpose: the IDs are returned by decreasing confidence, ties sorted by ID,
@@ -51,7 +49,7 @@ func TestInstanceOf(t *testing.T) {
 	assert.Equal(t, []identifier.Identifier{high, ties[0], ties[1], low}, doc.InstanceOf())
 
 	empty := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New(), Base: nil},
+		ID: identifier.New(), Base: nil,
 	}
 	assert.Nil(t, empty.InstanceOf())
 }

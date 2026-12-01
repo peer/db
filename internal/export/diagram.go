@@ -212,8 +212,7 @@ func embedsStruct(structType, target reflect.Type) bool {
 	if structType.Kind() != reflect.Struct {
 		return false
 	}
-	for i := range structType.NumField() {
-		field := structType.Field(i)
+	for field := range structType.Fields() {
 		if !field.Anonymous {
 			continue
 		}
@@ -439,9 +438,7 @@ func collectDiagramEntity(
 
 	var walk func(t reflect.Type) errors.E
 	walk = func(t reflect.Type) errors.E {
-		for i := range t.NumField() {
-			field := t.Field(i)
-
+		for field := range t.Fields() {
 			if _, ok := field.Tag.Lookup("documentid"); ok {
 				rows = append(rows, diagramFieldRow{
 					valueType: "string",
@@ -547,8 +544,7 @@ func walkSubFields(
 	visited[t] = true
 	defer delete(visited, t)
 
-	for i := range t.NumField() {
-		f := t.Field(i)
+	for f := range t.Fields() {
 		if _, ok := f.Tag.Lookup("documentid"); ok {
 			continue
 		}
@@ -677,8 +673,7 @@ func classifyDiagramValueType(logger zerolog.Logger, fieldType reflect.Type, typ
 // classifyDiagramStructValueType inspects a struct for a value:"" field and
 // classifies its type. Returns ok=false if no value field is present.
 func classifyDiagramStructValueType(logger zerolog.Logger, structType reflect.Type) (string, bool) {
-	for i := range structType.NumField() {
-		f := structType.Field(i)
+	for f := range structType.Fields() {
 		if _, ok := f.Tag.Lookup("value"); ok {
 			vt, _ := classifyDiagramValueType(logger, f.Type, f.Tag.Get("type"))
 			return vt, true
@@ -802,8 +797,7 @@ func diagramStructValuesTag(t reflect.Type) (string, bool) {
 	if t.Kind() != reflect.Struct {
 		return "", false
 	}
-	for i := range t.NumField() {
-		f := t.Field(i)
+	for f := range t.Fields() {
 		if _, ok := f.Tag.Lookup("value"); ok {
 			return f.Tag.Get("values"), internalCore.UnwrapSliceAndPointer(f.Type) == internalCore.RefType
 		}

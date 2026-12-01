@@ -5,12 +5,14 @@ linters:
     - arangolint
     - cyclop
     - depguard
+    - exhaustruct
     - funcorder
     - funlen
     - gocognit
     - gocyclo
     - godox
     - gomodguard
+    - gomodguard_v2
     - nlreturn
     - unqueryvet
     - varnamelen
@@ -19,7 +21,7 @@ linters:
   settings:
     errcheck:
       check-type-assertions: true
-    exhaustruct:
+    exhaustruct_v5:
       allow-empty: true
     gocritic:
       disabled-checks:

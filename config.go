@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/alecthomas/kong"
-	mapset "github.com/deckarep/golang-set/v2"
+	mapset "github.com/deckarep/golang-set/v3"
 	"gitlab.com/tozd/go/cli"
 	"gitlab.com/tozd/go/errors"
 	"gitlab.com/tozd/go/zerolog"
@@ -185,13 +185,6 @@ type ServeCommand struct {
 
 // Validate validates the serve command configuration.
 func (c *ServeCommand) Validate() error {
-	// We have to call Validate on kong-embedded structs ourselves.
-	// See: https://github.com/alecthomas/kong/issues/90
-	err := c.Server.HTTPS.Validate()
-	if err != nil {
-		return errors.WithStack(err)
-	}
-
 	if c.Domain != "" && c.Server.HTTPS.LetsEncryptCache == "" {
 		return errors.New("Let's Encrypt's cache directory is required for Let's Encrypt's certificate")
 	}

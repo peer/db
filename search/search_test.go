@@ -711,20 +711,18 @@ func TestSessionValidate(t *testing.T) {
 		t.Parallel()
 		base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 		s := &search.Session{
-			SessionData: search.SessionData{
-				Sort:          nil,
-				Language:      "",
-				View:          search.ViewFeed,
-				Query:         "test",
-				Filters:       nil,
-				Prefilters:    nil,
-				Reverse:       nil,
-				ReverseExpand: false,
-				IDs:           nil,
-			},
-			ID:      identifier.From(base...),
-			Base:    base,
-			Version: 0,
+			Sort:          nil,
+			Language:      "",
+			View:          search.ViewFeed,
+			Query:         "test",
+			Filters:       nil,
+			Prefilters:    nil,
+			Reverse:       nil,
+			ReverseExpand: false,
+			IDs:           nil,
+			ID:            identifier.From(base...),
+			Base:          base,
+			Version:       0,
 		}
 		err := s.Validate(siteContext(t.Context()))
 		require.NoError(t, err)
@@ -734,10 +732,10 @@ func TestSessionValidate(t *testing.T) {
 	t.Run("BaseTooShort", func(t *testing.T) {
 		t.Parallel()
 		s := &search.Session{
-			SessionData: search.SessionData{Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil},
-			ID:          identifier.From("short"),
-			Base:        []string{"short"},
-			Version:     0,
+			Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil,
+			ID:      identifier.From("short"),
+			Base:    []string{"short"},
+			Version: 0,
 		}
 		err := s.Validate(siteContext(t.Context()))
 		require.Error(t, err)
@@ -749,10 +747,10 @@ func TestSessionValidate(t *testing.T) {
 		base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 		wrongID := identifier.New()
 		s := &search.Session{
-			SessionData: search.SessionData{Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil},
-			ID:          wrongID,
-			Base:        base,
-			Version:     0,
+			Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil,
+			ID:      wrongID,
+			Base:    base,
+			Version: 0,
 		}
 		err := s.Validate(siteContext(t.Context()))
 		require.Error(t, err)
@@ -763,10 +761,10 @@ func TestSessionValidate(t *testing.T) {
 		t.Parallel()
 		base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 		s := &search.Session{
-			SessionData: search.SessionData{Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil},
-			ID:          identifier.From(base...),
-			Base:        base,
-			Version:     0,
+			Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil,
+			ID:      identifier.From(base...),
+			Base:    base,
+			Version: 0,
 		}
 		err := s.Validate(siteContext(t.Context()))
 		require.NoError(t, err)
@@ -777,20 +775,18 @@ func TestSessionValidate(t *testing.T) {
 		t.Parallel()
 		base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 		s := &search.Session{
-			SessionData: search.SessionData{
-				Sort:          nil,
-				Language:      "",
-				View:          search.ViewTable,
-				Query:         "test",
-				Filters:       nil,
-				Prefilters:    nil,
-				Reverse:       nil,
-				ReverseExpand: false,
-				IDs:           nil,
-			},
-			ID:      identifier.From(base...),
-			Base:    base,
-			Version: 0,
+			Sort:          nil,
+			Language:      "",
+			View:          search.ViewTable,
+			Query:         "test",
+			Filters:       nil,
+			Prefilters:    nil,
+			Reverse:       nil,
+			ReverseExpand: false,
+			IDs:           nil,
+			ID:            identifier.From(base...),
+			Base:          base,
+			Version:       0,
 		}
 		err := s.Validate(siteContext(t.Context()))
 		require.NoError(t, err)
@@ -801,10 +797,10 @@ func TestSessionValidate(t *testing.T) {
 		t.Parallel()
 		base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 		s := &search.Session{
-			SessionData: search.SessionData{Sort: nil, Language: "", View: "grid", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil},
-			ID:          identifier.From(base...),
-			Base:        base,
-			Version:     0,
+			Sort: nil, Language: "", View: "grid", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil,
+			ID:      identifier.From(base...),
+			Base:    base,
+			Version: 0,
 		}
 		err := s.Validate(siteContext(t.Context()))
 		require.Error(t, err)
@@ -817,21 +813,19 @@ func TestSessionValidate(t *testing.T) {
 		base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 		// Filter with invalid ref (neither to nor direct set).
 		s := &search.Session{
-			SessionData: search.SessionData{
-				Sort:     nil,
-				Language: "",
-				View:     "", Query: "test",
-				Filters: []search.Filter{
-					makeTestFilter(prop, &search.RefFilter{Direct: nil, To: nil}, nil, nil),
-				},
-				Prefilters:    nil,
-				Reverse:       nil,
-				ReverseExpand: false,
-				IDs:           nil,
+			Sort:     nil,
+			Language: "",
+			View:     "", Query: "test",
+			Filters: []search.Filter{
+				makeTestFilter(prop, &search.RefFilter{Direct: nil, To: nil}, nil, nil),
 			},
-			ID:      identifier.From(base...),
-			Base:    base,
-			Version: 0,
+			Prefilters:    nil,
+			Reverse:       nil,
+			ReverseExpand: false,
+			IDs:           nil,
+			ID:            identifier.From(base...),
+			Base:          base,
+			Version:       0,
 		}
 		err := s.Validate(siteContext(t.Context()))
 		require.Error(t, err)
@@ -844,21 +838,19 @@ func TestSessionValidate(t *testing.T) {
 		value := identifier.From("value")
 		base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 		s := &search.Session{
-			SessionData: search.SessionData{
-				Sort:     nil,
-				Language: "",
-				View:     "", Query: "test",
-				Filters: []search.Filter{
-					makeTestFilter(prop, &search.RefFilter{Direct: nil, To: []search.ToValue{{ID: value}}}, nil, nil),
-				},
-				Prefilters:    nil,
-				Reverse:       nil,
-				ReverseExpand: false,
-				IDs:           nil,
+			Sort:     nil,
+			Language: "",
+			View:     "", Query: "test",
+			Filters: []search.Filter{
+				makeTestFilter(prop, &search.RefFilter{Direct: nil, To: []search.ToValue{{ID: value}}}, nil, nil),
 			},
-			ID:      identifier.From(base...),
-			Base:    base,
-			Version: 0,
+			Prefilters:    nil,
+			Reverse:       nil,
+			ReverseExpand: false,
+			IDs:           nil,
+			ID:            identifier.From(base...),
+			Base:          base,
+			Version:       0,
 		}
 		err := s.Validate(siteContext(t.Context()))
 		require.NoError(t, err)
@@ -868,10 +860,10 @@ func TestSessionValidate(t *testing.T) {
 		t.Parallel()
 		base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 		s := &search.Session{
-			SessionData: search.SessionData{Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil},
-			ID:          identifier.From(base...),
-			Base:        base,
-			Version:     0,
+			Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil,
+			ID:      identifier.From(base...),
+			Base:    base,
+			Version: 0,
 		}
 		err := s.Validate(siteContext(t.Context()))
 		require.NoError(t, err)
@@ -1151,20 +1143,18 @@ func TestSessionDataValidateReverse(t *testing.T) {
 		t.Parallel()
 		base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 		s := search.Session{
-			SessionData: search.SessionData{
-				Sort:          nil,
-				Language:      "",
-				View:          search.ViewFeed,
-				Query:         "",
-				Filters:       nil,
-				Prefilters:    nil,
-				Reverse:       &reverseID,
-				ReverseExpand: false,
-				IDs:           nil,
-			},
-			ID:      identifier.From(base...),
-			Base:    base,
-			Version: 0,
+			Sort:          nil,
+			Language:      "",
+			View:          search.ViewFeed,
+			Query:         "",
+			Filters:       nil,
+			Prefilters:    nil,
+			Reverse:       &reverseID,
+			ReverseExpand: false,
+			IDs:           nil,
+			ID:            identifier.From(base...),
+			Base:          base,
+			Version:       0,
 		}
 		data, errE := x.MarshalWithoutEscapeHTML(s)
 		require.NoError(t, errE, "% -+#.1v", errE)
@@ -1183,10 +1173,10 @@ func TestCreateSession(t *testing.T) {
 
 	base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 	s := &search.Session{
-		SessionData: search.SessionData{Sort: nil, Language: "", View: "", Query: "test search", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil},
-		ID:          identifier.From(base...),
-		Base:        base,
-		Version:     0,
+		Sort: nil, Language: "", View: "", Query: "test search", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil,
+		ID:      identifier.From(base...),
+		Base:    base,
+		Version: 0,
 	}
 	errE := search.CreateSession(siteContext(ctx), s)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -1206,10 +1196,10 @@ func TestCreateSessionValidationError(t *testing.T) {
 
 	// Base with only one element triggers validation error.
 	s := &search.Session{
-		SessionData: search.SessionData{Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil},
-		ID:          identifier.From("bad"),
-		Base:        []string{"bad"},
-		Version:     0,
+		Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil,
+		ID:      identifier.From("bad"),
+		Base:    []string{"bad"},
+		Version: 0,
 	}
 	errE := search.CreateSession(siteContext(ctx), s)
 	require.Error(t, errE)
@@ -1224,10 +1214,10 @@ func TestUpdateSession(t *testing.T) {
 	// First create a session.
 	base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 	s := &search.Session{
-		SessionData: search.SessionData{Sort: nil, Language: "", View: "", Query: "original", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil},
-		ID:          identifier.From(base...),
-		Base:        base,
-		Version:     0,
+		Sort: nil, Language: "", View: "", Query: "original", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil,
+		ID:      identifier.From(base...),
+		Base:    base,
+		Version: 0,
 	}
 	errE := search.CreateSession(siteContext(ctx), s)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -1236,20 +1226,18 @@ func TestUpdateSession(t *testing.T) {
 
 	// Update it.
 	updated := &search.Session{
-		SessionData: search.SessionData{
-			Sort:          nil,
-			Language:      "",
-			View:          search.ViewTable,
-			Query:         "updated",
-			Filters:       nil,
-			Prefilters:    nil,
-			Reverse:       nil,
-			ReverseExpand: false,
-			IDs:           nil,
-		},
-		ID:      id,
-		Base:    base,
-		Version: 1,
+		Sort:          nil,
+		Language:      "",
+		View:          search.ViewTable,
+		Query:         "updated",
+		Filters:       nil,
+		Prefilters:    nil,
+		Reverse:       nil,
+		ReverseExpand: false,
+		IDs:           nil,
+		ID:            id,
+		Base:          base,
+		Version:       1,
 	}
 	errE = search.UpdateSession(siteContext(ctx), updated)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -1267,9 +1255,9 @@ func TestUpdateSessionMissingBase(t *testing.T) {
 	ctx := context.Background()
 
 	// Session with no base at all fails validation.
-	s := &search.Session{ //nolint:exhaustruct
-		SessionData: search.SessionData{Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil},
-		Version:     0,
+	s := &search.Session{ //nolint:exhaustruct_v5
+		Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil,
+		Version: 0,
 	}
 	errE := search.UpdateSession(siteContext(ctx), s)
 	require.Error(t, errE)
@@ -1283,30 +1271,28 @@ func TestUpdateSessionValidationError(t *testing.T) {
 
 	base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 	s := &search.Session{
-		SessionData: search.SessionData{Sort: nil, Language: "", View: "", Query: "original", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil},
-		ID:          identifier.From(base...),
-		Base:        base,
-		Version:     0,
+		Sort: nil, Language: "", View: "", Query: "original", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil,
+		ID:      identifier.From(base...),
+		Base:    base,
+		Version: 0,
 	}
 	errE := search.CreateSession(siteContext(ctx), s)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	id := s.ID
 
 	updated := &search.Session{
-		SessionData: search.SessionData{
-			Sort:          nil,
-			Language:      "",
-			View:          "invalid",
-			Query:         "updated",
-			Filters:       nil,
-			Prefilters:    nil,
-			Reverse:       nil,
-			ReverseExpand: false,
-			IDs:           nil,
-		},
-		ID:      id,
-		Base:    base,
-		Version: 1,
+		Sort:          nil,
+		Language:      "",
+		View:          "invalid",
+		Query:         "updated",
+		Filters:       nil,
+		Prefilters:    nil,
+		Reverse:       nil,
+		ReverseExpand: false,
+		IDs:           nil,
+		ID:            id,
+		Base:          base,
+		Version:       1,
 	}
 	errE = search.UpdateSession(siteContext(ctx), updated)
 	require.Error(t, errE)
@@ -1320,10 +1306,10 @@ func TestGetSession(t *testing.T) {
 
 	base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 	s := &search.Session{
-		SessionData: search.SessionData{Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil},
-		ID:          identifier.From(base...),
-		Base:        base,
-		Version:     0,
+		Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil,
+		ID:      identifier.From(base...),
+		Base:    base,
+		Version: 0,
 	}
 	errE := search.CreateSession(siteContext(ctx), s)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -1345,10 +1331,10 @@ func TestGetSessionFromID(t *testing.T) {
 
 	base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 	s := &search.Session{
-		SessionData: search.SessionData{Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil},
-		ID:          identifier.From(base...),
-		Base:        base,
-		Version:     0,
+		Sort: nil, Language: "", View: "", Query: "test", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil,
+		ID:      identifier.From(base...),
+		Base:    base,
+		Version: 0,
 	}
 	errE := search.CreateSession(siteContext(ctx), s)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -1378,50 +1364,46 @@ func TestCreateAndUpdateSessionRoundTrip(t *testing.T) {
 
 	base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 	s := &search.Session{
-		SessionData: search.SessionData{
-			Sort:          nil,
-			Language:      "",
-			View:          search.ViewFeed,
-			Query:         "initial",
-			Filters:       nil,
-			Prefilters:    nil,
-			Reverse:       nil,
-			ReverseExpand: false,
-			IDs:           nil,
-		},
-		ID:      identifier.From(base...),
-		Base:    base,
-		Version: 0,
+		Sort:          nil,
+		Language:      "",
+		View:          search.ViewFeed,
+		Query:         "initial",
+		Filters:       nil,
+		Prefilters:    nil,
+		Reverse:       nil,
+		ReverseExpand: false,
+		IDs:           nil,
+		ID:            identifier.From(base...),
+		Base:          base,
+		Version:       0,
 	}
 	errE := search.CreateSession(siteContext(ctx), s)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	id := s.ID
 
 	s2 := &search.Session{
-		SessionData: search.SessionData{
-			Sort:     nil,
-			Language: "",
-			View:     search.ViewTable, Query: "updated",
-			Filters: []search.Filter{
-				makeTestFilter(prop, &search.RefFilter{Direct: nil, To: []search.ToValue{{ID: value}}}, nil, nil),
-			},
-			Prefilters:    nil,
-			Reverse:       nil,
-			ReverseExpand: false,
-			IDs:           nil,
+		Sort:     nil,
+		Language: "",
+		View:     search.ViewTable, Query: "updated",
+		Filters: []search.Filter{
+			makeTestFilter(prop, &search.RefFilter{Direct: nil, To: []search.ToValue{{ID: value}}}, nil, nil),
 		},
-		ID:      id,
-		Base:    base,
-		Version: 1,
+		Prefilters:    nil,
+		Reverse:       nil,
+		ReverseExpand: false,
+		IDs:           nil,
+		ID:            id,
+		Base:          base,
+		Version:       1,
 	}
 	errE = search.UpdateSession(siteContext(ctx), s2)
 	require.NoError(t, errE, "% -+#.1v", errE)
 
 	s3 := &search.Session{
-		SessionData: search.SessionData{Sort: nil, Language: "", View: "", Query: "updated again", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil},
-		ID:          id,
-		Base:        base,
-		Version:     2,
+		Sort: nil, Language: "", View: "", Query: "updated again", Filters: nil, Prefilters: nil, Reverse: nil, ReverseExpand: false, IDs: nil,
+		ID:      id,
+		Base:    base,
+		Version: 2,
 	}
 	errE = search.UpdateSession(siteContext(ctx), s3)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -1460,7 +1442,7 @@ func TestGetFilterByID(t *testing.T) {
 
 	f1 := makeTestFilter(prop, &search.RefFilter{Direct: nil, To: []search.ToValue{{ID: value}}}, nil, nil)
 	f2 := makeTestFilter(prop, &search.RefFilter{Direct: []search.ToValue{{ID: value}}, To: nil}, nil, nil)
-	session := &search.Session{ //nolint:exhaustruct
+	session := &search.Session{ //nolint:exhaustruct_v5
 		SessionData: filtersSession(f1, f2),
 	}
 
@@ -1580,19 +1562,17 @@ func TestJSONSerialization(t *testing.T) {
 		base := []string{"test.example.com", "SEARCH", identifier.New().String()}
 		id := identifier.From(base...)
 		s := search.Session{
-			SessionData: search.SessionData{
-				Sort:     nil,
-				Language: "",
-				View:     search.ViewTable, Query: "test query",
-				Filters: []search.Filter{
-					makeTestFilter(prop, &search.RefFilter{Direct: nil, To: []search.ToValue{{ID: value}}}, nil, nil),
-				},
-				Prefilters:    nil,
-				Reverse:       nil,
-				ReverseExpand: false,
-				IDs:           nil,
+			Sort:     nil,
+			Language: "",
+			View:     search.ViewTable, Query: "test query",
+			Filters: []search.Filter{
+				makeTestFilter(prop, &search.RefFilter{Direct: nil, To: []search.ToValue{{ID: value}}}, nil, nil),
 			},
-			ID: id, Base: base, Version: 3,
+			Prefilters:    nil,
+			Reverse:       nil,
+			ReverseExpand: false,
+			IDs:           nil,
+			ID:            id, Base: base, Version: 3,
 		}
 		data, errE := x.MarshalWithoutEscapeHTML(s)
 		require.NoError(t, errE, "% -+#.1v", errE)

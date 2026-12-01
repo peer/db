@@ -175,19 +175,20 @@ func ndjsonLines(body []byte) [][]byte {
 	return lines
 }
 
-var _ elastictransport.Logger = (*loggerAdapter)(nil)
+var _ elastictransport.Logger = (*loggerAdapter)(nil) //nolint:staticcheck
 
-// GetClient creates and configures an Elasticsearch typed client with the specified HTTP client, logger, and URL.
+// GetClient creates and configures an ElasticSearch typed client with the specified HTTP client, logger, and URL.
 func GetClient(httpClient *http.Client, logger zerolog.Logger, url string) (*elasticsearch.TypedClient, errors.E) {
-	cfg := elasticsearch.Config{ //nolint:exhaustruct
-		Addresses:     []string{strings.TrimSpace(url)},
-		Transport:     httpClient.Transport,
-		Logger:        &loggerAdapter{logger},
-		AutoDrainBody: true,
-		// We do not enable discovery so that Docker setup is easier.
-		// TODO: Should enabling discovery be a CLI parameter?
-	}
-	esClient, err := elasticsearch.NewTypedClient(cfg)
+	// We do not enable discovery so that Docker setup is easier.
+	// TODO: Should enabling discovery be a CLI parameter?
+	esClient, err := elasticsearch.NewTyped(
+		elasticsearch.WithAddresses(strings.TrimSpace(url)),
+		elasticsearch.WithAutoDrainBody(),
+		// TODO: Handle deprecation of the elastictransport.Logger interface.
+		//       See: https://github.com/elastic/go-elasticsearch/issues/1592
+		elasticsearch.WithLogger(&loggerAdapter{logger}),
+		elasticsearch.WithTransportOptions(elastictransport.WithTransport(httpClient.Transport)),
+	)
 	return esClient, errors.WithStack(err)
 }
 

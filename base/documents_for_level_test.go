@@ -20,8 +20,8 @@ func TestDocumentsForLevel(t *testing.T) {
 
 	secret := identifier.New()
 	public := identifier.New()
-	secretDoc := &document.D{CoreDocument: document.CoreDocument{ID: secret, Base: []string{"test", secret.String()}}}
-	publicDoc := &document.D{CoreDocument: document.CoreDocument{ID: public, Base: []string{"test", public.String()}}}
+	secretDoc := &document.D{ID: secret, Base: []string{"test", secret.String()}}
+	publicDoc := &document.D{ID: public, Base: []string{"test", public.String()}}
 	docs := []base.StartDocument{
 		{Document: secretDoc, Metadata: nil},
 		{Document: publicDoc, Metadata: nil},
@@ -80,7 +80,7 @@ func TestDocumentsForLevelDocumentClone(t *testing.T) {
 	t.Parallel()
 
 	id := identifier.New()
-	doc := &document.D{CoreDocument: document.CoreDocument{ID: id, Base: []string{"test", id.String()}}}
+	doc := &document.D{ID: id, Base: []string{"test", id.String()}}
 	meta := &store.DocumentMetadata{At: store.Time{}, Users: []store.User{{ID: "original"}}, InstanceOf: nil}
 	docs := []base.StartDocument{
 		{Document: doc, Metadata: meta},

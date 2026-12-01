@@ -27,16 +27,14 @@ import (
 func classDoc(classID identifier.Identifier) *document.D {
 	docBase := []string{"test", identifier.New().String()}
 	return &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.From(docBase...), Base: docBase},
+		ID: identifier.From(docBase...), Base: docBase,
 		Claims: &document.ClaimTypes{
 			Reference: document.ReferenceClaims{{
-				CoreClaim: document.CoreClaim{
-					ID:         identifier.New(),
-					Confidence: document.HighConfidence,
-					Sub:        nil,
-				},
-				Prop: document.Reference{ID: internalCore.InstanceOfPropID},
-				To:   document.Reference{ID: classID},
+				ID:         identifier.New(),
+				Confidence: document.HighConfidence,
+				Sub:        nil,
+				Prop:       document.Reference{ID: internalCore.InstanceOfPropID},
+				To:         document.Reference{ID: classID},
 			}},
 		},
 	}
@@ -130,16 +128,14 @@ func TestFetchDocumentsSkipsDeleted(t *testing.T) {
 // inverse claim back, which is what the test observes.
 func distinctFromDoc(docBase []string, target identifier.Identifier) *document.D {
 	return &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.From(docBase...), Base: docBase},
+		ID: identifier.From(docBase...), Base: docBase,
 		Claims: &document.ClaimTypes{
 			Reference: document.ReferenceClaims{{
-				CoreClaim: document.CoreClaim{
-					ID:         identifier.New(),
-					Confidence: document.HighConfidence,
-					Sub:        nil,
-				},
-				Prop: document.Reference{ID: internalCore.DistinctFromPropID},
-				To:   document.Reference{ID: target},
+				ID:         identifier.New(),
+				Confidence: document.HighConfidence,
+				Sub:        nil,
+				Prop:       document.Reference{ID: internalCore.DistinctFromPropID},
+				To:         document.Reference{ID: target},
 			}},
 		},
 	}
@@ -170,7 +166,7 @@ func TestRecreateIndex(t *testing.T) {
 	baseA := []string{"test", "recreate", "A"}
 	baseB := []string{"test", "recreate", "B"}
 	docB := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.From(baseB...), Base: baseB},
+		ID: identifier.From(baseB...), Base: baseB,
 	}
 	docA := distinctFromDoc(baseA, docB.ID)
 

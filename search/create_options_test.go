@@ -24,19 +24,19 @@ func classDoc(t *testing.T, id identifier.Identifier, abstract, hasField bool) *
 	doc.ID = id
 	if abstract {
 		errE := doc.Add(&document.HasClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-			Prop:      document.Reference{ID: internalCore.AbstractClassPropID},
+			ID: identifier.New(), Confidence: document.HighConfidence,
+			Prop: document.Reference{ID: internalCore.AbstractClassPropID},
 		})
 		require.NoError(t, errE, "% -+#.1v", errE)
 	}
 	if hasField {
 		fields := &document.HasClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-			Prop:      document.Reference{ID: internalCore.FieldsPropID},
+			ID: identifier.New(), Confidence: document.HighConfidence,
+			Prop: document.Reference{ID: internalCore.FieldsPropID},
 		}
 		errE := fields.Add(&document.HasClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-			Prop:      document.Reference{ID: internalCore.FieldPropID},
+			ID: identifier.New(), Confidence: document.HighConfidence,
+			Prop: document.Reference{ID: internalCore.FieldPropID},
 		})
 		require.NoError(t, errE, "% -+#.1v", errE)
 		errE = doc.Add(fields)
@@ -77,7 +77,7 @@ func TestCreateOptionsIntegration(t *testing.T) {
 		for _, to := range tos {
 			rels = append(rels, refRecord(internalCore.InstanceOfPropID, to, nil))
 		}
-		indexDocument(t, ctx, esClient, index, idClaimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct
+		indexDocument(t, ctx, esClient, index, idClaimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 			Rel: rels,
 		}))
 	}
@@ -206,7 +206,7 @@ func TestCreateOptionsTieOrderIntegration(t *testing.T) {
 	// The class with the greater id is indexed first, so the document order of the index is the reverse of
 	// the order the classes are expected in and cannot be what puts them in it.
 	for _, id := range []identifier.Identifier{higher, lower} {
-		indexDocument(t, ctx, esClient, index, idClaimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct
+		indexDocument(t, ctx, esClient, index, idClaimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 			Rel: internalSearch.RelClaims{refRecord(internalCore.InstanceOfPropID, internalCore.ClassClassID, nil)},
 		}))
 	}
@@ -242,8 +242,8 @@ func TestClassCreatable(t *testing.T) {
 	// by value, so mutating a claim after adding it would not be reflected.
 	hasClaim := func(prop identifier.Identifier, subs ...*document.HasClaim) *document.HasClaim {
 		claim := &document.HasClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-			Prop:      document.Reference{ID: prop},
+			ID: identifier.New(), Confidence: document.HighConfidence,
+			Prop: document.Reference{ID: prop},
 		}
 		for _, sub := range subs {
 			errE := claim.Add(sub)

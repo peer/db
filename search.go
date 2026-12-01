@@ -473,7 +473,7 @@ func (s *Service) SearchAmountFilterGetAPI(w http.ResponseWriter, req *http.Requ
 	if handled {
 		return
 	}
-	f := search.AmountFilter{Unit: unit} //nolint:exhaustruct
+	f := search.AmountFilter{Unit: unit} //nolint:exhaustruct_v5
 	data, metadata, errE := f.Get(ctx, s.getSearchServiceClosure(req, index), query, prop)
 	if errE != nil {
 		s.InternalServerErrorWithError(w, req, errE)
@@ -647,7 +647,7 @@ func (s *Service) SearchSubAmountFilterGetAPI(w http.ResponseWriter, req *http.R
 		return
 	}
 	parentCtx := searchSession.ParentContextFor(parentProp, prop, excludeIDs...)
-	f := search.AmountFilter{Unit: unit} //nolint:exhaustruct
+	f := search.AmountFilter{Unit: unit} //nolint:exhaustruct_v5
 	data, metadata, errE := f.GetSubAmount(ctx, s.getSearchServiceClosure(req, index), query, prop, parentCtx)
 	if errE != nil {
 		s.InternalServerErrorWithError(w, req, errE)

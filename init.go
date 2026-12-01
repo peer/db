@@ -10,7 +10,6 @@ import (
 	"gitlab.com/tozd/go/cli"
 	"gitlab.com/tozd/go/errors"
 	"gitlab.com/tozd/identifier"
-	"gitlab.com/tozd/waf"
 
 	"gitlab.com/peerdb/peerdb/auth"
 	"gitlab.com/peerdb/peerdb/base"
@@ -170,11 +169,9 @@ func Init(ctx context.Context, globals *Globals) (func(), errors.E) {
 func InitSites(globals *Globals) errors.E {
 	if len(globals.Sites) == 0 {
 		globals.Sites = []internalSite.Site{{
-			Site: waf.Site{
-				Domain:   "",
-				CertFile: "",
-				KeyFile:  "",
-			},
+			Domain:               "",
+			CertFile:             "",
+			KeyFile:              "",
 			Build:                nil,
 			IndexPrefix:          globals.Elastic.IndexPrefix,
 			Schema:               globals.Postgres.Schema,

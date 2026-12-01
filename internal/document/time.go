@@ -11,8 +11,6 @@ import (
 )
 
 // TimePrecision represents the precision of a time value.
-//
-//nolint:recvcheck
 type TimePrecision int
 
 const (

@@ -17,7 +17,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gte := 1.0
 		lt := 2.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThanOrEqual: &gte,
 			LessThan:           &lt,
 		}
@@ -29,7 +29,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gt := 1.0
 		lte := 2.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThan:     &gt,
 			LessThanOrEqual: &lte,
 		}
@@ -42,7 +42,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		gt := 1.0
 		gte := 1.0
 		lt := 2.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThan:        &gt,
 			GreaterThanOrEqual: &gte,
 			LessThan:           &lt,
@@ -56,7 +56,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		gte := 1.0
 		lt := 2.0
 		lte := 2.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThanOrEqual: &gte,
 			LessThan:           &lt,
 			LessThanOrEqual:    &lte,
@@ -68,7 +68,7 @@ func TestRangeFloatValidate(t *testing.T) {
 	t.Run("no lower bound", func(t *testing.T) {
 		t.Parallel()
 		lt := 2.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			LessThan: &lt,
 		}
 		errE := r.Validate()
@@ -78,7 +78,7 @@ func TestRangeFloatValidate(t *testing.T) {
 	t.Run("no upper bound", func(t *testing.T) {
 		t.Parallel()
 		gte := 1.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThanOrEqual: &gte,
 		}
 		errE := r.Validate()
@@ -96,7 +96,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gte := 5.0
 		lte := 5.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThanOrEqual: &gte,
 			LessThanOrEqual:    &lte,
 		}
@@ -113,7 +113,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gte := 5.0
 		lt := 5.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThanOrEqual: &gte,
 			LessThan:           &lt,
 		}
@@ -125,7 +125,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gt := 5.0
 		lte := 5.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThan:     &gt,
 			LessThanOrEqual: &lte,
 		}
@@ -137,7 +137,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gt := 5.0
 		lt := 5.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThan: &gt,
 			LessThan:    &lt,
 		}
@@ -149,7 +149,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gte := 3.0
 		lt := 1.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThanOrEqual: &gte,
 			LessThan:           &lt,
 		}
@@ -161,7 +161,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gt := 3.0
 		lte := 1.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThan:     &gt,
 			LessThanOrEqual: &lte,
 		}
@@ -173,7 +173,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gt := 3.0
 		lt := 1.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThan: &gt,
 			LessThan:    &lt,
 		}
@@ -187,7 +187,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		// min value (7.652448E8) > max value (7.652447999999999E8).
 		gte := 7.652448e8
 		lt := 7.652447999999999e8
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThanOrEqual: &gte,
 			LessThan:           &lt,
 		}
@@ -199,7 +199,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gte := math.NaN()
 		lt := 10.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThanOrEqual: &gte,
 			LessThan:           &lt,
 		}
@@ -211,7 +211,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gte := 0.0
 		lt := math.NaN()
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThanOrEqual: &gte,
 			LessThan:           &lt,
 		}
@@ -223,7 +223,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gte := math.Inf(-1)
 		lt := 10.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThanOrEqual: &gte,
 			LessThan:           &lt,
 		}
@@ -235,7 +235,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gte := 0.0
 		lt := math.Inf(1)
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThanOrEqual: &gte,
 			LessThan:           &lt,
 		}
@@ -248,7 +248,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		// gt: 5.0, lt: 5.0 advanced by one ULP - strict bounds 1 ULP apart.
 		gt := 5.0
 		lt := math.Nextafter(5.0, math.Inf(1))
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThan: &gt,
 			LessThan:    &lt,
 		}
@@ -260,7 +260,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gt := 5.0
 		lt := math.Nextafter(math.Nextafter(5.0, math.Inf(1)), math.Inf(1))
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThan: &gt,
 			LessThan:    &lt,
 		}
@@ -272,7 +272,7 @@ func TestRangeFloatValidate(t *testing.T) {
 		t.Parallel()
 		gt := math.Nextafter(5.0, math.Inf(1))
 		lt := 5.0
-		r := internalSearch.RangeFloat{ //nolint:exhaustruct
+		r := internalSearch.RangeFloat{ //nolint:exhaustruct_v5
 			GreaterThan: &gt,
 			LessThan:    &lt,
 		}

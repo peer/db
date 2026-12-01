@@ -277,7 +277,7 @@ func TestErrors(t *testing.T) {
 func TestInitRequiresDir(t *testing.T) {
 	t.Parallel()
 
-	s := &storage.Storage{ //nolint:exhaustruct
+	s := &storage.Storage{ //nolint:exhaustruct_v5
 		Schema: "test",
 		Prefix: "test_",
 	}
@@ -292,7 +292,7 @@ func TestInitRequiresDir(t *testing.T) {
 func TestWriteFileAtomicAndIdempotent(t *testing.T) {
 	t.Parallel()
 
-	s := &storage.Storage{Dir: t.TempDir()} //nolint:exhaustruct
+	s := &storage.Storage{Dir: t.TempDir()} //nolint:exhaustruct_v5
 
 	hash, etag, size, errE := s.WriteFile(strings.NewReader("hello world"))
 	require.NoError(t, errE, "% -+#.1v", errE)

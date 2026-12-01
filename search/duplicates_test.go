@@ -19,18 +19,18 @@ import (
 // refClaim builds a reference claim for prop pointing to target with the given confidence.
 func refClaim(prop, target identifier.Identifier, confidence document.Confidence) document.ReferenceClaim {
 	return document.ReferenceClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: confidence},
-		Prop:      document.Reference{ID: prop},
-		To:        document.Reference{ID: target},
+		ID: identifier.New(), Confidence: confidence,
+		Prop: document.Reference{ID: prop},
+		To:   document.Reference{ID: target},
 	}
 }
 
 // stringClaim builds a string claim for prop with the given value and confidence.
 func stringClaim(prop identifier.Identifier, value string, confidence document.Confidence) document.StringClaim {
 	return document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: confidence},
-		Prop:      document.Reference{ID: prop},
-		String:    value,
+		ID: identifier.New(), Confidence: confidence,
+		Prop:   document.Reference{ID: prop},
+		String: value,
 	}
 }
 
@@ -72,7 +72,7 @@ func TestDuplicatesQuery(t *testing.T) { //nolint:maintidx
 		{
 			Name: "single reference",
 			Doc: &document.D{
-				CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}},
+				ID: exclude, Base: []string{"x", "doc"},
 				Claims: &document.ClaimTypes{
 					Reference: document.ReferenceClaims{refClaim(instanceOf, class, document.HighConfidence)},
 				},
@@ -87,12 +87,12 @@ func TestDuplicatesQuery(t *testing.T) { //nolint:maintidx
 		{
 			Name: "identifier and string weights",
 			Doc: &document.D{
-				CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}},
+				ID: exclude, Base: []string{"x", "doc"},
 				Claims: &document.ClaimTypes{
 					Identifier: document.IdentifierClaims{{
-						CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-						Prop:      document.Reference{ID: ident},
-						Value:     "Q42",
+						ID: identifier.New(), Confidence: document.HighConfidence,
+						Prop:  document.Reference{ID: ident},
+						Value: "Q42",
 					}},
 					String: document.StringClaims{stringClaim(name, "Berlin", document.HighConfidence)},
 				},
@@ -113,7 +113,7 @@ func TestDuplicatesQuery(t *testing.T) { //nolint:maintidx
 			// DISTINCT_FROM does not produce a scoring clause; its target is excluded from results instead.
 			Name: "distinct from excludes target",
 			Doc: &document.D{
-				CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}},
+				ID: exclude, Base: []string{"x", "doc"},
 				Claims: &document.ClaimTypes{
 					String:    document.StringClaims{stringClaim(name, "Berlin", document.HighConfidence)},
 					Reference: document.ReferenceClaims{refClaim(internalCore.DistinctFromPropID, other, document.HighConfidence)},
@@ -134,12 +134,12 @@ func TestDuplicatesQuery(t *testing.T) { //nolint:maintidx
 			// operator AND; it contributes the low html weight.
 			Name: "html body matched as stripped text",
 			Doc: &document.D{
-				CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}},
+				ID: exclude, Base: []string{"x", "doc"},
 				Claims: &document.ClaimTypes{
 					HTML: document.HTMLClaims{{
-						CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-						Prop:      document.Reference{ID: desc},
-						HTML:      "<p>Hello <strong>world</strong></p>",
+						ID: identifier.New(), Confidence: document.HighConfidence,
+						Prop: document.Reference{ID: desc},
+						HTML: "<p>Hello <strong>world</strong></p>",
 					}},
 				},
 			},
@@ -156,7 +156,7 @@ func TestDuplicatesQuery(t *testing.T) { //nolint:maintidx
 		{
 			Name: "low confidence and duplicates skipped",
 			Doc: &document.D{
-				CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}},
+				ID: exclude, Base: []string{"x", "doc"},
 				Claims: &document.ClaimTypes{
 					Reference: document.ReferenceClaims{
 						refClaim(instanceOf, class, document.HighConfidence),
@@ -180,11 +180,11 @@ func TestDuplicatesQuery(t *testing.T) { //nolint:maintidx
 			// unknown records.
 			Name: "has claim matched by claim type and property",
 			Doc: &document.D{
-				CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}},
+				ID: exclude, Base: []string{"x", "doc"},
 				Claims: &document.ClaimTypes{
 					Has: document.HasClaims{{
-						CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-						Prop:      document.Reference{ID: other},
+						ID: identifier.New(), Confidence: document.HighConfidence,
+						Prop: document.Reference{ID: other},
 					}},
 				},
 			},
@@ -200,10 +200,10 @@ func TestDuplicatesQuery(t *testing.T) { //nolint:maintidx
 			// candidates whose own window overlaps it match.
 			Name: "amount interval spans both bounds",
 			Doc: &document.D{
-				CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}},
+				ID: exclude, Base: []string{"x", "doc"},
 				Claims: &document.ClaimTypes{
-					AmountInterval: document.AmountIntervalClaims{{ //nolint:exhaustruct
-						CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
+					AmountInterval: document.AmountIntervalClaims{{ //nolint:exhaustruct_v5
+						ID: identifier.New(), Confidence: document.HighConfidence,
 						Prop:          document.Reference{ID: amountProp},
 						From:          &amountFrom,
 						FromPrecision: &amountPrecision,
@@ -218,10 +218,10 @@ func TestDuplicatesQuery(t *testing.T) { //nolint:maintidx
 			// The bounds are stated in decreasing order, which is the same interval.
 			Name: "amount interval stated in decreasing order",
 			Doc: &document.D{
-				CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}},
+				ID: exclude, Base: []string{"x", "doc"},
 				Claims: &document.ClaimTypes{
-					AmountInterval: document.AmountIntervalClaims{{ //nolint:exhaustruct
-						CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
+					AmountInterval: document.AmountIntervalClaims{{ //nolint:exhaustruct_v5
+						ID: identifier.New(), Confidence: document.HighConfidence,
 						Prop:          document.Reference{ID: amountProp},
 						From:          &amountTo,
 						FromPrecision: &amountPrecision,
@@ -237,10 +237,10 @@ func TestDuplicatesQuery(t *testing.T) { //nolint:maintidx
 			// how the indexer stores it too, so the clause is the one a point claim there produces.
 			Name: "amount interval with an unknown bound collapses to a point",
 			Doc: &document.D{
-				CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}},
+				ID: exclude, Base: []string{"x", "doc"},
 				Claims: &document.ClaimTypes{
-					AmountInterval: document.AmountIntervalClaims{{ //nolint:exhaustruct
-						CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
+					AmountInterval: document.AmountIntervalClaims{{ //nolint:exhaustruct_v5
+						ID: identifier.New(), Confidence: document.HighConfidence,
 						Prop:          document.Reference{ID: amountProp},
 						From:          &amountFrom,
 						FromPrecision: &amountPrecision,
@@ -255,11 +255,11 @@ func TestDuplicatesQuery(t *testing.T) { //nolint:maintidx
 			// part of the corpus and is no duplicate signal, so only the reference claim contributes.
 			Name: "amount interval unbounded on one side contributes nothing",
 			Doc: &document.D{
-				CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}},
+				ID: exclude, Base: []string{"x", "doc"},
 				Claims: &document.ClaimTypes{
 					Reference: document.ReferenceClaims{refClaim(instanceOf, class, document.HighConfidence)},
-					AmountInterval: document.AmountIntervalClaims{{ //nolint:exhaustruct
-						CoreClaim:   document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
+					AmountInterval: document.AmountIntervalClaims{{ //nolint:exhaustruct_v5
+						ID: identifier.New(), Confidence: document.HighConfidence,
 						Prop:        document.Reference{ID: amountProp},
 						FromIsNone:  true,
 						To:          &amountTo,
@@ -278,10 +278,10 @@ func TestDuplicatesQuery(t *testing.T) { //nolint:maintidx
 			// A time interval is matched the same way, against the time collection.
 			Name: "time interval spans both bounds",
 			Doc: &document.D{
-				CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}},
+				ID: exclude, Base: []string{"x", "doc"},
 				Claims: &document.ClaimTypes{
-					TimeInterval: document.TimeIntervalClaims{{ //nolint:exhaustruct
-						CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
+					TimeInterval: document.TimeIntervalClaims{{ //nolint:exhaustruct_v5
+						ID: identifier.New(), Confidence: document.HighConfidence,
 						Prop:          document.Reference{ID: timeProp},
 						From:          &timeFrom,
 						FromPrecision: &timePrecision,
@@ -334,16 +334,16 @@ func TestDuplicatesQueryNoClaims(t *testing.T) {
 	langs := []string{"en", "und"}
 
 	// Nil claims.
-	doc := &document.D{CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}}, Claims: nil}
+	doc := &document.D{ID: exclude, Base: []string{"x", "doc"}, Claims: nil}
 	assert.Nil(t, search.TestingDuplicatesQuery(doc, langs, exclude))
 
 	// Only None and Unknown claims, which are not matched.
 	doc = &document.D{
-		CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}},
+		ID: exclude, Base: []string{"x", "doc"},
 		Claims: &document.ClaimTypes{
 			None: document.NoneClaims{{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: identifier.From("prop")},
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop: document.Reference{ID: identifier.From("prop")},
 			}},
 		},
 	}
@@ -356,7 +356,7 @@ func TestDuplicatesGetNoClaims(t *testing.T) {
 	t.Parallel()
 
 	exclude := identifier.From("doc")
-	doc := &document.D{CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}}, Claims: nil}
+	doc := &document.D{ID: exclude, Base: []string{"x", "doc"}, Claims: nil}
 
 	getSearchService := func() *esSearch.Search {
 		t.Fatal("ElasticSearch must not be queried when there are no matchable claims")
@@ -392,8 +392,8 @@ func TestDuplicatesGetOrderIntegration(t *testing.T) {
 	// of the order the candidates are expected in and cannot be what puts them in it. Both carry the same
 	// identifier value, which is the only thing the document below is matched on, so they score the same.
 	for _, id := range []identifier.Identifier{higher, lower} {
-		indexDocument(t, ctx, esClient, index, idClaimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct
-			Identifier: internalSearch.IdentifierClaims{{ //nolint:exhaustruct
+		indexDocument(t, ctx, esClient, index, idClaimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
+			Identifier: internalSearch.IdentifierClaims{{ //nolint:exhaustruct_v5
 				Prop:  identProp,
 				Value: value,
 			}},
@@ -403,12 +403,12 @@ func TestDuplicatesGetOrderIntegration(t *testing.T) {
 
 	exclude := identifier.From("duplicateOrderDoc")
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: exclude, Base: []string{"x", "doc"}},
+		ID: exclude, Base: []string{"x", "doc"},
 		Claims: &document.ClaimTypes{
 			Identifier: document.IdentifierClaims{{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: identProp},
-				Value:     value,
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop:  document.Reference{ID: identProp},
+				Value: value,
 			}},
 		},
 	}

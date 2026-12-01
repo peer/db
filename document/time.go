@@ -35,8 +35,6 @@ import (
 //     c) hours + minutes, d) seconds, e) milliseconds, f) microseconds, and g) nanoseconds
 //   - instead of T delimiter, a space is used
 //   - location (timezone) must not be present
-//
-//nolint:recvcheck
 type Time string
 
 var timeRegex = regexp.MustCompile(`^(-?\d{4,})(?:-(\d{2})-(\d{2})(?: (\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{3}(?:\d{3}(?:\d{3})?)?))?)?)?)?$`)

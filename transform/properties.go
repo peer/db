@@ -47,7 +47,7 @@ func Mnemonics(ctx context.Context, documents []any) (map[string][]string, error
 			continue
 		}
 
-		id, ok := idValue.Interface().([]string)
+		id, ok := reflect.TypeAssert[[]string](idValue)
 		if !ok {
 			errE := errors.New("expected []string for ID")
 			errors.Details(errE)["type"] = idValue.Type().String()

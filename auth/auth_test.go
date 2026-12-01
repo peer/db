@@ -55,7 +55,7 @@ func newTestAuthenticator(t *testing.T) (*auth.OIDCAuthenticator, string, *rsa.P
 	priv, err := rsa.GenerateKey(rand.Reader, 2048)
 	require.NoError(t, err)
 
-	server := &oidctest.Server{ //nolint:exhaustruct
+	server := &oidctest.Server{ //nolint:exhaustruct_v5
 		PublicKeys: []oidctest.PublicKey{{
 			PublicKey: priv.Public(),
 			KeyID:     "test-key",
@@ -365,7 +365,7 @@ func TestResolveAccessTokenPrefersAuthorizationOverCookie(t *testing.T) {
 
 	req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/api/whatever", nil)
 	req.Header.Set("Authorization", "Bearer header-token")
-	req.AddCookie(&http.Cookie{Name: auth.TestingAccessTokenCookieName, Value: "cookie-token"}) //nolint:exhaustruct,gosec
+	req.AddCookie(&http.Cookie{Name: auth.TestingAccessTokenCookieName, Value: "cookie-token"}) //nolint:exhaustruct_v5,gosec
 	w := httptest.NewRecorder()
 
 	token, fromCookie := auth.TestingResolveAccessToken(w, req)
@@ -382,7 +382,7 @@ func TestResolveAccessTokenFallsBackToCookie(t *testing.T) {
 	t.Parallel()
 
 	req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/api/whatever", nil)
-	req.AddCookie(&http.Cookie{Name: auth.TestingAccessTokenCookieName, Value: "cookie-token"}) //nolint:exhaustruct,gosec
+	req.AddCookie(&http.Cookie{Name: auth.TestingAccessTokenCookieName, Value: "cookie-token"}) //nolint:exhaustruct_v5,gosec
 	w := httptest.NewRecorder()
 
 	token, fromCookie := auth.TestingResolveAccessToken(w, req)
@@ -426,7 +426,7 @@ func TestAuthenticateValidatesCookieToken(t *testing.T) {
 	})
 
 	req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/api/whatever", nil)
-	req.AddCookie(&http.Cookie{Name: auth.TestingAccessTokenCookieName, Value: token}) //nolint:exhaustruct,gosec
+	req.AddCookie(&http.Cookie{Name: auth.TestingAccessTokenCookieName, Value: token}) //nolint:exhaustruct_v5,gosec
 	w := httptest.NewRecorder()
 
 	ctx := authenticator.Authenticate(w, req, "", map[string]auth.RoleGrants{"editor": nil}, nil)
@@ -983,7 +983,7 @@ func TestOIDCAuthenticatorSignOutCallsRevocationEndpoint(t *testing.T) {
 		jwks := struct {
 			Keys []jose.JSONWebKey `json:"keys"`
 		}{
-			Keys: []jose.JSONWebKey{{ //nolint:exhaustruct
+			Keys: []jose.JSONWebKey{{ //nolint:exhaustruct_v5
 				Key:       priv.Public(),
 				KeyID:     "test-key",
 				Algorithm: "RS256",
@@ -1088,7 +1088,7 @@ func TestOIDCAuthenticatorSignOutSwallowsUpstreamFailure(t *testing.T) {
 	mux.HandleFunc("/keys", func(w http.ResponseWriter, _ *http.Request) {
 		_ = json.NewEncoder(w).Encode(struct {
 			Keys []jose.JSONWebKey `json:"keys"`
-		}{Keys: []jose.JSONWebKey{{ //nolint:exhaustruct
+		}{Keys: []jose.JSONWebKey{{ //nolint:exhaustruct_v5
 			Key: priv.Public(), KeyID: "test-key", Algorithm: "RS256", Use: "sig",
 		}}})
 	})

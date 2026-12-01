@@ -99,12 +99,12 @@ type Store[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetada
 
 	// MetadataIndex enables an index on metadata of changes.
 	// It requires MetadataType to be jsonb.
-	MetadataIndex bool `exhaustruct:"optional"`
+	MetadataIndex bool //exhaustruct:optional
 
 	// CommittedSize is the size of the channel to which one CommittedChangesets is sent for each commit.
 	//
 	// Set to a negative value to disable creating the channel.
-	CommittedSize int `exhaustruct:"optional"`
+	CommittedSize int //exhaustruct:optional
 
 	// A channel to which one CommittedChangesets is sent for each commit.
 	// The changesets and view objects sent do not have an associated Store.
@@ -113,7 +113,7 @@ type Store[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetada
 	// by the database, as reflected by each CommittedChangesets's Seq field.
 	//
 	// Channel is created by the listener when started and recreated on reconnection.
-	Committed x.RecreatableChannel[CommittedChangesets[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]] `exhaustruct:"optional"`
+	Committed x.RecreatableChannel[CommittedChangesets[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]] //exhaustruct:optional
 
 	dbpool         *pgxpool.Pool
 	patchesEnabled bool
@@ -666,10 +666,8 @@ func (s *Store[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMe
 	// There might be more than just one changeset committed if its parent changesets were not committed before.
 	for _, changesetID := range changesets {
 		commit.Changesets = append(commit.Changesets, Changeset[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]{
-			baseChangeset: baseChangeset[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]{
-				id:    identifier.String(changesetID),
-				store: nil,
-			},
+			id:    identifier.String(changesetID),
+			store: nil,
 		})
 	}
 	select {

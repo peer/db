@@ -81,9 +81,9 @@ func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMeta
 }
 
 // Insert auto-commits the insert change into the view.
-func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]) Insert( //nolint:nonamedreturns
+func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]) Insert(
 	ctx context.Context, id identifier.Identifier, value Data, metadata Metadata, commitMetadata CommitMetadata,
-) (_ Version, errE errors.E) {
+) (_ Version, errE errors.E) { //nolint:nonamedreturns
 	var changeset Changeset[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]
 	if c, ok := any(commitMetadata).(ChangesetID); ok {
 		changeset, errE = v.store.Changeset(ctx, c.ChangesetID())
@@ -111,9 +111,9 @@ func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMeta
 // TODO: Support replacing/updating/merging the value as Reader interface value instead of whole Data in memory.
 
 // Replace auto-commits the replace change into the view.
-func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]) Replace( //nolint:nonamedreturns
+func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]) Replace(
 	ctx context.Context, id, parentChangeset identifier.Identifier, value Data, metadata Metadata, commitMetadata CommitMetadata,
-) (_ Version, errE errors.E) {
+) (_ Version, errE errors.E) { //nolint:nonamedreturns
 	var changeset Changeset[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]
 	if c, ok := any(commitMetadata).(ChangesetID); ok {
 		changeset, errE = v.store.Changeset(ctx, c.ChangesetID())
@@ -139,9 +139,9 @@ func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMeta
 }
 
 // Update auto-commits the update change into the view.
-func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]) Update( //nolint:nonamedreturns
+func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]) Update(
 	ctx context.Context, id, parentChangeset identifier.Identifier, value Data, patch Patch, metadata Metadata, commitMetadata CommitMetadata,
-) (_ Version, errE errors.E) {
+) (_ Version, errE errors.E) { //nolint:nonamedreturns
 	var changeset Changeset[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]
 	if c, ok := any(commitMetadata).(ChangesetID); ok {
 		changeset, errE = v.store.Changeset(ctx, c.ChangesetID())
@@ -167,9 +167,9 @@ func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMeta
 }
 
 // Merge auto-commits the merge change into the view.
-func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]) Merge( //nolint:nonamedreturns
+func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]) Merge(
 	ctx context.Context, id identifier.Identifier, parentChangesets []identifier.Identifier, value Data, patches []Patch, metadata Metadata, commitMetadata CommitMetadata,
-) (_ Version, errE errors.E) {
+) (_ Version, errE errors.E) { //nolint:nonamedreturns
 	var changeset Changeset[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]
 	if c, ok := any(commitMetadata).(ChangesetID); ok {
 		changeset, errE = v.store.Changeset(ctx, c.ChangesetID())
@@ -195,9 +195,9 @@ func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMeta
 }
 
 // Delete auto-commits the delete change into the view.
-func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]) Delete( //nolint:nonamedreturns
+func (v View[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]) Delete(
 	ctx context.Context, id, parentChangeset identifier.Identifier, metadata Metadata, commitMetadata CommitMetadata,
-) (_ Version, errE errors.E) {
+) (_ Version, errE errors.E) { //nolint:nonamedreturns
 	var changeset Changeset[Data, Metadata, CreateViewMetadata, ReleaseViewMetadata, CommitMetadata, Patch]
 	if c, ok := any(commitMetadata).(ChangesetID); ok {
 		changeset, errE = v.store.Changeset(ctx, c.ChangesetID())

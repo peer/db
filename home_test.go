@@ -24,7 +24,6 @@ import (
 	"github.com/stretchr/testify/require"
 	"gitlab.com/tozd/go/errors"
 	"gitlab.com/tozd/go/x"
-	z "gitlab.com/tozd/go/zerolog"
 	"gitlab.com/tozd/identifier"
 	"gitlab.com/tozd/waf"
 
@@ -37,7 +36,7 @@ import (
 //go:embed public
 var publicFiles embed.FS
 
-//nolint:exhaustruct
+//nolint:exhaustruct_v5
 var testFiles = fstest.MapFS{ //nolint:gochecknoglobals
 	"index.html": &fstest.MapFile{
 		Data: []byte("<html><body>dummy test content</body></html>"),
@@ -135,10 +134,8 @@ func startTestServer(t *testing.T, setupFunc func(globals *peerdb.Globals, serve
 
 	logger := zerolog.New(zerolog.NewTestWriter(t)).With().Timestamp().Logger()
 
-	globals := &peerdb.Globals{ //nolint:exhaustruct
-		LoggingConfig: z.LoggingConfig{ //nolint:exhaustruct
-			Logger: logger,
-		},
+	globals := &peerdb.Globals{ //nolint:exhaustruct_v5
+		Logger: logger,
 		Postgres: peerdb.PostgresConfig{
 			URL:    []byte(os.Getenv("POSTGRES")),
 			Schema: "s" + strings.ToLower(identifier.New().String()),
@@ -153,9 +150,9 @@ func startTestServer(t *testing.T, setupFunc func(globals *peerdb.Globals, serve
 		},
 	}
 
-	serve := &peerdb.ServeCommand{ //nolint:exhaustruct
-		Server: waf.Server[*internalSite.Site]{ //nolint:exhaustruct
-			HTTPS: waf.HTTPS{ //nolint:exhaustruct
+	serve := &peerdb.ServeCommand{ //nolint:exhaustruct_v5
+		Server: waf.Server[*internalSite.Site]{ //nolint:exhaustruct_v5
+			HTTPS: waf.HTTPS{ //nolint:exhaustruct_v5
 				CertFile: certPath,
 				KeyFile:  keyPath,
 				// httptest.Server allocates a random port for its listener (but does not use serve.Server.Addr to do so).
@@ -312,7 +309,7 @@ func startTestServer(t *testing.T, setupFunc func(globals *peerdb.Globals, serve
 
 	// We have to call GetCertificate ourselves.
 	// See: https://github.com/golang/go/issues/63812
-	cert, err := ts.TLS.GetCertificate(&tls.ClientHelloInfo{ //nolint:exhaustruct
+	cert, err := ts.TLS.GetCertificate(&tls.ClientHelloInfo{ //nolint:exhaustruct_v5
 		ServerName: certDomain,
 	})
 	require.NotNil(t, cert)

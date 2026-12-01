@@ -94,13 +94,16 @@ PeerDB requires an ElasticSearch instance. To run one locally you can use Docker
 
 ```sh
 docker run -d --network peerdb --name elasticsearch -p 127.0.0.1:9200:9200 \
- -e network.bind_host=0.0.0.0 -e network.publish_host=elasticsearch -e ES_JAVA_OPTS="-Xmx1000m" \
+ -e network.bind_host=0.0.0.0 -e network.publish_host=elasticsearch -e ES_JAVA_OPTS="-Xms2g -Xmx2g" \
  -e "discovery.type=single-node" -e "xpack.security.enabled=false" -e "ingest.geoip.downloader.enabled=false" \
  -e "cluster.routing.allocation.disk.watermark.flood_stage=100%" \
  registry.gitlab.com/peerdb/peerdb/elastic/7.17.9:latest
 ```
 
-Feel free to change any of the above parameters (e.g., remove `ES_JAVA_OPTS` if you have enough memory).
+Feel free to change any of the above parameters as you want (e.g., remove `ES_JAVA_OPTS` and let
+ElasticSearch size the heap itself, which is what CI does). The heap above is what running integration
+tests needs. If the heap is too small for the data in the cluster, ElasticSearch's circuit breaker starts
+rejecting requests.
 The parameters above are primarily meant for development on a local machine. ElasticSearch Docker image
 used above is standard Docker image [with additional plugins installed](./elastic.dockerfile).
 
@@ -578,7 +581,7 @@ the frontend as necessary.
 
 ### Backend
 
-The backend is implemented in [Go](https://golang.org/) (requires 1.25 or newer)
+The backend is implemented in [Go](https://golang.org/) (requires 1.27 or newer)
 and provides a HTTP2 API. Node 24 or newer is required as well.
 
 Automatic media type detection uses file extensions and a file extension database has

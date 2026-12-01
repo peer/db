@@ -25,7 +25,7 @@ const accessTokenCookieName = "__Host-session" //nolint:gosec
 // passed MaxAge becomes 0, which deletes the cookie immediately.
 func SetSessionCookie(w http.ResponseWriter, token string, expiresAt time.Time) {
 	maxAge := max(int(time.Until(expiresAt).Seconds()), 0)
-	http.SetCookie(w, &http.Cookie{ //nolint:exhaustruct
+	http.SetCookie(w, &http.Cookie{ //nolint:exhaustruct_v5
 		Name:     accessTokenCookieName,
 		Value:    token,
 		Path:     "/",
@@ -40,7 +40,7 @@ func SetSessionCookie(w http.ResponseWriter, token string, expiresAt time.Time) 
 // ClearSessionCookie deletes the access-token cookie. The browser drops
 // the entry as soon as it observes Max-Age=-1.
 func ClearSessionCookie(w http.ResponseWriter) {
-	http.SetCookie(w, &http.Cookie{ //nolint:exhaustruct
+	http.SetCookie(w, &http.Cookie{ //nolint:exhaustruct_v5
 		Name:     accessTokenCookieName,
 		Path:     "/",
 		MaxAge:   -1,

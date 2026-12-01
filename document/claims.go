@@ -457,18 +457,18 @@ func GetClaimsListsOfType[T any, PT interface {
 
 // ClaimTypes organizes claims by their type.
 type ClaimTypes struct {
-	Identifier     IdentifierClaims     `exhaustruct:"optional" json:"id,omitempty"`
-	String         StringClaims         `exhaustruct:"optional" json:"string,omitempty"`
-	HTML           HTMLClaims           `exhaustruct:"optional" json:"html,omitempty"`
-	Amount         AmountClaims         `exhaustruct:"optional" json:"amount,omitempty"`
-	AmountInterval AmountIntervalClaims `exhaustruct:"optional" json:"amountInterval,omitempty"`
-	Time           TimeClaims           `exhaustruct:"optional" json:"time,omitempty"`
-	TimeInterval   TimeIntervalClaims   `exhaustruct:"optional" json:"timeInterval,omitempty"`
-	Link           LinkClaims           `exhaustruct:"optional" json:"link,omitempty"`
-	Reference      ReferenceClaims      `exhaustruct:"optional" json:"ref,omitempty"`
-	Has            HasClaims            `exhaustruct:"optional" json:"has,omitempty"`
-	None           NoneClaims           `exhaustruct:"optional" json:"none,omitempty"`
-	Unknown        UnknownClaims        `exhaustruct:"optional" json:"unknown,omitempty"`
+	Identifier     IdentifierClaims     `json:"id,omitempty"`             //exhaustruct:optional
+	String         StringClaims         `json:"string,omitempty"`         //exhaustruct:optional
+	HTML           HTMLClaims           `json:"html,omitempty"`           //exhaustruct:optional
+	Amount         AmountClaims         `json:"amount,omitempty"`         //exhaustruct:optional
+	AmountInterval AmountIntervalClaims `json:"amountInterval,omitempty"` //exhaustruct:optional
+	Time           TimeClaims           `json:"time,omitempty"`           //exhaustruct:optional
+	TimeInterval   TimeIntervalClaims   `json:"timeInterval,omitempty"`   //exhaustruct:optional
+	Link           LinkClaims           `json:"link,omitempty"`           //exhaustruct:optional
+	Reference      ReferenceClaims      `json:"ref,omitempty"`            //exhaustruct:optional
+	Has            HasClaims            `json:"has,omitempty"`            //exhaustruct:optional
+	None           NoneClaims           `json:"none,omitempty"`           //exhaustruct:optional
+	Unknown        UnknownClaims        `json:"unknown,omitempty"`        //exhaustruct:optional
 }
 
 var _ Claims = (*ClaimTypes)(nil)
@@ -753,9 +753,9 @@ type (
 
 // CoreClaim contains fields common to all claim types.
 type CoreClaim struct {
-	ID         identifier.Identifier `                       json:"id"`
-	Confidence Confidence            `                       json:"confidence"`
-	Sub        *ClaimTypes           `exhaustruct:"optional" json:"sub,omitempty"`
+	ID         identifier.Identifier `json:"id"`
+	Confidence Confidence            `json:"confidence"`
+	Sub        *ClaimTypes           `json:"sub,omitempty"` //exhaustruct:optional
 }
 
 // GetID returns the claim's identifier.

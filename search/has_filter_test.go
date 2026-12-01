@@ -101,12 +101,12 @@ func TestHasFilterGetPooledOnlyIntegration(t *testing.T) {
 	indexDocument(t, ctx, esClient, index, relDoc("shapeRefDoc", internalSearch.RelClaims{refRecord(shape, shapeTarget, nil)}))
 	// size also has an amount claim in scope: migrated out.
 	indexDocument(t, ctx, esClient, index, relDoc("sizeHasDoc", internalSearch.RelClaims{namedHasRecord(size, "Size", nil, nil)}))
-	indexDocument(t, ctx, esClient, index, claimsDoc("sizeAmountDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("sizeAmountDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Amount: internalSearch.AmountClaims{amountRecord(size, nil, &amountFrom, &amountTo, nil)},
 	}))
 	// date also has a time claim in scope: migrated out.
 	indexDocument(t, ctx, esClient, index, relDoc("dateHasDoc", internalSearch.RelClaims{namedHasRecord(date, "Date", nil, nil)}))
-	indexDocument(t, ctx, esClient, index, claimsDoc("dateTimeDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("dateTimeDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Time: internalSearch.TimeClaims{timeRecord(date, &timeFrom, &timeTo, nil)},
 	}))
 	// mood also has a none record in scope: migrated out.
@@ -278,7 +278,7 @@ func TestHasFilterGetSubHasPooledOnlyIntegration(t *testing.T) {
 	}))
 	// size also has a sub amount claim under a qualifying parent claim: migrated out.
 	indexDocument(t, ctx, esClient, index, relDoc("subHasDoc3", internalSearch.RelClaims{
-		refRecord(parentProp, parentTarget, &internalSearch.ClaimTypes{ //nolint:exhaustruct
+		refRecord(parentProp, parentTarget, &internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 			Rel:    internalSearch.RelClaims{namedHasRecord(size, "Size", nil, nil)},
 			Amount: internalSearch.AmountClaims{amountRecord(size, nil, &amountFrom, &amountTo, nil)},
 		}),

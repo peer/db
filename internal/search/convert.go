@@ -3325,12 +3325,10 @@ func (c *Converter) addInverseClaims(ctx context.Context, doc *document.D, inver
 	for _, ir := range inverseRelations {
 		claimID := inverseReferenceClaimID(doc.Base, ir)
 		errE := doc.Add(&document.ReferenceClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         claimID,
-				Confidence: ir.Confidence,
-			},
-			Prop: document.Reference{ID: ir.TargetProp},
-			To:   document.Reference{ID: ir.Source},
+			ID:         claimID,
+			Confidence: ir.Confidence,
+			Prop:       document.Reference{ID: ir.TargetProp},
+			To:         document.Reference{ID: ir.Source},
 		})
 		if errE != nil {
 			// The synthetic ID is a function of the relation's source, claim, and target property, so a
@@ -3581,7 +3579,7 @@ func (c *Converter) convertAmount(ctx context.Context, claim *document.AmountCla
 
 	rangeFrom := from
 	rangeTo := to
-	rangeFloat := RangeFloat{ //nolint:exhaustruct
+	rangeFloat := RangeFloat{ //nolint:exhaustruct_v5
 		GreaterThanOrEqual: &rangeFrom,
 		LessThan:           &rangeTo,
 	}
@@ -3820,7 +3818,7 @@ func (c *Converter) convertTime(ctx context.Context, claim *document.TimeClaim) 
 
 	rangeFrom := from
 	rangeTo := to
-	rangeFloat := RangeFloat{ //nolint:exhaustruct
+	rangeFloat := RangeFloat{ //nolint:exhaustruct_v5
 		GreaterThanOrEqual: &rangeFrom,
 		LessThan:           &rangeTo,
 	}

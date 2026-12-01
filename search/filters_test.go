@@ -80,12 +80,12 @@ func TestFiltersGetIntegration(t *testing.T) {
 	t2000 := float64(2000)
 	t2001 := float64(2001)
 
-	indexDocument(t, ctx, esClient, index, claimsDoc("filterDoc1", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("filterDoc1", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel:    internalSearch.RelClaims{refRecord(refProp, refTarget, nil)},
 		Amount: internalSearch.AmountClaims{amountRecord(amountProp, &unitID, &ten, &eleven, nil)},
 		Time:   internalSearch.TimeClaims{timeRecord(timeProp, &t1000, &t1001, nil)},
 	}))
-	indexDocument(t, ctx, esClient, index, claimsDoc("filterDoc2", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("filterDoc2", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel:    internalSearch.RelClaims{refRecord(refProp, refTarget, nil)},
 		Amount: internalSearch.AmountClaims{amountRecord(amountProp, &unitID, &twenty, &twentyOne, nil)},
 		Time:   internalSearch.TimeClaims{timeRecord(timeProp, &t2000, &t2001, nil)},
@@ -147,7 +147,7 @@ func TestFiltersGetWithQueryIntegration(t *testing.T) {
 	indexDocument(t, ctx, esClient, index, queryDoc("queryDoc2", "other content"))
 	refreshIndex(t, ctx, esClient, index)
 
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Query: "searchable",
 	})
 
@@ -185,7 +185,7 @@ func TestFiltersGetAmountTimeValueDisplayQueryIntegration(t *testing.T) {
 	timeClaim := timeRecord(timeProp, &timeVal, &timeValTo, nil)
 	timeClaim.FromDisplay = "2020-01-01 00:00:00"
 	timeClaim.ToDisplay = "2020-01-01 00:00:00"
-	indexDocument(t, ctx, esClient, index, claimsDoc("amountTimeDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("amountTimeDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Amount: internalSearch.AmountClaims{amountClaim},
 		Time:   internalSearch.TimeClaims{timeClaim},
 	}))
@@ -243,7 +243,7 @@ func TestFiltersGetSubAmountTimeValueDisplayQueryIntegration(t *testing.T) {
 	subTime.FromDisplay = "2020-01-01 00:00:00"
 	subTime.ToDisplay = "2020-01-01 00:00:00"
 	indexDocument(t, ctx, esClient, index, relDoc("subAmountTimeDoc", internalSearch.RelClaims{
-		refRecord(parentProp, parentTarget, &internalSearch.ClaimTypes{ //nolint:exhaustruct
+		refRecord(parentProp, parentTarget, &internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 			Amount: internalSearch.AmountClaims{subAmount},
 			Time:   internalSearch.TimeClaims{subTime},
 		}),
@@ -286,7 +286,7 @@ func TestFiltersGetAmountMissingUnitIntegration(t *testing.T) {
 	ten := 10.0
 	eleven := 11.0
 
-	indexDocument(t, ctx, esClient, index, claimsDoc("noUnitDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("noUnitDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Amount: internalSearch.AmountClaims{amountRecord(amountProp, nil, &ten, &eleven, nil)},
 	}))
 	refreshIndex(t, ctx, esClient, index)
@@ -327,7 +327,7 @@ func TestFiltersGetValueQueryIntegration(t *testing.T) {
 	// An amount facet "Height"; amounts have no value label, so this facet is reachable only by its name.
 	heightClaim := amountRecord(height, &unitID, &ten, &eleven, nil)
 	heightClaim.PropDisplay = map[string]string{"en": "Height"}
-	indexDocument(t, ctx, esClient, index, claimsDoc("facetDoc2", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("facetDoc2", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Amount: internalSearch.AmountClaims{heightClaim},
 	}))
 	refreshIndex(t, ctx, esClient, index)
@@ -610,7 +610,7 @@ func TestFiltersGetHasPoolingMigrationIntegration(t *testing.T) {
 	indexDocument(t, ctx, esClient, index, relDoc("amountMixHasDoc", internalSearch.RelClaims{
 		simpleRelRecord(internalSearch.ClaimTypeHas, amountMixProp, nil),
 	}))
-	indexDocument(t, ctx, esClient, index, claimsDoc("amountMixAmountDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("amountMixAmountDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Amount: internalSearch.AmountClaims{amountRecord(amountMixProp, &unitID, &ten, &eleven, nil)},
 	}))
 	// noneMixProp has a has claim and a none claim and no valued facet anywhere: a specials-only value-list
@@ -782,8 +782,8 @@ func TestFiltersGetActiveFilterIntegration(t *testing.T) {
 	indexDocument(t, ctx, esClient, index, relDoc("activeDoc2", internalSearch.RelClaims{refRecord(refProp, target2, nil)}))
 	refreshIndex(t, ctx, esClient, index)
 
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop: []identifier.Identifier{refProp},
 			Ref:  &search.RefFilter{To: []search.ToValue{{ID: target1}}, Direct: nil},
 		}},
@@ -892,7 +892,7 @@ func TestFiltersGetSpecialsActiveValuedFacetIntegration(t *testing.T) {
 	indexAmountDoc(t, ctx, esClient, index, "priceDoc1", amountProp, unitID, &v10)
 	indexAmountDoc(t, ctx, esClient, index, "priceDoc2", amountProp, unitID, &v20)
 	indexAmountDoc(t, ctx, esClient, index, "priceDoc3", amountProp, unitID, &v30)
-	indexDocument(t, ctx, esClient, index, claimsDoc("priceDocUnknown", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("priceDocUnknown", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: internalSearch.RelClaims{simpleRelRecord(internalSearch.ClaimTypeUnknown, amountProp, nil)},
 	}))
 	refreshIndex(t, ctx, esClient, index)
@@ -906,13 +906,13 @@ func TestFiltersGetSpecialsActiveValuedFacetIntegration(t *testing.T) {
 		{Props: []string{amountProp.String()}, Type: "amount", Unit: unitID.String(), FilterID: "", Count: 4},
 	}, results)
 
-	unknownFilter := search.Filter{ //nolint:exhaustruct
+	unknownFilter := search.Filter{ //nolint:exhaustruct_v5
 		Prop:     []identifier.Identifier{amountProp},
 		Specials: &search.SpecialsFilter{Missing: false, None: false, Unknown: true, HasProperty: false},
 	}
 	gte := float64(9)
 	lte := float64(31)
-	rangeFilter := search.Filter{ //nolint:exhaustruct
+	rangeFilter := search.Filter{ //nolint:exhaustruct_v5
 		Prop:   []identifier.Identifier{amountProp},
 		Amount: &search.AmountFilter{Unit: &unitID, Gte: &gte, Lte: &lte, Exists: false},
 	}
@@ -920,7 +920,7 @@ func TestFiltersGetSpecialsActiveValuedFacetIntegration(t *testing.T) {
 	// With only the unknown special selected, the active entry still renders the property's real
 	// facet (the amount facet with its unit) with the full reachable-through count, and no
 	// specials-only value-list facet is offered beside it.
-	unknownSession := createSession(t, ctx, search.SessionData{Filters: []search.Filter{unknownFilter}}) //nolint:exhaustruct
+	unknownSession := createSession(t, ctx, search.SessionData{Filters: []search.Filter{unknownFilter}}) //nolint:exhaustruct_v5
 	results, _, errE = search.FiltersGet(ctx, getSearchService, unknownSession, nil, "", nil)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	assert.Equal(t, []search.FilterResult{
@@ -929,7 +929,7 @@ func TestFiltersGetSpecialsActiveValuedFacetIntegration(t *testing.T) {
 
 	// With only the range selected, the active amount entry's count stays the facet's full
 	// reachable-through count, not the count within its own selection.
-	rangeSession := createSession(t, ctx, search.SessionData{Filters: []search.Filter{rangeFilter}}) //nolint:exhaustruct
+	rangeSession := createSession(t, ctx, search.SessionData{Filters: []search.Filter{rangeFilter}}) //nolint:exhaustruct_v5
 	results, _, errE = search.FiltersGet(ctx, getSearchService, rangeSession, nil, "", nil)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	require.NotEmpty(t, results)
@@ -940,7 +940,7 @@ func TestFiltersGetSpecialsActiveValuedFacetIntegration(t *testing.T) {
 
 	// With the range and the unknown special selected together, documents match through either
 	// (OR within the path) and both active entries render the amount facet with the same count.
-	bothSession := createSession(t, ctx, search.SessionData{Filters: []search.Filter{rangeFilter, unknownFilter}}) //nolint:exhaustruct
+	bothSession := createSession(t, ctx, search.SessionData{Filters: []search.Filter{rangeFilter, unknownFilter}}) //nolint:exhaustruct_v5
 	searchResults, _, errE := search.ResultsGet(ctx, getSearchService, &bothSession.SessionData, nil, 0)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	assert.Len(t, searchResults, 4)
@@ -1231,8 +1231,8 @@ func TestFiltersGetHiddenFacetsIntegration(t *testing.T) {
 	// without a filter ID) and the hidden facet still does not count towards the available-filters total.
 	filterBase := []string{"test", "FILTER", "hiddenActive"}
 	filterID := identifier.From(filterBase...)
-	sessionWithActive := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	sessionWithActive := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			ID:   &filterID,
 			Base: filterBase,
 			Prop: []identifier.Identifier{hiddenProp},
@@ -1325,8 +1325,8 @@ func TestFiltersGetHiddenPooledHasIntegration(t *testing.T) {
 
 		base := []string{"test", "FILTER", name}
 		id := identifier.From(base...)
-		activeSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-			Filters: []search.Filter{{ID: &id, Base: base, Prop: prop, Has: &search.HasFilter{Props: props}}}, //nolint:exhaustruct
+		activeSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+			Filters: []search.Filter{{ID: &id, Base: base, Prop: prop, Has: &search.HasFilter{Props: props}}}, //nolint:exhaustruct_v5
 		})
 		activeResults, _, errE := search.FiltersGet(ctx, getSearchService, activeSession, nil, "", hidden)
 		require.NoError(t, errE, "% -+#.1v", errE)

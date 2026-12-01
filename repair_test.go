@@ -30,7 +30,7 @@ func TestRepair(t *testing.T) {
 	baseA := []string{"test", "repair", "A"}
 	baseB := []string{"test", "repair", "B"}
 	docB := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.From(baseB...), Base: baseB},
+		ID: identifier.From(baseB...), Base: baseB,
 	}
 	docA := distinctFromDoc(baseA, docB.ID)
 

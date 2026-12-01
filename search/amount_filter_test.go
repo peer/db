@@ -31,8 +31,8 @@ func assertIntervalPrefix(t *testing.T, expected string, metadata map[string]any
 func missingSpecialsFacetQuery(t *testing.T, ctx context.Context, prop identifier.Identifier) types.QueryVariant { //nolint:revive,ireturn
 	t.Helper()
 
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:     []identifier.Identifier{prop},
 			Specials: &search.SpecialsFilter{Missing: true, None: false, Unknown: false, HasProperty: false},
 		}},
@@ -129,7 +129,7 @@ func TestAmountFilterGetMissingIntegration(t *testing.T) {
 		Rel: nil, Amount: nil, Time: nil, Identifier: nil, String: nil, HTML: nil, Link: nil,
 	}))
 	// Doc with only a text (string) claim for the property: still missing.
-	indexDocument(t, ctx, esClient, index, claimsDoc("amountDoc4", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("amountDoc4", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		String: internalSearch.StringClaims{{
 			Prop: amountProp, PropDisplay: nil, PropNaming: nil, PropSortKey: nil,
 			String: map[string]string{"en": "ten"},
@@ -137,14 +137,14 @@ func TestAmountFilterGetMissingIntegration(t *testing.T) {
 		}},
 	}))
 	// Doc with a none record for the property: not missing.
-	indexDocument(t, ctx, esClient, index, claimsDoc("amountDoc5", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("amountDoc5", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: internalSearch.RelClaims{simpleRelRecord(internalSearch.ClaimTypeNone, amountProp, nil)},
 	}))
 	refreshIndex(t, ctx, esClient, index)
 
 	session := createSession(t, ctx, search.SessionData{})
 
-	f := search.AmountFilter{Unit: &unitID} //nolint:exhaustruct
+	f := search.AmountFilter{Unit: &unitID} //nolint:exhaustruct_v5
 	_, metadata, errE := f.Get(ctx, getSearchService, session.ToQuery(nil), amountProp)
 	require.NoError(t, errE, "% -+#.1v", errE)
 
@@ -176,7 +176,7 @@ func TestAmountFilterGetNoMissingIntegration(t *testing.T) {
 
 	session := createSession(t, ctx, search.SessionData{})
 
-	f := search.AmountFilter{Unit: &unitID} //nolint:exhaustruct
+	f := search.AmountFilter{Unit: &unitID} //nolint:exhaustruct_v5
 	_, metadata, errE := f.Get(ctx, getSearchService, session.ToQuery(nil), amountProp)
 	require.NoError(t, errE, "% -+#.1v", errE)
 
@@ -215,7 +215,7 @@ func TestAmountFilterGetInactiveIntegration(t *testing.T) {
 	session := createSession(t, ctx, search.SessionData{})
 
 	// Query for amount histogram using the session's full query, prop and unit from outside the session.
-	f := search.AmountFilter{Unit: &unitID} //nolint:exhaustruct
+	f := search.AmountFilter{Unit: &unitID} //nolint:exhaustruct_v5
 	results, metadata, errE := f.Get(ctx, getSearchService, session.ToQuery(nil), amountProp)
 	require.NoError(t, errE, "% -+#.1v", errE)
 
@@ -397,8 +397,8 @@ func TestAmountFilterGetExtendedBoundsIntegration(t *testing.T) {
 	// Session filter with wider range [0, 100] than data [40, 60].
 	gte := 0.0
 	lte := 100.0
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:   []identifier.Identifier{amountProp},
 			Amount: &search.AmountFilter{Unit: &unitID, Gte: &gte, Lte: &lte, Exists: false},
 		}},
@@ -453,8 +453,8 @@ func TestAmountFilterGetHardBoundsIntegration(t *testing.T) {
 	// Both documents match because their ranges overlap [10, 90].
 	gte := 10.0
 	lte := 90.0
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:   []identifier.Identifier{amountProp},
 			Amount: &search.AmountFilter{Unit: &unitID, Gte: &gte, Lte: &lte, Exists: false},
 		}},
@@ -565,7 +565,7 @@ func TestAmountFilterGetOpenStartWithBoundedIntegration(t *testing.T) {
 
 	session := createSession(t, ctx, search.SessionData{})
 
-	f := search.AmountFilter{Unit: &unitID} //nolint:exhaustruct
+	f := search.AmountFilter{Unit: &unitID} //nolint:exhaustruct_v5
 	results, metadata, errE := f.Get(ctx, getSearchService, session.ToQuery(nil), amountProp)
 	require.NoError(t, errE, "% -+#.1v", errE)
 
@@ -607,8 +607,8 @@ func TestAmountFilterGetPointBoundsIntegration(t *testing.T) {
 	// A point inside the window [9.5, 10.5) of the first document.
 	gte := 10.0
 	lte := 10.0
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:   []identifier.Identifier{amountProp},
 			Amount: &search.AmountFilter{Unit: &unitID, Gte: &gte, Lte: &lte, Exists: false},
 		}},
@@ -626,8 +626,8 @@ func TestAmountFilterGetPointBoundsIntegration(t *testing.T) {
 	// A point in the gap between the documents matches nothing.
 	gapGte := 30.0
 	gapLte := 30.0
-	gapSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	gapSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:   []identifier.Identifier{amountProp},
 			Amount: &search.AmountFilter{Unit: &unitID, Gte: &gapGte, Lte: &gapLte, Exists: false},
 		}},
@@ -663,8 +663,8 @@ func TestAmountFilterGetSingleValueActiveIntegration(t *testing.T) {
 	// is the value stepped down by its apparent decimal precision (ten).
 	gte := 0.0
 	lte := 10.0
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:   []identifier.Identifier{amountProp},
 			Amount: &search.AmountFilter{Unit: &unitID, Gte: &gte, Lte: &lte, Exists: false},
 		}},
@@ -699,8 +699,8 @@ func TestAmountFilterGetExistsIntegration(t *testing.T) {
 	}))
 	refreshIndex(t, ctx, esClient, index)
 
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:   []identifier.Identifier{amountProp},
 			Amount: &search.AmountFilter{Unit: &unitID, Gte: nil, Lte: nil, Exists: true},
 		}},
@@ -746,17 +746,17 @@ func TestAmountFilterGetSubAmountIntegration(t *testing.T) {
 	// An open-ended sub amount claim: the single known endpoint value 42 collapses the
 	// histogram to a single bucket, keeping the merge assertions simple.
 	subClaims := func() *internalSearch.ClaimTypes {
-		return &internalSearch.ClaimTypes{ //nolint:exhaustruct
+		return &internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 			Amount: internalSearch.AmountClaims{amountRecord(subProp, &unitID, &fortyTwo, nil, nil)},
 		}
 	}
 
 	// A parent ref claim carrying the sub amount in its Sub container.
-	indexDocument(t, ctx, esClient, index, claimsDoc("subAmountDoc1", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("subAmountDoc1", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: internalSearch.RelClaims{refRecord(parentProp, target, subClaims())},
 	}))
 	// A parent claim without the sub amount: missing for the sub facet.
-	indexDocument(t, ctx, esClient, index, claimsDoc("subAmountDoc2", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("subAmountDoc2", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: internalSearch.RelClaims{refRecord(parentProp, target, nil)},
 	}))
 	// No parent claim at all: outside the sub facet's universe.
@@ -765,7 +765,7 @@ func TestAmountFilterGetSubAmountIntegration(t *testing.T) {
 	}))
 	// A parent amount claim (a different parent collection) carrying the same sub amount: the
 	// histogram and the counts merge across parent collections.
-	indexDocument(t, ctx, esClient, index, claimsDoc("subAmountDoc4", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("subAmountDoc4", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Amount: internalSearch.AmountClaims{amountRecord(parentProp, nil, &parentFrom, &parentTo, subClaims())},
 	}))
 	refreshIndex(t, ctx, esClient, index)
@@ -794,8 +794,8 @@ func TestAmountFilterGetSubAmountIntegration(t *testing.T) {
 	// A top-level ref selection on the parent property constrains the sub facet's parent context:
 	// only rel parent claims pointing at the selected value participate (the amount-parent document
 	// also no longer matches the session query), so the merged counts drop to the rel-parent side.
-	constrained := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	constrained := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop: []identifier.Identifier{parentProp},
 			Ref:  &search.RefFilter{To: []search.ToValue{{ID: target}}, Direct: nil},
 		}},

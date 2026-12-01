@@ -37,7 +37,7 @@ func (d CoreDocument) Validate() errors.E {
 type D struct {
 	CoreDocument
 
-	Claims *ClaimTypes `exhaustruct:"optional" json:"claims,omitempty"`
+	Claims *ClaimTypes `json:"claims,omitempty"` //exhaustruct:optional
 }
 
 // ClaimsContainer defines the interface for types that can hold and manipulate claims.
@@ -183,7 +183,7 @@ func (d *D) AllClaims() iter.Seq[Claim] {
 // into the sub-claims nested within other claims.
 func (d *D) AllClaimsWithSub() iter.Seq[Claim] {
 	return func(yield func(Claim) bool) {
-		_ = d.Visit(&AllClaimsWithSubVisitor{Yield: yield}) //nolint:exhaustruct
+		_ = d.Visit(&AllClaimsWithSubVisitor{Yield: yield}) //nolint:exhaustruct_v5
 	}
 }
 

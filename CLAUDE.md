@@ -116,7 +116,7 @@ To update internationalization TypeScript definitions:
 
 ### Development Setup Requirements
 
-- Go 1.25+ required
+- Go 1.27+ required
 - Node.js 24+ required
 - TLS certificates needed (recommend mkcert for local development)
 - CompileDaemon for backend auto-reload during development

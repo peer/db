@@ -22,77 +22,61 @@ func TestDocument(t *testing.T) {
 	id := identifier.New()
 
 	errE := doc.Add(&document.NoneClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         id,
-			Confidence: 1.0,
-		},
-		Prop: document.GetReference(core.Namespace, "NAME"),
+		ID:         id,
+		Confidence: 1.0,
+		Prop:       document.GetReference(core.Namespace, "NAME"),
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
-	assert.Equal(t, document.D{ //nolint:exhaustruct
+	assert.Equal(t, document.D{ //nolint:exhaustruct_v5
 		Claims: &document.ClaimTypes{
 			None: document.NoneClaims{
 				{
-					CoreClaim: document.CoreClaim{
-						ID:         id,
-						Confidence: 1.0,
-					},
-					Prop: document.GetReference(core.Namespace, "NAME"),
+					ID:         id,
+					Confidence: 1.0,
+					Prop:       document.GetReference(core.Namespace, "NAME"),
 				},
 			},
 		},
 	}, doc)
 	claim := doc.GetByID(id)
 	assert.Equal(t, &document.NoneClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         id,
-			Confidence: 1.0,
-		},
-		Prop: document.GetReference(core.Namespace, "NAME"),
+		ID:         id,
+		Confidence: 1.0,
+		Prop:       document.GetReference(core.Namespace, "NAME"),
 	}, claim)
 	claims := doc.Get(internalCore.NamePropID)
 	assert.Equal(t, []document.Claim{
 		&document.NoneClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         id,
-				Confidence: 1.0,
-			},
-			Prop: document.GetReference(core.Namespace, "NAME"),
+			ID:         id,
+			Confidence: 1.0,
+			Prop:       document.GetReference(core.Namespace, "NAME"),
 		},
 	}, claims)
 	claim = doc.RemoveByID(id)
 	assert.Equal(t, &document.NoneClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         id,
-			Confidence: 1.0,
-		},
-		Prop: document.GetReference(core.Namespace, "NAME"),
+		ID:         id,
+		Confidence: 1.0,
+		Prop:       document.GetReference(core.Namespace, "NAME"),
 	}, claim)
 	assert.Equal(t, document.D{}, doc)
 
 	id2 := identifier.New()
 
 	errE = claim.Add(&document.UnknownClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         id2,
-			Confidence: 1.0,
-		},
-		Prop: document.GetReference(core.Namespace, "NAME"),
+		ID:         id2,
+		Confidence: 1.0,
+		Prop:       document.GetReference(core.Namespace, "NAME"),
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 	assert.Equal(t, &document.NoneClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         id,
-			Confidence: 1.0,
-			Sub: &document.ClaimTypes{
-				Unknown: document.UnknownClaims{
-					{
-						CoreClaim: document.CoreClaim{
-							ID:         id2,
-							Confidence: 1.0,
-						},
-						Prop: document.GetReference(core.Namespace, "NAME"),
-					},
+		ID:         id,
+		Confidence: 1.0,
+		Sub: &document.ClaimTypes{
+			Unknown: document.UnknownClaims{
+				{
+					ID:         id2,
+					Confidence: 1.0,
+					Prop:       document.GetReference(core.Namespace, "NAME"),
 				},
 			},
 		},
@@ -100,26 +84,20 @@ func TestDocument(t *testing.T) {
 	}, claim)
 	subClaim := claim.GetByID(id2)
 	assert.Equal(t, &document.UnknownClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         id2,
-			Confidence: 1.0,
-		},
-		Prop: document.GetReference(core.Namespace, "NAME"),
+		ID:         id2,
+		Confidence: 1.0,
+		Prop:       document.GetReference(core.Namespace, "NAME"),
 	}, subClaim)
 	subClaim = claim.RemoveByID(id2)
 	assert.Equal(t, &document.UnknownClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         id2,
-			Confidence: 1.0,
-		},
-		Prop: document.GetReference(core.Namespace, "NAME"),
+		ID:         id2,
+		Confidence: 1.0,
+		Prop:       document.GetReference(core.Namespace, "NAME"),
 	}, subClaim)
 	assert.Equal(t, &document.NoneClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         id,
-			Confidence: 1.0,
-		},
-		Prop: document.GetReference(core.Namespace, "NAME"),
+		ID:         id,
+		Confidence: 1.0,
+		Prop:       document.GetReference(core.Namespace, "NAME"),
 	}, claim)
 }
 
@@ -132,10 +110,8 @@ func TestDocumentValidate(t *testing.T) {
 
 		base := []string{"TqtRsbk7rTKviW3TJapTim"}
 		doc := document.D{
-			CoreDocument: document.CoreDocument{
-				ID:   identifier.From(base...),
-				Base: base,
-			},
+			ID:   identifier.From(base...),
+			Base: base,
 		}
 		errE := doc.Validate()
 		require.NoError(t, errE, "% -+#.1v", errE)
@@ -147,16 +123,14 @@ func TestDocumentValidate(t *testing.T) {
 		base := []string{"TqtRsbk7rTKviW3TJapTim"}
 		prop := identifier.New()
 		doc := document.D{
-			CoreDocument: document.CoreDocument{
-				ID:   identifier.From(base...),
-				Base: base,
-			},
+			ID:   identifier.From(base...),
+			Base: base,
 			Claims: &document.ClaimTypes{
 				String: document.StringClaims{
 					{
-						CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-						Prop:      document.Reference{ID: prop},
-						String:    "hello",
+						ID: identifier.New(), Confidence: 1.0,
+						Prop:   document.Reference{ID: prop},
+						String: "hello",
 					},
 				},
 			},
@@ -170,10 +144,8 @@ func TestDocumentValidate(t *testing.T) {
 
 		base := []string{"TqtRsbk7rTKviW3TJapTim"}
 		doc := document.D{
-			CoreDocument: document.CoreDocument{
-				ID:   identifier.New(),
-				Base: base,
-			},
+			ID:   identifier.New(),
+			Base: base,
 		}
 		errE := doc.Validate()
 		assert.EqualError(t, errE, "invalid ID")
@@ -185,16 +157,14 @@ func TestDocumentValidate(t *testing.T) {
 		base := []string{"TqtRsbk7rTKviW3TJapTim"}
 		prop := identifier.New()
 		doc := document.D{
-			CoreDocument: document.CoreDocument{
-				ID:   identifier.From(base...),
-				Base: base,
-			},
+			ID:   identifier.From(base...),
+			Base: base,
 			Claims: &document.ClaimTypes{
 				String: document.StringClaims{
 					{
-						CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-						Prop:      document.Reference{ID: prop},
-						String:    "",
+						ID: identifier.New(), Confidence: 1.0,
+						Prop:   document.Reference{ID: prop},
+						String: "",
 					},
 				},
 			},
@@ -211,7 +181,7 @@ func TestDocumentReference(t *testing.T) {
 	base := []string{"testdoc"}
 	id := identifier.From(base...)
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: id, Base: base},
+		ID: id, Base: base,
 	}
 	ref := doc.Reference()
 	assert.Equal(t, document.Reference{ID: id}, ref)
@@ -225,15 +195,15 @@ func TestDocumentRemove(t *testing.T) {
 	doc := &document.D{}
 
 	errE := doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		String:    "first",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop:   document.Reference{ID: prop},
+		String: "first",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 	errE = doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		String:    "second",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop:   document.Reference{ID: prop},
+		String: "second",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 
@@ -255,15 +225,15 @@ func TestDocumentSizeAllClaims(t *testing.T) {
 	assert.Empty(t, slices.Collect(doc.AllClaims()))
 
 	errE := doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		String:    "test",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop:   document.Reference{ID: prop},
+		String: "test",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 	errE = doc.Add(&document.HTMLClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		HTML:      "<p>test</p>",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop: document.Reference{ID: prop},
+		HTML: "<p>test</p>",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 
@@ -281,25 +251,25 @@ func TestDocumentSizeWithSub(t *testing.T) {
 	// One top-level String claim carrying two sub-claims, the first of which
 	// carries a further sub-claim: 1 + 2 + 1 = 4 claims, only 1 at the top level.
 	deepSub := &document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		String:    "deep",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop:   document.Reference{ID: prop},
+		String: "deep",
 	}
 	sub1 := &document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		String:    "sub1",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop:   document.Reference{ID: prop},
+		String: "sub1",
 	}
 	errE := sub1.Add(deepSub)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	sub2 := &document.UnknownClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
+		ID: identifier.New(), Confidence: 1.0,
+		Prop: document.Reference{ID: prop},
 	}
 	top := &document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		String:    "top",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop:   document.Reference{ID: prop},
+		String: "top",
 	}
 	errE = top.Add(sub1)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -329,25 +299,25 @@ func TestDocumentSizeWithSubWithConfidence(t *testing.T) {
 	// The same shape as in TestDocumentSizeWithSub, but sub1 is below low confidence, so it and its
 	// deep sub-claim are pruned: only top and sub2 count.
 	deepSub := &document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		String:    "deep",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop:   document.Reference{ID: prop},
+		String: "deep",
 	}
 	sub1 := &document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.LowConfidence / 2},
-		Prop:      document.Reference{ID: prop},
-		String:    "sub1",
+		ID: identifier.New(), Confidence: document.LowConfidence / 2,
+		Prop:   document.Reference{ID: prop},
+		String: "sub1",
 	}
 	errE := sub1.Add(deepSub)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	sub2 := &document.UnknownClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.LowConfidence},
-		Prop:      document.Reference{ID: prop},
+		ID: identifier.New(), Confidence: document.LowConfidence,
+		Prop: document.Reference{ID: prop},
 	}
 	top := &document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		String:    "top",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop:   document.Reference{ID: prop},
+		String: "top",
 	}
 	errE = top.Add(sub1)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -374,17 +344,17 @@ func TestDocumentMergeFrom(t *testing.T) {
 
 	doc1 := &document.D{}
 	errE := doc1.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		String:    "from doc1",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop:   document.Reference{ID: prop},
+		String: "from doc1",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 
 	doc2 := &document.D{}
 	errE = doc2.Add(&document.HTMLClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		HTML:      "<p>from doc2</p>",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop: document.Reference{ID: prop},
+		HTML: "<p>from doc2</p>",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 
@@ -402,14 +372,14 @@ func TestDocumentMergeFromDuplicateID(t *testing.T) {
 	id := identifier.New()
 
 	claimA := &document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: id, Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		String:    "in A",
+		ID: id, Confidence: 1.0,
+		Prop:   document.Reference{ID: prop},
+		String: "in A",
 	}
 	claimB := &document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: id, Confidence: 0.5},
-		Prop:      document.Reference{ID: prop},
-		String:    "in B (same ID)",
+		ID: id, Confidence: 0.5,
+		Prop:   document.Reference{ID: prop},
+		String: "in B (same ID)",
 	}
 
 	doc1 := &document.D{}
@@ -438,14 +408,14 @@ func TestDocumentGetByIDInMeta(t *testing.T) {
 	innerID := identifier.New()
 
 	outerClaim := &document.NoneClaim{
-		CoreClaim: document.CoreClaim{ID: outerID, Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
+		ID: outerID, Confidence: 1.0,
+		Prop: document.Reference{ID: prop},
 	}
 
 	innerClaim := &document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: innerID, Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		String:    "metadata",
+		ID: innerID, Confidence: 1.0,
+		Prop:   document.Reference{ID: prop},
+		String: "metadata",
 	}
 
 	errE := outerClaim.Add(innerClaim)
@@ -524,20 +494,20 @@ func TestGetClaimsOfType(t *testing.T) {
 	ct := &document.ClaimTypes{
 		String: document.StringClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: id1, Confidence: 0.5},
-				Prop:      document.Reference{ID: prop},
-				String:    "s1",
+				ID: id1, Confidence: 0.5,
+				Prop:   document.Reference{ID: prop},
+				String: "s1",
 			},
 			{
-				CoreClaim: document.CoreClaim{ID: id2, Confidence: 1.0},
-				Prop:      document.Reference{ID: prop},
-				String:    "s2",
+				ID: id2, Confidence: 1.0,
+				Prop:   document.Reference{ID: prop},
+				String: "s2",
 			},
 		},
 		None: document.NoneClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: id3, Confidence: 0.75},
-				Prop:      document.Reference{ID: prop},
+				ID: id3, Confidence: 0.75,
+				Prop: document.Reference{ID: prop},
 			},
 		},
 	}
@@ -571,29 +541,29 @@ func TestGetAllClaimsOfType(t *testing.T) {
 
 	// Add string claims on different properties with varying confidence.
 	errE := doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 0.5},
-		Prop:      document.Reference{ID: prop1},
-		String:    "low",
+		ID: identifier.New(), Confidence: 0.5,
+		Prop:   document.Reference{ID: prop1},
+		String: "low",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 	errE = doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop2},
-		String:    "high",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop:   document.Reference{ID: prop2},
+		String: "high",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 	errE = doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 0.75},
-		Prop:      document.Reference{ID: prop1},
-		String:    "medium",
+		ID: identifier.New(), Confidence: 0.75,
+		Prop:   document.Reference{ID: prop1},
+		String: "medium",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 
 	// Add a different claim type to verify type filtering.
 	errE = doc.Add(&document.HTMLClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop1},
-		HTML:      "<p>html</p>",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop: document.Reference{ID: prop1},
+		HTML: "<p>html</p>",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 
@@ -636,35 +606,35 @@ func TestGetAllClaimsOfTypeWithConfidence(t *testing.T) {
 	assert.Empty(t, document.GetAllClaimsOfTypeWithConfidence[document.StringClaim](doc, document.LowConfidence))
 
 	errE := doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 0.3},
-		Prop:      document.Reference{ID: prop1},
-		String:    "below-low",
+		ID: identifier.New(), Confidence: 0.3,
+		Prop:   document.Reference{ID: prop1},
+		String: "below-low",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 	errE = doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 0.5},
-		Prop:      document.Reference{ID: prop2},
-		String:    "at-low",
+		ID: identifier.New(), Confidence: 0.5,
+		Prop:   document.Reference{ID: prop2},
+		String: "at-low",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 	errE = doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 0.75},
-		Prop:      document.Reference{ID: prop1},
-		String:    "at-medium",
+		ID: identifier.New(), Confidence: 0.75,
+		Prop:   document.Reference{ID: prop1},
+		String: "at-medium",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 	errE = doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop2},
-		String:    "at-high",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop:   document.Reference{ID: prop2},
+		String: "at-high",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 
 	// Add a different type to verify filtering.
 	errE = doc.Add(&document.HTMLClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop1},
-		HTML:      "<p>html</p>",
+		ID: identifier.New(), Confidence: 1.0,
+		Prop: document.Reference{ID: prop1},
+		HTML: "<p>html</p>",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 

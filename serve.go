@@ -102,11 +102,9 @@ func (c *ServeCommand) Init(ctx context.Context, globals *Globals, files fs.FS) 
 		// If sites are not provided, but default domain is,
 		// we create a site based on the default domain.
 		globals.Sites = []internalSite.Site{{
-			Site: waf.Site{
-				Domain:   c.Domain,
-				CertFile: "",
-				KeyFile:  "",
-			},
+			Domain:               c.Domain,
+			CertFile:             "",
+			KeyFile:              "",
 			Build:                nil,
 			IndexPrefix:          globals.Elastic.IndexPrefix,
 			Schema:               globals.Postgres.Schema,
@@ -190,35 +188,33 @@ func (c *ServeCommand) Init(ctx context.Context, globals *Globals, files fs.FS) 
 	}
 
 	service := &Service{ //nolint:forcetypeassert
-		Service: waf.Service[*internalSite.Site]{
-			Logger:          globals.Logger,
-			CanonicalLogger: globals.Logger,
-			WithContext:     globals.WithContext,
-			StaticFiles:     files.(fs.ReadFileFS), //nolint:errcheck
-			Routes:          nil,
-			Sites:           sites,
-			Middleware:      nil,
-			SiteContextPath: "/context.json",
-			RoutesPath:      "/routes.json",
-			ProxyStaticTo:   c.Server.ProxyToInDevelopment(),
-			SkipServingFile: func(path string) bool {
-				switch path {
-				case "/index.html":
-					// We want the file to be served by Home route at / and not be
-					// available at index.html (as well).
-					return true
-				case "/LICENSE.txt":
-					// We want the file to be served by License route at /LICENSE and not be
-					// available at LICENSE.txt (as well).
-					return true
-				case "/NOTICE.txt":
-					// We want the file to be served by Notice route at /NOTICE and not be
-					// available at NOTICE.txt (as well).
-					return true
-				default:
-					return false
-				}
-			},
+		Logger:          globals.Logger,
+		CanonicalLogger: globals.Logger,
+		WithContext:     globals.WithContext,
+		StaticFiles:     files.(fs.ReadFileFS), //nolint:errcheck
+		Routes:          nil,
+		Sites:           sites,
+		Middleware:      nil,
+		SiteContextPath: "/context.json",
+		RoutesPath:      "/routes.json",
+		ProxyStaticTo:   c.Server.ProxyToInDevelopment(),
+		SkipServingFile: func(path string) bool {
+			switch path {
+			case "/index.html":
+				// We want the file to be served by Home route at / and not be
+				// available at index.html (as well).
+				return true
+			case "/LICENSE.txt":
+				// We want the file to be served by License route at /LICENSE and not be
+				// available at LICENSE.txt (as well).
+				return true
+			case "/NOTICE.txt":
+				// We want the file to be served by Notice route at /NOTICE and not be
+				// available at NOTICE.txt (as well).
+				return true
+			default:
+				return false
+			}
 		},
 		Development:      c.Server.Development,
 		scoreFactorMu:    sync.Mutex{},
@@ -320,7 +316,7 @@ func (c *ServeCommand) Init(ctx context.Context, globals *Globals, files fs.FS) 
 		errE = base.AddWorker(site.Base, &authCleanupWorker{
 			Site:           site,
 			WorkerDefaults: river.WorkerDefaults[authCleanupJobArgs]{},
-		}, river.QueueConfig{MaxWorkers: 1}) //nolint:exhaustruct
+		}, river.QueueConfig{MaxWorkers: 1}) //nolint:exhaustruct_v5
 		if errE != nil {
 			return nil, onShutdown, errE
 		}
@@ -382,7 +378,7 @@ func (c *ServeCommand) Prepare(ctx context.Context, service *Service) (http.Hand
 			func() (river.JobArgs, *river.InsertOpts) {
 				return authCleanupJobArgs{}, nil
 			},
-			&river.PeriodicJobOpts{ //nolint:exhaustruct
+			&river.PeriodicJobOpts{ //nolint:exhaustruct_v5
 				RunOnStart: true,
 			},
 		))

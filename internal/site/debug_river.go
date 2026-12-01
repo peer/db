@@ -5,7 +5,6 @@ import (
 	"log/slog"
 
 	"github.com/rs/zerolog"
-	slogzerolog "github.com/samber/slog-zerolog/v2"
 	"gitlab.com/tozd/go/errors"
 	"riverqueue.com/riverui"
 )
@@ -17,15 +16,7 @@ const DebugRiverPrefix = "/debug/river"
 // DebugRiverPrefix, and starts its background services. The services stop
 // when ctx is cancelled.
 func (s *Site) initDebugRiverHandler(ctx context.Context, logger zerolog.Logger) errors.E {
-	l := slog.New(slogzerolog.Option{
-		Level:           slogzerolog.ZeroLogLeveler{Logger: &logger},
-		Logger:          &logger,
-		NoTimestamp:     true,
-		Converter:       nil,
-		AttrFromContext: nil,
-		AddSource:       false,
-		ReplaceAttr:     nil,
-	}.NewZerologHandler())
+	l := slog.New(zerolog.NewSlogHandler(logger))
 
 	handler, err := riverui.NewHandler(&riverui.HandlerOpts{
 		Endpoints:                riverui.NewEndpoints(s.RiverClient, nil),

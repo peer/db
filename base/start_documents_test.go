@@ -58,14 +58,14 @@ func TestStartWithoutDocuments(t *testing.T) {
 	doc.Claims = &document.ClaimTypes{
 		String: document.StringClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: internalCore.NamingPropID},
-				String:    "Zaporedje",
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop:   document.Reference{ID: internalCore.NamingPropID},
+				String: "Zaporedje",
 			},
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: identifier.New()},
-				String:    "Kremenpecina",
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop:   document.Reference{ID: identifier.New()},
+				String: "Kremenpecina",
 			},
 		},
 	}

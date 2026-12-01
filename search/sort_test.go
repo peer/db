@@ -48,7 +48,7 @@ func TestBuildSort(t *testing.T) {
 	t.Run("with keys", func(t *testing.T) {
 		t.Parallel()
 
-		sorts := search.TestingBuildSort([]search.SortKey{{Type: search.SortLabel, Descending: true}}, "en") //nolint:exhaustruct
+		sorts := search.TestingBuildSort([]search.SortKey{{Type: search.SortLabel, Descending: true}}, "en") //nolint:exhaustruct_v5
 		require.Len(t, sorts, 2)
 		assert.JSONEq(t, `{"displaySort.en":{"missing":"_last","order":"desc","unmapped_type":"keyword"}}`, sortOptionJSON(t, sorts[0]))
 		assert.JSONEq(t, idKey, sortOptionJSON(t, sorts[1]))
@@ -58,8 +58,8 @@ func TestBuildSort(t *testing.T) {
 		t.Parallel()
 
 		sorts := search.TestingBuildSort([]search.SortKey{
-			{Type: "ref", Prop: []string{"prop"}}, //nolint:exhaustruct
-			{Type: search.SortTime},               //nolint:exhaustruct
+			{Type: "ref", Prop: []string{"prop"}}, //nolint:exhaustruct_v5
+			{Type: search.SortTime},               //nolint:exhaustruct_v5
 		}, "en")
 		require.Len(t, sorts, 3)
 		assert.JSONEq(t, `{"time":{"missing":"_last","order":"asc"}}`, sortOptionJSON(t, sorts[1]))
@@ -71,7 +71,7 @@ func TestBuildSort(t *testing.T) {
 	t.Run("unknown key skipped", func(t *testing.T) {
 		t.Parallel()
 
-		sorts := search.TestingBuildSort([]search.SortKey{{Type: "unknown"}}, "en") //nolint:exhaustruct
+		sorts := search.TestingBuildSort([]search.SortKey{{Type: "unknown"}}, "en") //nolint:exhaustruct_v5
 		require.Len(t, sorts, 4)
 		assert.JSONEq(t, scoreKey, sortOptionJSON(t, sorts[0]))
 		assert.JSONEq(t, timeKey, sortOptionJSON(t, sorts[1]))
@@ -84,7 +84,7 @@ func TestValidateSort(t *testing.T) {
 	t.Parallel()
 
 	refKey := func() search.SortKey {
-		return search.SortKey{Type: "ref", Prop: []string{"prop"}} //nolint:exhaustruct
+		return search.SortKey{Type: "ref", Prop: []string{"prop"}} //nolint:exhaustruct_v5
 	}
 
 	tests := []struct {
@@ -97,33 +97,33 @@ func TestValidateSort(t *testing.T) {
 			sort:    nil,
 			wantErr: false,
 		},
-		{ //nolint:exhaustruct
+		{ //nolint:exhaustruct_v5
 			name: "grouped ref",
-			sort: []search.SortKey{{Type: "ref", Prop: []string{"prop"}, Group: true}}, //nolint:exhaustruct
+			sort: []search.SortKey{{Type: "ref", Prop: []string{"prop"}, Group: true}}, //nolint:exhaustruct_v5
 		},
-		{ //nolint:exhaustruct
+		{ //nolint:exhaustruct_v5
 			name: "grouped and expanded ref",
-			sort: []search.SortKey{{Type: "ref", Prop: []string{"prop"}, Group: true, Expand: true}}, //nolint:exhaustruct
+			sort: []search.SortKey{{Type: "ref", Prop: []string{"prop"}, Group: true, Expand: true}}, //nolint:exhaustruct_v5
 		},
 		{
 			name:    "expand without group",
-			sort:    []search.SortKey{{Type: "ref", Prop: []string{"prop"}, Expand: true}}, //nolint:exhaustruct
+			sort:    []search.SortKey{{Type: "ref", Prop: []string{"prop"}, Expand: true}}, //nolint:exhaustruct_v5
 			wantErr: true,
 		},
 		{
 			name: "second level expanded only",
 			sort: []search.SortKey{
 				refKey(),
-				{Type: "ref", Prop: []string{"prop2"}, Group: true, Expand: true}, //nolint:exhaustruct
+				{Type: "ref", Prop: []string{"prop2"}, Group: true, Expand: true}, //nolint:exhaustruct_v5
 			},
 			// The first column is not grouped, so the grouped second column does not form a leading run.
 			wantErr: true,
 		},
-		{ //nolint:exhaustruct
+		{ //nolint:exhaustruct_v5
 			name: "both grouped, second expanded",
 			sort: []search.SortKey{
-				{Type: "ref", Prop: []string{"prop"}, Group: true},                //nolint:exhaustruct
-				{Type: "ref", Prop: []string{"prop2"}, Group: true, Expand: true}, //nolint:exhaustruct
+				{Type: "ref", Prop: []string{"prop"}, Group: true},                //nolint:exhaustruct_v5
+				{Type: "ref", Prop: []string{"prop2"}, Group: true, Expand: true}, //nolint:exhaustruct_v5
 			},
 		},
 	}

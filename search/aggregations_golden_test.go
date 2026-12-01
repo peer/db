@@ -57,7 +57,7 @@ func captureAggregationRequest(t *testing.T, call func(getSearchService func() *
 			require.NoError(t, err)
 			captured = body
 		}
-		return &http.Response{ //nolint:exhaustruct
+		return &http.Response{ //nolint:exhaustruct_v5
 			StatusCode: http.StatusOK,
 			Header: http.Header{
 				"X-Elastic-Product": []string{"Elasticsearch"},
@@ -67,7 +67,7 @@ func captureAggregationRequest(t *testing.T, call func(getSearchService func() *
 		}, nil
 	})
 
-	esClient, errE := internalSearch.GetClient(&http.Client{Transport: transport}, zerolog.Nop(), "http://localhost:9200") //nolint:exhaustruct
+	esClient, errE := internalSearch.GetClient(&http.Client{Transport: transport}, zerolog.Nop(), "http://localhost:9200") //nolint:exhaustruct_v5
 	require.NoError(t, errE, "% -+#.1v", errE)
 
 	getSearchService := func() *esSearch.Search {
@@ -146,15 +146,13 @@ func aggregationsGoldenSession() *search.Session {
 	filterBase := []string{"test", "FILTER", "filter1"}
 	filterID := identifier.From(filterBase...)
 	sessionBase := []string{"test", "SEARCH", "session1"}
-	return &search.Session{
-		SessionData: search.SessionData{ //nolint:exhaustruct
-			Filters: []search.Filter{{ //nolint:exhaustruct
-				ID:   &filterID,
-				Base: filterBase,
-				Prop: []identifier.Identifier{prop},
-				Ref:  &search.RefFilter{To: []search.ToValue{{ID: value}}, Direct: nil},
-			}},
-		},
+	return &search.Session{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
+			ID:   &filterID,
+			Base: filterBase,
+			Prop: []identifier.Identifier{prop},
+			Ref:  &search.RefFilter{To: []search.ToValue{{ID: value}}, Direct: nil},
+		}},
 		ID:      identifier.From(sessionBase...),
 		Base:    sessionBase,
 		Version: 0,
@@ -317,17 +315,17 @@ func TestSessionToQueryGoldenCorrelatedGroup(t *testing.T) {
 	gte := 10.0
 	lte := 20.0
 
-	data := search.SessionData{ //nolint:exhaustruct
+	data := search.SessionData{ //nolint:exhaustruct_v5
 		Filters: []search.Filter{
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop: []identifier.Identifier{parentProp},
 				Ref:  &search.RefFilter{To: []search.ToValue{{ID: parentValue}}, Direct: nil},
 			},
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop: []identifier.Identifier{parentProp, subRefProp},
 				Ref:  &search.RefFilter{To: []search.ToValue{{ID: subRefValue}}, Direct: nil},
 			},
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop:   []identifier.Identifier{parentProp, subAmountProp},
 				Amount: &search.AmountFilter{Unit: &unit, Gte: &gte, Lte: &lte, Exists: false},
 			},
@@ -347,8 +345,8 @@ func TestSessionToQueryGoldenSubMissing(t *testing.T) {
 	parentProp := identifier.From("parentProp")
 	subProp := identifier.From("subProp")
 
-	data := search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	data := search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:     []identifier.Identifier{parentProp, subProp},
 			Specials: &search.SpecialsFilter{Missing: true, None: false, Unknown: false, HasProperty: false},
 		}},
@@ -364,8 +362,8 @@ func TestSessionToQueryGoldenTopSpecials(t *testing.T) {
 
 	prop := identifier.From("prop")
 
-	data := search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	data := search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop:     []identifier.Identifier{prop},
 			Specials: &search.SpecialsFilter{Missing: true, None: true, Unknown: true, HasProperty: true},
 		}},

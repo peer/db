@@ -13,7 +13,7 @@ import (
 
 // subClaims builds a sub container with the given ref sub records and time sub records.
 func subClaims(refs internalSearch.RelClaims, times internalSearch.TimeClaims) *internalSearch.ClaimTypes {
-	return &internalSearch.ClaimTypes{ //nolint:exhaustruct
+	return &internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel:  refs,
 		Time: times,
 	}
@@ -63,13 +63,13 @@ func TestCorrelationSameParentIntegration(t *testing.T) {
 	}))
 	refreshIndex(t, ctx, esClient, index)
 
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Filters: []search.Filter{
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop: []identifier.Identifier{locationProp, artistProp},
 				Ref:  &search.RefFilter{To: []search.ToValue{{ID: artist}}, Direct: nil},
 			},
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop: []identifier.Identifier{locationProp, timeProp},
 				Time: periodFilter(),
 			},
@@ -111,17 +111,17 @@ func TestCorrelationDuplicateVenueIntegration(t *testing.T) {
 	}))
 	refreshIndex(t, ctx, esClient, index)
 
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Filters: []search.Filter{
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop: []identifier.Identifier{locationProp},
 				Ref:  &search.RefFilter{To: []search.ToValue{{ID: venue}}, Direct: nil},
 			},
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop: []identifier.Identifier{locationProp, artistProp},
 				Ref:  &search.RefFilter{To: []search.ToValue{{ID: artist}}, Direct: nil},
 			},
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop: []identifier.Identifier{locationProp, timeProp},
 				Time: periodFilter(),
 			},
@@ -161,13 +161,13 @@ func TestAllMissingGroupIntegration(t *testing.T) {
 	}))
 	refreshIndex(t, ctx, esClient, index)
 
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Filters: []search.Filter{
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop:     []identifier.Identifier{locationProp, artistProp},
 				Specials: &search.SpecialsFilter{Missing: true, None: false, Unknown: false, HasProperty: false},
 			},
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop:     []identifier.Identifier{locationProp, timeProp},
 				Specials: &search.SpecialsFilter{Missing: true, None: false, Unknown: false, HasProperty: false},
 			},
@@ -206,15 +206,15 @@ func TestMissingQuantifierShiftIntegration(t *testing.T) {
 	}))
 	refreshIndex(t, ctx, esClient, index)
 
-	artistMissing := search.Filter{ //nolint:exhaustruct
+	artistMissing := search.Filter{ //nolint:exhaustruct_v5
 		Prop:     []identifier.Identifier{locationProp, artistProp},
 		Specials: &search.SpecialsFilter{Missing: true, None: false, Unknown: false, HasProperty: false},
 	}
 
 	// With the sibling period filter the group requires one venue with the period and no artist.
-	groupedSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	groupedSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Filters: []search.Filter{
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop: []identifier.Identifier{locationProp, timeProp},
 				Time: periodFilter(),
 			},
@@ -227,7 +227,7 @@ func TestMissingQuantifierShiftIntegration(t *testing.T) {
 	assert.Equal(t, []string{identifier.From("shiftDoc").String()}, resultIDs(results))
 
 	// Standalone the missing selection requires that no venue carries an artist, and venue1 does.
-	standaloneSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	standaloneSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Filters: []search.Filter{artistMissing},
 	})
 
@@ -260,14 +260,14 @@ func TestParentMissingEmptiesSubFacetsIntegration(t *testing.T) {
 	}))
 	refreshIndex(t, ctx, esClient, index)
 
-	locationMissing := search.Filter{ //nolint:exhaustruct
+	locationMissing := search.Filter{ //nolint:exhaustruct_v5
 		Prop:     []identifier.Identifier{locationProp},
 		Specials: &search.SpecialsFilter{Missing: true, None: false, Unknown: false, HasProperty: false},
 	}
 
 	// With only the parent missing selected, the located document leaves the scope and no
 	// (location, artist) sub facet is discovered.
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Filters: []search.Filter{locationMissing},
 	})
 
@@ -279,10 +279,10 @@ func TestParentMissingEmptiesSubFacetsIntegration(t *testing.T) {
 	}
 
 	// An active sub filter under the missing parent stays listed, with count 0.
-	activeSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	activeSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Filters: []search.Filter{
 			locationMissing,
-			{ //nolint:exhaustruct
+			{ //nolint:exhaustruct_v5
 				Prop: []identifier.Identifier{locationProp, artistProp},
 				Ref:  &search.RefFilter{To: []search.ToValue{{ID: artist}}, Direct: nil},
 			},

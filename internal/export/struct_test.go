@@ -49,45 +49,37 @@ func makePropertyDoc(base []string, name string, mnemonic string) *document.D {
 	classBase := []string{core.Namespace, "PROPERTY"}
 
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{
-			ID:   docID,
-			Base: base,
-		},
+		ID:     docID,
+		Base:   base,
 		Claims: &document.ClaimTypes{},
 	}
 
 	// Add INSTANCE_OF claim.
 	_ = doc.Add(&document.ReferenceClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: document.HighConfidence,
-			Sub:        nil,
-		},
-		Prop: document.Reference{ID: internalCore.InstanceOfPropID},
-		To:   document.Reference{ID: propClassID},
+		ID:         identifier.New(),
+		Confidence: document.HighConfidence,
+		Sub:        nil,
+		Prop:       document.Reference{ID: internalCore.InstanceOfPropID},
+		To:         document.Reference{ID: propClassID},
 	})
 
 	// Add NAME claim.
 	_ = doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: document.HighConfidence,
-			Sub:        nil,
-		},
-		Prop:   document.Reference{ID: internalCore.NamePropID},
-		String: name,
+		ID:         identifier.New(),
+		Confidence: document.HighConfidence,
+		Sub:        nil,
+		Prop:       document.Reference{ID: internalCore.NamePropID},
+		String:     name,
 	})
 
 	// Add MNEMONIC claim.
 	if mnemonic != "" {
 		_ = doc.Add(&document.StringClaim{
-			CoreClaim: document.CoreClaim{
-				ID:         identifier.New(),
-				Confidence: document.HighConfidence,
-				Sub:        nil,
-			},
-			Prop:   document.Reference{ID: internalCore.MnemonicPropID},
-			String: mnemonic,
+			ID:         identifier.New(),
+			Confidence: document.HighConfidence,
+			Sub:        nil,
+			Prop:       document.Reference{ID: internalCore.MnemonicPropID},
+			String:     mnemonic,
 		})
 	}
 
@@ -102,10 +94,8 @@ func makeClassDoc() *document.D {
 	classBase := []string{core.Namespace, "PROPERTY"}
 	classID := identifier.From(classBase...)
 	return &document.D{
-		CoreDocument: document.CoreDocument{
-			ID:   classID,
-			Base: classBase,
-		},
+		ID:     classID,
+		Base:   classBase,
 		Claims: &document.ClaimTypes{},
 	}
 }
@@ -168,20 +158,16 @@ func TestStruct_UnknownClass(t *testing.T) {
 	docID := identifier.From(docBase...)
 
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{
-			ID:   docID,
-			Base: docBase,
-		},
+		ID:     docID,
+		Base:   docBase,
 		Claims: &document.ClaimTypes{},
 	}
 	_ = doc.Add(&document.ReferenceClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: document.HighConfidence,
-			Sub:        nil,
-		},
-		Prop: document.Reference{ID: internalCore.InstanceOfPropID},
-		To:   document.Reference{ID: unknownClassID},
+		ID:         identifier.New(),
+		Confidence: document.HighConfidence,
+		Sub:        nil,
+		Prop:       document.Reference{ID: internalCore.InstanceOfPropID},
+		To:         document.Reference{ID: unknownClassID},
 	})
 
 	getDoc := func(_ context.Context, id identifier.Identifier) (*document.D, errors.E) {
@@ -211,13 +197,11 @@ func TestStruct_ExtraClaim(t *testing.T) {
 	// Add an extra claim with a property that is NOT on the Property struct.
 	extraPropID := identifier.New()
 	_ = doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: document.HighConfidence,
-			Sub:        nil,
-		},
-		Prop:   document.Reference{ID: extraPropID},
-		String: "extra value",
+		ID:         identifier.New(),
+		Confidence: document.HighConfidence,
+		Sub:        nil,
+		Prop:       document.Reference{ID: extraPropID},
+		String:     "extra value",
 	})
 
 	docs := map[identifier.Identifier]*document.D{
@@ -252,13 +236,11 @@ func TestStruct_ExcessCardinality(t *testing.T) {
 
 	// Add a second MNEMONIC claim (Mnemonic is a string field, so only first should be used).
 	_ = doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: document.HighConfidence,
-			Sub:        nil,
-		},
-		Prop:   document.Reference{ID: internalCore.MnemonicPropID},
-		String: "SECOND_MNEMONIC",
+		ID:         identifier.New(),
+		Confidence: document.HighConfidence,
+		Sub:        nil,
+		Prop:       document.Reference{ID: internalCore.MnemonicPropID},
+		String:     "SECOND_MNEMONIC",
 	})
 
 	docs := map[identifier.Identifier]*document.D{
@@ -293,45 +275,37 @@ func TestStruct_TypeMismatch(t *testing.T) {
 	classDoc := makeClassDoc()
 
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{
-			ID:   docID,
-			Base: propBase,
-		},
+		ID:     docID,
+		Base:   propBase,
 		Claims: &document.ClaimTypes{},
 	}
 
 	// Add INSTANCE_OF.
 	_ = doc.Add(&document.ReferenceClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: document.HighConfidence,
-			Sub:        nil,
-		},
-		Prop: document.Reference{ID: internalCore.InstanceOfPropID},
-		To:   document.Reference{ID: propClassID},
+		ID:         identifier.New(),
+		Confidence: document.HighConfidence,
+		Sub:        nil,
+		Prop:       document.Reference{ID: internalCore.InstanceOfPropID},
+		To:         document.Reference{ID: propClassID},
 	})
 
 	// Add a MNEMONIC claim as an AmountClaim (type mismatch: field expects string).
 	_ = doc.Add(&document.AmountClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: document.HighConfidence,
-			Sub:        nil,
-		},
-		Prop:      document.Reference{ID: internalCore.MnemonicPropID},
-		Amount:    "42",
-		Precision: 1,
+		ID:         identifier.New(),
+		Confidence: document.HighConfidence,
+		Sub:        nil,
+		Prop:       document.Reference{ID: internalCore.MnemonicPropID},
+		Amount:     "42",
+		Precision:  1,
 	})
 
 	// Add NAME so the struct has at least something.
 	_ = doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: document.HighConfidence,
-			Sub:        nil,
-		},
-		Prop:   document.Reference{ID: internalCore.NamePropID},
-		String: "test",
+		ID:         identifier.New(),
+		Confidence: document.HighConfidence,
+		Sub:        nil,
+		Prop:       document.Reference{ID: internalCore.NamePropID},
+		String:     "test",
 	})
 
 	docs := map[identifier.Identifier]*document.D{
@@ -385,22 +359,18 @@ func TestStruct_SubClaims(t *testing.T) {
 	classDoc := makeClassDoc()
 
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{
-			ID:   docID,
-			Base: propBase,
-		},
+		ID:     docID,
+		Base:   propBase,
 		Claims: &document.ClaimTypes{},
 	}
 
 	// Add INSTANCE_OF.
 	_ = doc.Add(&document.ReferenceClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: document.HighConfidence,
-			Sub:        nil,
-		},
-		Prop: document.Reference{ID: internalCore.InstanceOfPropID},
-		To:   document.Reference{ID: propClassID},
+		ID:         identifier.New(),
+		Confidence: document.HighConfidence,
+		Sub:        nil,
+		Prop:       document.Reference{ID: internalCore.InstanceOfPropID},
+		To:         document.Reference{ID: propClassID},
 	})
 
 	// Create a language ref for the sub-claim.
@@ -409,43 +379,35 @@ func TestStruct_SubClaims(t *testing.T) {
 
 	// Add NAME claim with IN_LANGUAGE sub-claim (StringWithLanguage).
 	nameClaim := &document.StringClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: document.HighConfidence,
-			Sub:        nil,
-		},
-		Prop:   document.Reference{ID: internalCore.NamePropID},
-		String: "test name",
+		ID:         identifier.New(),
+		Confidence: document.HighConfidence,
+		Sub:        nil,
+		Prop:       document.Reference{ID: internalCore.NamePropID},
+		String:     "test name",
 	}
 	// Add IN_LANGUAGE sub-claim.
 	_ = nameClaim.Add(&document.ReferenceClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: document.HighConfidence,
-			Sub:        nil,
-		},
-		Prop: document.Reference{ID: internalCore.InLanguagePropID},
-		To:   document.Reference{ID: langID},
+		ID:         identifier.New(),
+		Confidence: document.HighConfidence,
+		Sub:        nil,
+		Prop:       document.Reference{ID: internalCore.InLanguagePropID},
+		To:         document.Reference{ID: langID},
 	})
 	_ = doc.Add(nameClaim)
 
 	// Add MNEMONIC.
 	_ = doc.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: document.HighConfidence,
-			Sub:        nil,
-		},
-		Prop:   document.Reference{ID: internalCore.MnemonicPropID},
-		String: "TEST_SUBCLAIM",
+		ID:         identifier.New(),
+		Confidence: document.HighConfidence,
+		Sub:        nil,
+		Prop:       document.Reference{ID: internalCore.MnemonicPropID},
+		String:     "TEST_SUBCLAIM",
 	})
 
 	// Language doc for base lookup.
 	langDoc := &document.D{
-		CoreDocument: document.CoreDocument{
-			ID:   langID,
-			Base: langBase,
-		},
+		ID:     langID,
+		Base:   langBase,
 		Claims: &document.ClaimTypes{},
 	}
 

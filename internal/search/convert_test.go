@@ -104,10 +104,8 @@ func makePropertyDocFull(id identifier.Identifier, subpropertyOf, inversePropert
 			To:        document.Reference{ID: *inversePropertyOf},
 		})
 	}
-	return &document.D{
-		CoreDocument: document.CoreDocument{ //nolint:exhaustruct
-			ID: id,
-		},
+	return &document.D{ //nolint:exhaustruct_v5
+		ID:     id,
 		Claims: claims,
 	}
 }
@@ -127,10 +125,8 @@ func makeHierarchyDoc(id identifier.Identifier, name string, hierProp identifier
 			To:        document.Reference{ID: *parentID},
 		})
 	}
-	return &document.D{
-		CoreDocument: document.CoreDocument{ //nolint:exhaustruct
-			ID: id,
-		},
+	return &document.D{ //nolint:exhaustruct_v5
+		ID:     id,
 		Claims: claims,
 	}
 }
@@ -148,10 +144,8 @@ func makeLanguageDoc(id identifier.Identifier, code string) *document.D {
 		Prop:      document.Reference{ID: internalCore.CodePropID},
 		Value:     code,
 	})
-	return &document.D{
-		CoreDocument: document.CoreDocument{ //nolint:exhaustruct
-			ID: id,
-		},
+	return &document.D{ //nolint:exhaustruct_v5
+		ID:     id,
 		Claims: claims,
 	}
 }
@@ -169,10 +163,8 @@ func makeNamingDoc(id identifier.Identifier, name string) *document.D {
 		Prop:      document.Reference{ID: internalCore.NamingPropID},
 		String:    name,
 	})
-	return &document.D{
-		CoreDocument: document.CoreDocument{ //nolint:exhaustruct
-			ID: id,
-		},
+	return &document.D{ //nolint:exhaustruct_v5
+		ID:     id,
 		Claims: claims,
 	}
 }
@@ -285,8 +277,8 @@ func TestIsInstanceOf(t *testing.T) {
 	assert.False(t, isInstanceOf(doc, internalCore.LanguageClassID))
 
 	// Document with no claims.
-	emptyDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+	emptyDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: identifier.New(),
 	}
 	assert.False(t, isInstanceOf(emptyDoc, internalCore.PropertyClassID))
 }
@@ -299,7 +291,7 @@ func TestBuildPropertyHierarchy(t *testing.T) {
 	parent := makePropertyDoc(testPropID, nil)
 
 	properties := []*document.D{parent, child}
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		documentInfoCache: map[identifier.Identifier]documentInfo{},
 	}
 	c.buildPropertyHierarchy(properties)
@@ -326,7 +318,7 @@ func TestBuildPropertyHierarchyTransitive(t *testing.T) {
 	cDoc := makePropertyDoc(child, &parent)
 
 	properties := []*document.D{gpDoc, pDoc, cDoc}
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		documentInfoCache: map[identifier.Identifier]documentInfo{},
 	}
 	c.buildPropertyHierarchy(properties)
@@ -343,8 +335,8 @@ func TestBuildPropertyHierarchySkipsNonProperty(t *testing.T) {
 	t.Parallel()
 
 	// Document that is NOT an instance of PROPERTY.
-	notProp := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+	notProp := &document.D{ //nolint:exhaustruct_v5
+		ID: identifier.New(),
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -356,7 +348,7 @@ func TestBuildPropertyHierarchySkipsNonProperty(t *testing.T) {
 		},
 	}
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		documentInfoCache: map[identifier.Identifier]documentInfo{},
 	}
 	c.buildPropertyHierarchy([]*document.D{notProp})
@@ -474,9 +466,9 @@ func TestGetDocumentInfoMultiplePaths(t *testing.T) {
 			To:        document.Reference{ID: parentB},
 		},
 	)
-	childDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: child}, //nolint:exhaustruct
-		Claims:       childClaims,
+	childDoc := &document.D{ //nolint:exhaustruct_v5
+		ID:     child,
+		Claims: childClaims,
 	}
 
 	extraDocs := map[identifier.Identifier]*document.D{
@@ -936,9 +928,9 @@ func TestRootDocWithoutSnapshotNotCachedButResolvesDiamond(t *testing.T) {
 			To:        document.Reference{ID: parentB},
 		},
 	)
-	childDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
-		Claims:       childClaims,
+	childDoc := &document.D{ //nolint:exhaustruct_v5
+		ID:     testDocID,
+		Claims: childClaims,
 	}
 
 	extraDocs := map[identifier.Identifier]*document.D{
@@ -1112,7 +1104,7 @@ func TestBuildPropertyHierarchySelfCycle(t *testing.T) {
 	// Property that is a subproperty of itself.
 	selfRef := makePropertyDoc(testPropID, &testPropID)
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		documentInfoCache: map[identifier.Identifier]documentInfo{},
 	}
 	c.buildPropertyHierarchy([]*document.D{selfRef})
@@ -1131,7 +1123,7 @@ func TestBuildPropertyHierarchyMutualCycle(t *testing.T) {
 	aDoc := makePropertyDoc(a, &b)
 	bDoc := makePropertyDoc(b, &a)
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		documentInfoCache: map[identifier.Identifier]documentInfo{},
 	}
 	c.buildPropertyHierarchy([]*document.D{aDoc, bDoc})
@@ -1154,7 +1146,7 @@ func TestBuildPropertyHierarchyLongerCycle(t *testing.T) {
 	bDoc := makePropertyDoc(b, &cc)
 	cDoc := makePropertyDoc(cc, &a)
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		documentInfoCache: map[identifier.Identifier]documentInfo{},
 	}
 	c.buildPropertyHierarchy([]*document.D{aDoc, bDoc, cDoc})
@@ -1256,9 +1248,9 @@ func TestGetDocumentInfoMultipleHierarchies(t *testing.T) {
 			To:        document.Reference{ID: partParent},
 		},
 	)
-	childDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: child}, //nolint:exhaustruct
-		Claims:       childClaims,
+	childDoc := &document.D{ //nolint:exhaustruct_v5
+		ID:     child,
+		Claims: childClaims,
 	}
 	classParentDoc := makeNamingDoc(classParent, "ClassParent")
 	partParentDoc := makeNamingDoc(partParent, "PartParent")
@@ -1315,9 +1307,9 @@ func TestGetDocumentInfoOverlappingHierarchies(t *testing.T) {
 			To:        document.Reference{ID: sharedParent},
 		},
 	)
-	childDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: child}, //nolint:exhaustruct
-		Claims:       childClaims,
+	childDoc := &document.D{ //nolint:exhaustruct_v5
+		ID:     child,
+		Claims: childClaims,
 	}
 	sharedParentDoc := makeNamingDoc(sharedParent, "SharedParent")
 
@@ -1342,7 +1334,7 @@ func TestBuildNamingProperties(t *testing.T) {
 	namingDoc := makePropertyDoc(internalCore.NamingPropID, nil)
 	subNaming := makePropertyDoc(testPropID, &internalCore.NamingPropID)
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		documentInfoCache: map[identifier.Identifier]documentInfo{},
 	}
 	c.buildPropertyHierarchy([]*document.D{namingDoc, subNaming})
@@ -1397,7 +1389,7 @@ func TestBuildNamingPropertiesOrder(t *testing.T) {
 		makeNamingPropertyDoc(first, "1"),
 	}
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		documentInfoCache: map[identifier.Identifier]documentInfo{},
 	}
 	c.buildPropertyHierarchy(properties)
@@ -1417,7 +1409,7 @@ func TestDiscoverValueHierarchyProperties(t *testing.T) {
 	instanceDoc := makePropertyDoc(internalCore.InstanceOfPropID, &internalCore.SubentityOfPropID)
 	properties := []*document.D{subentityDoc, subclassDoc, subpropDoc, instanceDoc}
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		documentInfoCache: map[identifier.Identifier]documentInfo{},
 	}
 	c.buildPropertyHierarchy(properties)
@@ -1443,7 +1435,7 @@ func TestDiscoverValueHierarchyPropertiesCustom(t *testing.T) {
 	partOfDoc := makePropertyDoc(partOfPropID, &internalCore.SubentityOfPropID)
 	properties := []*document.D{subentityDoc, subclassDoc, subpropDoc, instanceDoc, partOfDoc}
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		documentInfoCache: map[identifier.Identifier]documentInfo{},
 	}
 	c.buildPropertyHierarchy(properties)
@@ -1492,9 +1484,9 @@ func TestConvertRelationMultipleHierarchies(t *testing.T) {
 			To:        document.Reference{ID: partParent},
 		},
 	)
-	targetDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: target}, //nolint:exhaustruct
-		Claims:       targetClaims,
+	targetDoc := &document.D{ //nolint:exhaustruct_v5
+		ID:     target,
+		Claims: targetClaims,
 	}
 
 	propDoc := makeNamingDoc(testPropID, "Rel Prop")
@@ -1563,9 +1555,9 @@ func TestConvertRelationOverlappingAncestors(t *testing.T) {
 			To:        document.Reference{ID: sharedAncestor},
 		},
 	)
-	targetDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: target}, //nolint:exhaustruct
-		Claims:       targetClaims,
+	targetDoc := &document.D{ //nolint:exhaustruct_v5
+		ID:     target,
+		Claims: targetClaims,
 	}
 
 	propDoc := makeNamingDoc(testPropID, "Rel Prop")
@@ -1613,9 +1605,9 @@ func TestConvertReferenceFlatValue(t *testing.T) {
 		Prop:      document.Reference{ID: internalCore.NamingPropID},
 		String:    "Target",
 	})
-	targetDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: target}, //nolint:exhaustruct
-		Claims:       targetClaims,
+	targetDoc := &document.D{ //nolint:exhaustruct_v5
+		ID:     target,
+		Claims: targetClaims,
 	}
 
 	propDoc := makeNamingDoc(testPropID, "Rel Prop")
@@ -1704,28 +1696,28 @@ func TestMarkReferenceLeaves(t *testing.T) {
 		return hierProp.String() + ":" + strings.Join(parts, "/")
 	}
 	ref := func(prop, to identifier.Identifier, toPath ...string) RelClaim {
-		return RelClaim{ClaimType: ClaimTypeRef, Prop: prop, To: &to, ToPath: toPath} //nolint:exhaustruct
+		return RelClaim{ClaimType: ClaimTypeRef, Prop: prop, To: &to, ToPath: toPath} //nolint:exhaustruct_v5
 	}
 
 	// Each parent claim's Sub container is its own leaf-marking scope: the first container states
 	// both mammal and its narrower dog, the second states mammal alone. The first container also
 	// carries a non-ref record, which must never get IsLeaf.
-	subWithDog := &ClaimTypes{ //nolint:exhaustruct
+	subWithDog := &ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: []RelClaim{
 			ref(subProp, dog, path(mammal, dog)),
 			ref(subProp, mammal, path(mammal)),
-			{ClaimType: ClaimTypeHas, Prop: subProp}, //nolint:exhaustruct
+			{ClaimType: ClaimTypeHas, Prop: subProp}, //nolint:exhaustruct_v5
 		},
 	}
-	subOnlyMammal := &ClaimTypes{ //nolint:exhaustruct
+	subOnlyMammal := &ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: []RelClaim{
 			ref(subProp, mammal, path(mammal)),
 		},
 	}
 
-	v := &convertVisitor{ //nolint:exhaustruct
-		Result: &Document{ //nolint:exhaustruct
-			Claims: ClaimTypes{ //nolint:exhaustruct
+	v := &convertVisitor{ //nolint:exhaustruct_v5
+		Result: &Document{ //nolint:exhaustruct_v5
+			Claims: ClaimTypes{ //nolint:exhaustruct_v5
 				Rel: []RelClaim{
 					// Instance of two sibling leaf classes (painter, sculptor), both narrower than artist.
 					ref(instanceOf, painter, path(artist, painter)),
@@ -1734,8 +1726,8 @@ func TestMarkReferenceLeaves(t *testing.T) {
 					// The same value under a different property, where it has no narrower value present.
 					ref(otherProp, artist, path(artist)),
 					// Two parent has records whose Sub containers are separate leaf-marking scopes.
-					{ClaimType: ClaimTypeHas, Prop: parentProp, Sub: subWithDog},    //nolint:exhaustruct
-					{ClaimType: ClaimTypeHas, Prop: parentProp, Sub: subOnlyMammal}, //nolint:exhaustruct
+					{ClaimType: ClaimTypeHas, Prop: parentProp, Sub: subWithDog},    //nolint:exhaustruct_v5
+					{ClaimType: ClaimTypeHas, Prop: parentProp, Sub: subOnlyMammal}, //nolint:exhaustruct_v5
 				},
 			},
 		},
@@ -1778,7 +1770,7 @@ func TestBuildLanguageCodes(t *testing.T) {
 	slID := identifier.New()
 	slDoc := makeLanguageDoc(slID, "sl")
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		enabledLanguages:    SupportedLanguages,
 		recognizedLanguages: SupportedLanguages,
 		documentInfoCache:   map[identifier.Identifier]documentInfo{},
@@ -1795,7 +1787,7 @@ func TestBuildLanguageCodesSubtag(t *testing.T) {
 	// Language code "en-US" should be cut to "en".
 	langDoc := makeLanguageDoc(testLangDocID, "en-US")
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		enabledLanguages:    SupportedLanguages,
 		recognizedLanguages: SupportedLanguages,
 		documentInfoCache:   map[identifier.Identifier]documentInfo{},
@@ -1809,8 +1801,8 @@ func TestBuildLanguageCodesSkipsNonLanguage(t *testing.T) {
 	t.Parallel()
 
 	// Not an instance of LANGUAGE.
-	notLang := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+	notLang := &document.D{ //nolint:exhaustruct_v5
+		ID: identifier.New(),
 		Claims: &document.ClaimTypes{
 			Identifier: []document.IdentifierClaim{
 				{
@@ -1822,7 +1814,7 @@ func TestBuildLanguageCodesSkipsNonLanguage(t *testing.T) {
 		},
 	}
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		documentInfoCache: map[identifier.Identifier]documentInfo{},
 	}
 	c.buildLanguageCodes([]*document.D{notLang})
@@ -1833,7 +1825,7 @@ func TestBuildLanguageCodesSkipsNonLanguage(t *testing.T) {
 func TestExtractInLanguages(t *testing.T) {
 	t.Parallel()
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		enabledLanguages:    SupportedLanguages,
 		recognizedLanguages: SupportedLanguages,
 		LanguageCodes: map[identifier.Identifier]string{
@@ -1878,7 +1870,7 @@ func TestExtractInLanguagesUnsupportedLanguage(t *testing.T) {
 
 	// Language code is "xx" which is not in SupportedLanguages.
 	xxLangID := identifier.New()
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		LanguageCodes: map[identifier.Identifier]string{
 			xxLangID: "xx",
 		},
@@ -1902,7 +1894,7 @@ func TestExtractInLanguagesMultiple(t *testing.T) {
 
 	enLangID := identifier.New()
 	slLangID := identifier.New()
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		enabledLanguages:    SupportedLanguages,
 		recognizedLanguages: SupportedLanguages,
 		LanguageCodes: map[identifier.Identifier]string{
@@ -1962,7 +1954,7 @@ func TestExtractInUnit(t *testing.T) {
 func TestPropagateProp(t *testing.T) {
 	t.Parallel()
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		IndexAncestorProperties: true,
 		propertyAncestors: map[identifier.Identifier][]identifier.Identifier{
 			testPropID: {testParentProp},
@@ -1991,7 +1983,7 @@ func TestPropagateProp(t *testing.T) {
 func TestNamingStrings(t *testing.T) {
 	t.Parallel()
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		NamingProperties: []identifier.Identifier{internalCore.NamingPropID},
 		LanguageCodes:    map[identifier.Identifier]string{},
 	}
@@ -2005,14 +1997,14 @@ func TestNamingStrings(t *testing.T) {
 func TestNamingStringsEmpty(t *testing.T) {
 	t.Parallel()
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		NamingProperties: []identifier.Identifier{internalCore.NamingPropID},
 		LanguageCodes:    map[identifier.Identifier]string{},
 	}
 
 	// Document with no naming strings.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 	result := c.namingStrings(doc)
 	assert.Nil(t, result)
@@ -2021,14 +2013,14 @@ func TestNamingStringsEmpty(t *testing.T) {
 func TestNamingStringsSorted(t *testing.T) {
 	t.Parallel()
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		NamingProperties: []identifier.Identifier{internalCore.NamingPropID},
 		LanguageCodes:    map[identifier.Identifier]string{},
 	}
 
 	// Two naming strings with different confidences.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -2054,7 +2046,7 @@ func TestNamingStringsSorted(t *testing.T) {
 func TestMakeDisplayStrings(t *testing.T) {
 	t.Parallel()
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		enabledLanguages:    SupportedLanguages,
 		recognizedLanguages: SupportedLanguages,
 		NamingProperties:    []identifier.Identifier{internalCore.NamingPropID},
@@ -2062,8 +2054,8 @@ func TestMakeDisplayStrings(t *testing.T) {
 	}
 
 	// Two naming strings: first becomes Display, Naming contains all strings.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -2091,7 +2083,7 @@ func TestMakeDisplayStrings(t *testing.T) {
 func TestMakeDisplayStringsSanitizesNullBytes(t *testing.T) {
 	t.Parallel()
 
-	c := &Converter{ //nolint:exhaustruct
+	c := &Converter{ //nolint:exhaustruct_v5
 		enabledLanguages:    SupportedLanguages,
 		recognizedLanguages: SupportedLanguages,
 		NamingProperties:    []identifier.Identifier{internalCore.NamingPropID},
@@ -2099,8 +2091,8 @@ func TestMakeDisplayStringsSanitizesNullBytes(t *testing.T) {
 	}
 
 	// Naming string with null byte should have it stripped.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -2169,8 +2161,8 @@ func TestVisitIdentifierPopulatesText(t *testing.T) {
 	c := newTestConverter(t, nil, nil, map[identifier.Identifier]*document.D{})
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Identifier: []document.IdentifierClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, nil),
@@ -2190,8 +2182,8 @@ func TestVisitStringPopulatesTextDefaultsToUnd(t *testing.T) {
 	c := newTestConverter(t, nil, nil, map[identifier.Identifier]*document.D{})
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, nil),
@@ -2225,8 +2217,8 @@ func TestVisitStringPopulatesTextWithLanguage(t *testing.T) {
 			To:        document.Reference{ID: testLangDocID},
 		}},
 	}
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, sub),
@@ -2250,8 +2242,8 @@ func TestVisitHTMLStripsAndPopulatesText(t *testing.T) {
 	c := newTestConverter(t, nil, nil, map[identifier.Identifier]*document.D{})
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			HTML: []document.HTMLClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, nil),
@@ -2278,8 +2270,8 @@ func TestTextAggregatesAcrossClaims(t *testing.T) {
 	c := newTestConverter(t, nil, nil, map[identifier.Identifier]*document.D{})
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Identifier: []document.IdentifierClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, nil),
@@ -2313,8 +2305,8 @@ func TestVisitIdentifierPopulatesClaim(t *testing.T) {
 		testPropID: makeNamingDoc(testPropID, "My Prop"),
 	})
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Identifier: []document.IdentifierClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, nil),
@@ -2349,8 +2341,8 @@ func TestVisitStringPopulatesClaim(t *testing.T) {
 			To:        document.Reference{ID: testLangDocID},
 		}},
 	}
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, sub),
@@ -2386,8 +2378,8 @@ func TestVisitHTMLPopulatesClaim(t *testing.T) {
 		testPropID: makeNamingDoc(testPropID, "My Prop"),
 	})
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			HTML: []document.HTMLClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, nil),
@@ -2412,8 +2404,8 @@ func TestVisitLinkPopulatesClaim(t *testing.T) {
 		testPropID: makeNamingDoc(testPropID, "My Prop"),
 	})
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Link: []document.LinkClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, nil),
@@ -2437,8 +2429,8 @@ func TestVisitIdentifierMissingPropError(t *testing.T) {
 
 	c := newTestConverter(t, nil, nil, map[identifier.Identifier]*document.D{})
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Identifier: []document.IdentifierClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, nil),
@@ -2695,8 +2687,8 @@ func TestFromDocumentAmountUnitSubIndexed(t *testing.T) {
 			},
 		},
 	}
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Amount: []document.AmountClaim{
 				{
@@ -2737,7 +2729,7 @@ func TestConvertAmountInterval(t *testing.T) {
 	toAmount := document.Amount("20")
 	fromPrec := 1.0
 	toPrec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromAmount,
@@ -2785,7 +2777,7 @@ func TestConvertAmountIntervalOpen(t *testing.T) {
 	toAmount := document.Amount("20")
 	fromPrec := 1.0
 	toPrec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromAmount,
@@ -2835,7 +2827,7 @@ func TestConvertAmountIntervalSinglePointSamePrecision(t *testing.T) {
 	core := makeCoreClaim(document.HighConfidence, nil)
 	prop := document.Reference{ID: testPropID}
 
-	intervalClaim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	intervalClaim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     core,
 		Prop:          prop,
 		From:          &amount,
@@ -2895,7 +2887,7 @@ func TestConvertAmountIntervalSinglePointDifferentPrecisions(t *testing.T) {
 	amount := document.Amount("100")
 	fromPrec := 10.0
 	toPrec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &amount,
@@ -2938,7 +2930,7 @@ func TestConvertAmountIntervalForwardAdjacent(t *testing.T) { //nolint:dupl
 	fromAmount := document.Amount("10")
 	toAmount := document.Amount("20")
 	prec := 10.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromAmount,
@@ -2990,7 +2982,7 @@ func TestConvertAmountIntervalOverlappingDirectedDecreasingRejected(t *testing.T
 	fromAmount := document.Amount("12")
 	toAmount := document.Amount("10")
 	prec := 10.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromAmount,
@@ -3022,7 +3014,7 @@ func TestConvertAmountIntervalDirectedDecreasingAdjacent(t *testing.T) { //nolin
 	fromAmount := document.Amount("11")
 	toAmount := document.Amount("10")
 	prec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromAmount,
@@ -3068,7 +3060,7 @@ func TestConvertTimeIntervalDirectedDecreasingAdjacent(t *testing.T) {
 	fromTS := document.Time("2025")
 	toTS := document.Time("2024")
 	prec := document.TimePrecisionYear
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -3117,7 +3109,7 @@ func TestConvertAmountIntervalToIsOpenExcludesWindow(t *testing.T) {
 	fromPrec := 1.0
 	toPrec := 1.0
 	mkClaim := func(toIsOpen bool) *document.AmountIntervalClaim {
-		return &document.AmountIntervalClaim{ //nolint:exhaustruct
+		return &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 			Prop:          document.Reference{ID: testPropID},
 			From:          &fromAmount,
@@ -3169,7 +3161,7 @@ func TestConvertAmountIntervalFromNone(t *testing.T) {
 	ctx := t.Context()
 	toAmount := document.Amount("20")
 	toPrec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:   makeCoreClaim(document.HighConfidence, nil),
 		Prop:        document.Reference{ID: testPropID},
 		FromIsNone:  true,
@@ -3199,7 +3191,7 @@ func TestConvertAmountIntervalToNone(t *testing.T) {
 	ctx := t.Context()
 	fromAmount := document.Amount("10")
 	fromPrec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromAmount,
@@ -3228,7 +3220,7 @@ func TestConvertAmountIntervalFromUnknownWithTo(t *testing.T) {
 	ctx := t.Context()
 	toAmount := document.Amount("20")
 	toPrec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		FromIsUnknown: true,
@@ -3258,7 +3250,7 @@ func TestConvertAmountIntervalToUnknownWithFrom(t *testing.T) {
 	ctx := t.Context()
 	fromAmount := document.Amount("10")
 	fromPrec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromAmount,
@@ -3284,7 +3276,7 @@ func TestConvertAmountIntervalBothUnknown(t *testing.T) {
 	c := newTestConverter(t, nil, nil, extraDocs)
 
 	ctx := t.Context()
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		FromIsUnknown: true,
@@ -3309,7 +3301,7 @@ func TestConvertAmountIntervalFromNoneToUnknown(t *testing.T) {
 	c := newTestConverter(t, nil, nil, extraDocs)
 
 	ctx := t.Context()
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:   makeCoreClaim(document.HighConfidence, nil),
 		Prop:        document.Reference{ID: testPropID},
 		FromIsNone:  true,
@@ -3333,7 +3325,7 @@ func TestConvertAmountIntervalMissingFromPrecision(t *testing.T) {
 	fromAmount := document.Amount("10")
 	toAmount := document.Amount("20")
 	toPrec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:   makeCoreClaim(document.HighConfidence, nil),
 		Prop:        document.Reference{ID: testPropID},
 		From:        &fromAmount,
@@ -3359,7 +3351,7 @@ func TestConvertAmountIntervalMissingToPrecision(t *testing.T) {
 	fromAmount := document.Amount("10")
 	fromPrec := 1.0
 	toAmount := document.Amount("20")
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromAmount,
@@ -3379,7 +3371,7 @@ func TestConvertAmountIntervalFromUnknownMissingToPrecision(t *testing.T) {
 
 	ctx := t.Context()
 	toAmount := document.Amount("20")
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		FromIsUnknown: true,
@@ -3398,7 +3390,7 @@ func TestConvertAmountIntervalToUnknownMissingFromPrecision(t *testing.T) {
 
 	ctx := t.Context()
 	fromAmount := document.Amount("10")
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:   makeCoreClaim(document.HighConfidence, nil),
 		Prop:        document.Reference{ID: testPropID},
 		From:        &fromAmount,
@@ -3457,7 +3449,7 @@ func TestConvertTimeInterval(t *testing.T) {
 	toTS := document.Time("2024-12-31")
 	fromPrec := document.TimePrecisionDay
 	toPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -3492,7 +3484,7 @@ func TestConvertTimeIntervalOpen(t *testing.T) {
 	toTS := document.Time("2024-12-31")
 	fromPrec := document.TimePrecisionDay
 	toPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -3544,7 +3536,7 @@ func TestConvertTimeIntervalAppliesToPrecision(t *testing.T) {
 	toTS := document.Time("2024-12-31")
 	fromPrec := document.TimePrecisionDay
 	toPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -3592,7 +3584,7 @@ func TestConvertTimeIntervalCoarseTo(t *testing.T) {
 	toTS := document.Time("2025")
 	fromPrec := document.TimePrecisionDay
 	toPrec := document.TimePrecisionYear
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -3641,7 +3633,7 @@ func TestConvertTimeIntervalToIsOpenExcludesWindow(t *testing.T) {
 	fromPrec := document.TimePrecisionYear
 	toPrec := document.TimePrecisionYear
 	mkClaim := func(toIsOpen bool) *document.TimeIntervalClaim {
-		return &document.TimeIntervalClaim{ //nolint:exhaustruct
+		return &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 			Prop:          document.Reference{ID: testPropID},
 			From:          &fromTS,
@@ -3700,7 +3692,7 @@ func TestConvertTimeIntervalCoarseFromOpen(t *testing.T) {
 	toTS := document.Time("2026-06-15")
 	fromPrec := document.TimePrecisionYear
 	toPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -3751,7 +3743,7 @@ func TestConvertTimeIntervalSinglePointSamePrecision(t *testing.T) {
 	core := makeCoreClaim(document.HighConfidence, nil)
 	prop := document.Reference{ID: testPropID}
 
-	intervalClaim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	intervalClaim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     core,
 		Prop:          prop,
 		From:          &ts,
@@ -3816,7 +3808,7 @@ func TestConvertTimeIntervalSinglePointToFinerPrecision(t *testing.T) { //nolint
 	toTS := document.Time("2025-01-00")
 	fromPrec := document.TimePrecisionYear
 	toPrec := document.TimePrecisionMonth
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -3860,7 +3852,7 @@ func TestConvertTimeIntervalSinglePointToCoarserPrecision(t *testing.T) { //noli
 	toTS := document.Time("2025")
 	fromPrec := document.TimePrecisionDay
 	toPrec := document.TimePrecisionYear
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -3898,7 +3890,7 @@ func TestConvertTimeIntervalFromNone(t *testing.T) {
 	ctx := t.Context()
 	toTS := document.Time("2024-12-31")
 	toPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:   makeCoreClaim(document.HighConfidence, nil),
 		Prop:        document.Reference{ID: testPropID},
 		FromIsNone:  true,
@@ -3927,7 +3919,7 @@ func TestConvertTimeIntervalToNone(t *testing.T) {
 	ctx := t.Context()
 	fromTS := document.Time("2024-01-01")
 	fromPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -3956,7 +3948,7 @@ func TestConvertTimeIntervalFromUnknownWithTo(t *testing.T) {
 	ctx := t.Context()
 	toTS := document.Time("2024-06-15")
 	toPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		FromIsUnknown: true,
@@ -3992,7 +3984,7 @@ func TestConvertTimeIntervalToUnknownWithFrom(t *testing.T) {
 	ctx := t.Context()
 	fromTS := document.Time("2024-06-15")
 	fromPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -4026,7 +4018,7 @@ func TestConvertTimeIntervalBothUnknown(t *testing.T) {
 	c := newTestConverter(t, nil, nil, extraDocs)
 
 	ctx := t.Context()
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		FromIsUnknown: true,
@@ -4050,7 +4042,7 @@ func TestConvertTimeIntervalFromNoneToUnknown(t *testing.T) {
 	c := newTestConverter(t, nil, nil, extraDocs)
 
 	ctx := t.Context()
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:   makeCoreClaim(document.HighConfidence, nil),
 		Prop:        document.Reference{ID: testPropID},
 		FromIsNone:  true,
@@ -4075,7 +4067,7 @@ func TestConvertTimeIntervalMissingFromPrecision(t *testing.T) {
 	fromTS := document.Time("2024-01-01")
 	toTS := document.Time("2024-12-31")
 	toPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:   makeCoreClaim(document.HighConfidence, nil),
 		Prop:        document.Reference{ID: testPropID},
 		From:        &fromTS,
@@ -4101,7 +4093,7 @@ func TestConvertTimeIntervalMissingToPrecision(t *testing.T) {
 	fromTS := document.Time("2024-01-01")
 	fromPrec := document.TimePrecisionDay
 	toTS := document.Time("2024-12-31")
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -4121,7 +4113,7 @@ func TestConvertTimeIntervalFromUnknownMissingToPrecision(t *testing.T) {
 
 	ctx := t.Context()
 	toTS := document.Time("2024-12-31")
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		FromIsUnknown: true,
@@ -4140,7 +4132,7 @@ func TestConvertTimeIntervalToUnknownMissingFromPrecision(t *testing.T) {
 
 	ctx := t.Context()
 	fromTS := document.Time("2024-01-01")
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:   makeCoreClaim(document.HighConfidence, nil),
 		Prop:        document.Reference{ID: testPropID},
 		From:        &fromTS,
@@ -4501,8 +4493,8 @@ func TestFromDocumentHasWithSubClaims(t *testing.T) {
 			},
 		},
 	}
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Has: []document.HasClaim{
 				{
@@ -4694,9 +4686,9 @@ func TestFromDocumentHierarchyExpandedCopiesShareSub(t *testing.T) {
 		Prop:      document.Reference{ID: internalCore.SubclassOfPropID},
 		To:        document.Reference{ID: classParent},
 	})
-	targetDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: target}, //nolint:exhaustruct
-		Claims:       targetClaims,
+	targetDoc := &document.D{ //nolint:exhaustruct_v5
+		ID:     target,
+		Claims: targetClaims,
 	}
 
 	propDoc := makeNamingDoc(testPropID, "Rel Prop")
@@ -4719,8 +4711,8 @@ func TestFromDocumentHierarchyExpandedCopiesShareSub(t *testing.T) {
 			},
 		},
 	}
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -4780,9 +4772,9 @@ func TestConvertReferenceExpandedRecordPaths(t *testing.T) {
 		Prop:      document.Reference{ID: internalCore.SubclassOfPropID},
 		To:        document.Reference{ID: classParent},
 	})
-	targetDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: target}, //nolint:exhaustruct
-		Claims:       targetClaims,
+	targetDoc := &document.D{ //nolint:exhaustruct_v5
+		ID:     target,
+		Claims: targetClaims,
 	}
 
 	extraDocs := map[identifier.Identifier]*document.D{
@@ -4848,9 +4840,9 @@ func TestConvertSubClaimTypesValueHierarchyExpansion(t *testing.T) {
 		Prop:      document.Reference{ID: internalCore.SubclassOfPropID},
 		To:        document.Reference{ID: subClassParent},
 	})
-	subTargetDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: subTargetID}, //nolint:exhaustruct
-		Claims:       subTargetClaims,
+	subTargetDoc := &document.D{ //nolint:exhaustruct_v5
+		ID:     subTargetID,
+		Claims: subTargetClaims,
 	}
 
 	extraDocs := map[identifier.Identifier]*document.D{
@@ -4984,9 +4976,9 @@ func TestFromDocumentSubRefExpansionAndLeaf(t *testing.T) {
 		Prop:      document.Reference{ID: internalCore.SubclassOfPropID},
 		To:        document.Reference{ID: subClassParent},
 	})
-	subTargetDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: subTargetID}, //nolint:exhaustruct
-		Claims:       subTargetClaims,
+	subTargetDoc := &document.D{ //nolint:exhaustruct_v5
+		ID:     subTargetID,
+		Claims: subTargetClaims,
 	}
 
 	// The parent target has no value hierarchy, so the claim converts into a single top-level record.
@@ -5009,8 +5001,8 @@ func TestFromDocumentSubRefExpansionAndLeaf(t *testing.T) {
 			},
 		},
 	}
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -5078,8 +5070,8 @@ func TestFromDocumentNoneWithSubClaims(t *testing.T) {
 			},
 		},
 	}
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			None: []document.NoneClaim{
 				{
@@ -5132,8 +5124,8 @@ func TestFromDocumentUnknownWithSubClaims(t *testing.T) {
 			},
 		},
 	}
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Unknown: []document.UnknownClaim{
 				{
@@ -5245,8 +5237,8 @@ func TestFromDocument(t *testing.T) {
 	c := newTestConverter(t, nil, nil, extraDocs)
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Identifier: []document.IdentifierClaim{
 				{
@@ -5277,8 +5269,8 @@ func TestFromDocumentNilClaims(t *testing.T) {
 	c := newTestConverter(t, nil, nil, map[identifier.Identifier]*document.D{})
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 
 	result, errE := c.FromDocument(ctx, doc, nil, nil, nil)
@@ -5300,8 +5292,8 @@ func makeDocWithAllClaimTypes(t *testing.T, confidence document.Confidence) *doc
 	fromTSPrec := document.TimePrecisionDay
 	toTSPrec := document.TimePrecisionDay
 
-	return &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	return &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Identifier: []document.IdentifierClaim{
 				{
@@ -5333,7 +5325,7 @@ func makeDocWithAllClaimTypes(t *testing.T, confidence document.Confidence) *doc
 				},
 			},
 			AmountInterval: []document.AmountIntervalClaim{
-				{ //nolint:exhaustruct
+				{ //nolint:exhaustruct_v5
 					CoreClaim:     makeCoreClaim(confidence, nil),
 					Prop:          document.Reference{ID: testPropID},
 					From:          &fromAmount,
@@ -5351,7 +5343,7 @@ func makeDocWithAllClaimTypes(t *testing.T, confidence document.Confidence) *doc
 				},
 			},
 			TimeInterval: []document.TimeIntervalClaim{
-				{ //nolint:exhaustruct
+				{ //nolint:exhaustruct_v5
 					CoreClaim:     makeCoreClaim(confidence, nil),
 					Prop:          document.Reference{ID: testPropID},
 					From:          &fromTS,
@@ -5484,8 +5476,8 @@ func TestDedupeResultDeMirrorsUnd(t *testing.T) {
 
 	// The same value is tagged English on one claim (routes to text.en) and left
 	// untagged on another (routes to text.und before the de-mirror pass).
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -5528,8 +5520,8 @@ func TestEarliestClaimTime(t *testing.T) {
 	fromPrec := document.TimePrecisionDay
 	toPrec := document.TimePrecisionDay
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Time: []document.TimeClaim{
 				{
@@ -5540,7 +5532,7 @@ func TestEarliestClaimTime(t *testing.T) {
 				},
 			},
 			TimeInterval: []document.TimeIntervalClaim{
-				{ //nolint:exhaustruct
+				{ //nolint:exhaustruct_v5
 					CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 					Prop:          document.Reference{ID: testPropID},
 					From:          &fromTS,
@@ -5589,8 +5581,8 @@ func TestEarliestClaimTimeNone(t *testing.T) {
 
 	ctx := t.Context()
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -5629,11 +5621,11 @@ func TestEarliestClaimTimeOpenBoundsNotSentinel(t *testing.T) {
 	toTS := document.Time("2023-04-12")
 	toPrec := document.TimePrecisionDay
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			TimeInterval: []document.TimeIntervalClaim{
-				{ //nolint:exhaustruct
+				{ //nolint:exhaustruct_v5
 					// No lower bound (None), known upper bound: range lower is the
 					// -MaxFloat64 sentinel, From boundary stays nil.
 					CoreClaim:   makeCoreClaim(document.HighConfidence, nil),
@@ -5642,7 +5634,7 @@ func TestEarliestClaimTimeOpenBoundsNotSentinel(t *testing.T) {
 					To:          &toTS,
 					ToPrecision: &toPrec,
 				},
-				{ //nolint:exhaustruct
+				{ //nolint:exhaustruct_v5
 					// Known lower bound, no upper bound (None): range upper is the
 					// +MaxFloat64 sentinel, To boundary stays nil.
 					CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
@@ -5712,8 +5704,8 @@ func TestClaimsCountCountsRecursively(t *testing.T) {
 	ctx := t.Context()
 
 	// One top-level String claim that carries a sub String claim: two claims total.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -5753,8 +5745,8 @@ func TestReferencesCount(t *testing.T) {
 
 	ctx := t.Context()
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -5771,8 +5763,8 @@ func TestReferencesCount(t *testing.T) {
 	assert.Equal(t, 7, *result.Counts.References)
 
 	// A document that is an instance of CLASS is ignored for counts.references.
-	classDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+	classDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: identifier.New(),
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -5788,8 +5780,8 @@ func TestReferencesCount(t *testing.T) {
 	assert.Nil(t, result.Counts.References)
 
 	// A document that is an instance of VOCABULARY is ignored too.
-	vocabDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+	vocabDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: identifier.New(),
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -5828,8 +5820,8 @@ func TestReferencesCountIgnoresTransitiveSubclass(t *testing.T) {
 	}
 
 	// A document that is an instance of that vocabulary subclass.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -5853,8 +5845,8 @@ func TestFromDocumentAmountError(t *testing.T) {
 	c := newTestConverter(t, nil, nil, map[identifier.Identifier]*document.D{})
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Amount: []document.AmountClaim{
 				{
@@ -5881,11 +5873,11 @@ func TestFromDocumentAmountIntervalError(t *testing.T) {
 	toAmount := document.Amount("10")
 	fromPrec := 1.0
 	toPrec := 1.0
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			AmountInterval: []document.AmountIntervalClaim{
-				{ //nolint:exhaustruct
+				{ //nolint:exhaustruct_v5
 					CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 					Prop:          document.Reference{ID: identifier.New()},
 					From:          &fromAmount,
@@ -5907,8 +5899,8 @@ func TestFromDocumentTimeError(t *testing.T) {
 	c := newTestConverter(t, nil, nil, map[identifier.Identifier]*document.D{})
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Time: []document.TimeClaim{
 				{
@@ -5935,11 +5927,11 @@ func TestFromDocumentTimeIntervalError(t *testing.T) {
 	toTS := document.Time("2024-12-31")
 	fromPrec := document.TimePrecisionDay
 	toPrec := document.TimePrecisionDay
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			TimeInterval: []document.TimeIntervalClaim{
-				{ //nolint:exhaustruct
+				{ //nolint:exhaustruct_v5
 					CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 					Prop:          document.Reference{ID: identifier.New()},
 					From:          &fromTS,
@@ -5961,8 +5953,8 @@ func TestFromDocumentRelationError(t *testing.T) {
 	c := newTestConverter(t, nil, nil, map[identifier.Identifier]*document.D{})
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -5984,8 +5976,8 @@ func TestFromDocumentHasError(t *testing.T) {
 	c := newTestConverter(t, nil, nil, map[identifier.Identifier]*document.D{})
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Has: []document.HasClaim{
 				{
@@ -6006,8 +5998,8 @@ func TestFromDocumentNoneError(t *testing.T) {
 	c := newTestConverter(t, nil, nil, map[identifier.Identifier]*document.D{})
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			None: []document.NoneClaim{
 				{
@@ -6028,8 +6020,8 @@ func TestFromDocumentUnknownError(t *testing.T) {
 	c := newTestConverter(t, nil, nil, map[identifier.Identifier]*document.D{})
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Unknown: []document.UnknownClaim{
 				{
@@ -6049,8 +6041,8 @@ func TestGetDisplayStringsMakeDisplayError(t *testing.T) {
 
 	// Document with no naming strings at all.
 	docID := identifier.New()
-	emptyDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: docID}, //nolint:exhaustruct
+	emptyDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: docID,
 	}
 	extraDocs := map[identifier.Identifier]*document.D{
 		docID: emptyDoc,
@@ -6134,7 +6126,7 @@ func TestConvertAmountIntervalPropagationError(t *testing.T) {
 	toAmount := document.Amount("20")
 	fromPrec := 1.0
 	toPrec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromAmount,
@@ -6158,7 +6150,7 @@ func TestConvertAmountIntervalInvalidFromAmount(t *testing.T) {
 	fromPrec := 1.0
 	toAmount := document.Amount("20")
 	toPrec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromAmount,
@@ -6186,7 +6178,7 @@ func TestConvertAmountIntervalInvalidToAmount(t *testing.T) {
 	fromPrec := 1.0
 	toAmount := document.Amount("invalid")
 	toPrec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromAmount,
@@ -6268,7 +6260,7 @@ func TestConvertTimeIntervalPropagationError(t *testing.T) {
 	toTS := document.Time("2024-12-31")
 	fromPrec := document.TimePrecisionDay
 	toPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -6292,7 +6284,7 @@ func TestConvertTimeIntervalInvalidFromTime(t *testing.T) {
 	fromPrec := document.TimePrecisionDay
 	toTS := document.Time("2024-12-31")
 	toPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -6320,7 +6312,7 @@ func TestConvertTimeIntervalInvalidToTime(t *testing.T) {
 	fromPrec := document.TimePrecisionDay
 	toTS := document.Time("not-a-time")
 	toPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: testPropID},
 		From:          &fromTS,
@@ -6421,8 +6413,8 @@ func TestFromDocumentHasSubPropError(t *testing.T) {
 			},
 		},
 	}
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Has: []document.HasClaim{
 				{
@@ -6457,8 +6449,8 @@ func TestFromDocumentHasSubToError(t *testing.T) {
 			},
 		},
 	}
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Has: []document.HasClaim{
 				{
@@ -6585,7 +6577,7 @@ func TestConvertAmountIntervalFromUnknownToError(t *testing.T) {
 	ctx := t.Context()
 	toAmount := document.Amount("20")
 	toPrec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: identifier.New()},
 		FromIsUnknown: true,
@@ -6607,7 +6599,7 @@ func TestConvertAmountIntervalToUnknownFromError(t *testing.T) {
 	ctx := t.Context()
 	fromAmount := document.Amount("10")
 	fromPrec := 1.0
-	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	claim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: identifier.New()},
 		From:          &fromAmount,
@@ -6628,7 +6620,7 @@ func TestConvertTimeIntervalFromUnknownToError(t *testing.T) {
 	ctx := t.Context()
 	toTS := document.Time("2024-06-15")
 	toPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: identifier.New()},
 		FromIsUnknown: true,
@@ -6649,7 +6641,7 @@ func TestConvertTimeIntervalToUnknownFromError(t *testing.T) {
 	ctx := t.Context()
 	fromTS := document.Time("2024-06-15")
 	fromPrec := document.TimePrecisionDay
-	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	claim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     makeCoreClaim(document.HighConfidence, nil),
 		Prop:          document.Reference{ID: identifier.New()},
 		From:          &fromTS,
@@ -6814,8 +6806,8 @@ func TestFromDocumentHasWithNestedHas(t *testing.T) {
 			},
 		},
 	}
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Has: []document.HasClaim{
 				{
@@ -6881,11 +6873,11 @@ func TestFromDocumentIntervalSubClaims(t *testing.T) {
 	fromTSPrec := document.TimePrecisionDay
 	toTSPrec := document.TimePrecisionDay
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			AmountInterval: []document.AmountIntervalClaim{
-				{ //nolint:exhaustruct
+				{ //nolint:exhaustruct_v5
 					CoreClaim:     makeCoreClaim(document.HighConfidence, refSub()),
 					Prop:          document.Reference{ID: testPropID},
 					From:          &fromAmount,
@@ -6893,7 +6885,7 @@ func TestFromDocumentIntervalSubClaims(t *testing.T) {
 					To:            &toAmount,
 					ToPrecision:   &toPrec,
 				},
-				{ //nolint:exhaustruct
+				{ //nolint:exhaustruct_v5
 					// The degenerate all-unknown shape converts to an unknown rel record instead.
 					CoreClaim:     makeCoreClaim(document.HighConfidence, refSub()),
 					Prop:          document.Reference{ID: testPropID},
@@ -6902,7 +6894,7 @@ func TestFromDocumentIntervalSubClaims(t *testing.T) {
 				},
 			},
 			TimeInterval: []document.TimeIntervalClaim{
-				{ //nolint:exhaustruct
+				{ //nolint:exhaustruct_v5
 					CoreClaim:     makeCoreClaim(document.HighConfidence, refSub()),
 					Prop:          document.Reference{ID: testPropID},
 					From:          &fromTS,
@@ -6976,8 +6968,8 @@ func TestFromDocumentDepth2SubClaimsNotIndexed(t *testing.T) {
 			},
 		},
 	}
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -7022,9 +7014,9 @@ func makeClassDocWithTemplate(id identifier.Identifier, tmpl string) *document.D
 		Prop:      document.Reference{ID: internalCore.DisplayLabelTemplatePropID},
 		String:    tmpl,
 	})
-	return &document.D{
-		CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
-		Claims:       claims,
+	return &document.D{ //nolint:exhaustruct_v5
+		ID:     id,
+		Claims: claims,
 	}
 }
 
@@ -7051,9 +7043,9 @@ func makeClassDocWithTemplateInLanguage(id identifier.Identifier, tmpl string, l
 		Prop:      document.Reference{ID: internalCore.DisplayLabelTemplatePropID},
 		String:    tmpl,
 	})
-	return &document.D{
-		CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
-		Claims:       claims,
+	return &document.D{ //nolint:exhaustruct_v5
+		ID:     id,
+		Claims: claims,
 	}
 }
 
@@ -7082,9 +7074,9 @@ func makeClassDocWithTemplates(id identifier.Identifier, templates map[identifie
 			String:    tmpl,
 		})
 	}
-	return &document.D{
-		CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
-		Claims:       claims,
+	return &document.D{ //nolint:exhaustruct_v5
+		ID:     id,
+		Claims: claims,
 	}
 }
 
@@ -7106,8 +7098,8 @@ func TestDisplayLabelTemplate(t *testing.T) {
 	classID := identifier.New()
 	classDoc := makeClassDocWithTemplate(classID, `{{bestString "SHORT_NAME" .}}`)
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 	addInstanceOf(doc, classID, document.HighConfidence)
 
@@ -7129,8 +7121,8 @@ func TestDisplayLabelTemplateEmpty(t *testing.T) {
 	t.Parallel()
 
 	// Document without INSTANCE_OF.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 
 	c := newTestConverter(t, nil, nil, map[identifier.Identifier]*document.D{})
@@ -7150,8 +7142,8 @@ func TestDisplayLabelTemplateConfidenceSelection(t *testing.T) {
 	classADoc := makeClassDocWithTemplate(classA, `Template A`)
 	classBDoc := makeClassDocWithTemplate(classB, `Template B`)
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 	// INSTANCE_OF classA with medium confidence: effective = 0.75 * 1.0 = 0.75.
 	addInstanceOf(doc, classA, document.MediumConfidence)
@@ -7187,8 +7179,8 @@ func TestMakeDisplayStringsWithTemplate(t *testing.T) {
 	c.NamingProperties = []identifier.Identifier{internalCore.NamingPropID}
 
 	// Document with INSTANCE_OF class and naming + short name claims.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -7228,8 +7220,8 @@ func TestMakeDisplayStringsWithInvalidTemplate(t *testing.T) {
 	c.NamingProperties = []identifier.Identifier{internalCore.NamingPropID}
 
 	// Template with invalid syntax should return an error.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -7287,8 +7279,8 @@ func TestMakeDisplayStringsTemplateAllLanguages(t *testing.T) {
 		},
 	}
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -7332,8 +7324,8 @@ func TestMakeDisplayStringsTemplateRelationTraversal(t *testing.T) {
 	parentDocID := identifier.New()
 	classID := identifier.New()
 
-	parentDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: parentDocID}, //nolint:exhaustruct
+	parentDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: parentDocID,
 		Claims: &document.ClaimTypes{
 			Amount: []document.AmountClaim{
 				{
@@ -7358,8 +7350,8 @@ func TestMakeDisplayStringsTemplateRelationTraversal(t *testing.T) {
 	c.NamingProperties = []identifier.Identifier{internalCore.NamingPropID}
 	c.LanguageCodes = map[identifier.Identifier]string{}
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -7405,8 +7397,8 @@ func TestMakeDisplayStringsTemplateOnlyNoNaming(t *testing.T) {
 	c.NamingProperties = []identifier.Identifier{internalCore.NamingPropID}
 
 	// Document with template (via class) but no naming strings.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -7455,8 +7447,8 @@ func TestTemplateBestStringLanguageFallback(t *testing.T) {
 
 	// Document with NAME claim only in "und". Template's bestString for "en"
 	// should fall back to "und" when "en" is not found.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -7495,8 +7487,8 @@ func TestTemplateBestIdentifier(t *testing.T) {
 	c := newTestConverter(t, nil, nil, extraDocs)
 	c.NamingProperties = []identifier.Identifier{internalCore.NamingPropID}
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -7541,8 +7533,8 @@ func TestTemplateNilDoc(t *testing.T) {
 
 	// Template tries to follow a non-existent relation.
 	// bestReferenceDoc returns nil, bestAmountString handles nil doc gracefully.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -7575,8 +7567,8 @@ func TestTemplateBestTimeString(t *testing.T) {
 	c := newTestConverter(t, nil, nil, extraDocs)
 	c.NamingProperties = []identifier.Identifier{internalCore.NamingPropID}
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -7608,8 +7600,8 @@ func TestTemplateGetDocumentByMnemonic(t *testing.T) {
 
 	otherDocID := identifier.New()
 	classID := identifier.New()
-	otherDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: otherDocID}, //nolint:exhaustruct
+	otherDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: otherDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -7632,8 +7624,8 @@ func TestTemplateGetDocumentByMnemonic(t *testing.T) {
 	c.NamingProperties = []identifier.Identifier{internalCore.NamingPropID}
 	c.LanguageCodes = map[identifier.Identifier]string{}
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -7674,8 +7666,8 @@ func TestDisplayLabelTemplatePerLanguage(t *testing.T) {
 	}
 	c := newTestConverter(t, nil, languages, extraDocs)
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 	addInstanceOf(doc, classID, document.HighConfidence)
 
@@ -7708,8 +7700,8 @@ func TestDisplayLabelTemplatePerLanguageWithFallback(t *testing.T) {
 	}
 	c := newTestConverter(t, nil, languages, extraDocs)
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 	addInstanceOf(doc, classID, document.HighConfidence)
 
@@ -7758,9 +7750,9 @@ func TestDisplayLabelTemplateUndAndPerLanguage(t *testing.T) {
 		Prop:      document.Reference{ID: internalCore.DisplayLabelTemplatePropID},
 		String:    "english template",
 	})
-	classDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: classID}, //nolint:exhaustruct
-		Claims:       claims,
+	classDoc := &document.D{ //nolint:exhaustruct_v5
+		ID:     classID,
+		Claims: claims,
 	}
 
 	languages := []*document.D{
@@ -7771,8 +7763,8 @@ func TestDisplayLabelTemplateUndAndPerLanguage(t *testing.T) {
 	}
 	c := newTestConverter(t, nil, languages, extraDocs)
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 	addInstanceOf(doc, classID, document.HighConfidence)
 
@@ -7830,8 +7822,8 @@ func TestMakeDisplayStringsPerLanguageTemplate(t *testing.T) {
 		},
 	}
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -7884,8 +7876,8 @@ func TestMakeDisplayStringsPerLanguageTemplateFallbackToNaming(t *testing.T) {
 	c := newTestConverter(t, nil, languages, extraDocs)
 	c.NamingProperties = []identifier.Identifier{internalCore.NamingPropID}
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -7946,9 +7938,9 @@ func TestMakeDisplayStringsPerLanguageTemplateWithUndFallback(t *testing.T) {
 		Prop:      document.Reference{ID: internalCore.DisplayLabelTemplatePropID},
 		String:    `{{bestString ` + idTmpl(shortNamePropID) + ` .}}`,
 	})
-	classDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: classID}, //nolint:exhaustruct
-		Claims:       claims,
+	classDoc := &document.D{ //nolint:exhaustruct_v5
+		ID:     classID,
+		Claims: claims,
 	}
 
 	languages := []*document.D{
@@ -7960,8 +7952,8 @@ func TestMakeDisplayStringsPerLanguageTemplateWithUndFallback(t *testing.T) {
 	c := newTestConverter(t, nil, languages, extraDocs)
 	c.NamingProperties = []identifier.Identifier{internalCore.NamingPropID}
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -8083,8 +8075,8 @@ func TestGetDocumentInfoWithLanguagePriority(t *testing.T) {
 	}
 
 	docID := identifier.New()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: docID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: docID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -8156,8 +8148,8 @@ func TestRecognizedNotIndexedLanguageFallback(t *testing.T) {
 
 	docID := identifier.New()
 	// The document has only a Slovenian-tagged name.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: docID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: docID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, slSub),
@@ -8213,8 +8205,8 @@ func TestConversionIndexesOnlyEnabledLanguages(t *testing.T) {
 	}
 
 	docID := identifier.New()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: docID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: docID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{CoreClaim: makeCoreClaim(document.HighConfidence, inLang(enLangID)), Prop: document.Reference{ID: testPropID}, String: "english"},
@@ -8257,8 +8249,8 @@ func TestDetectLanguageRoutesUntaggedContent(t *testing.T) {
 
 	// A clearly-English sentence (no IN_LANGUAGE) should land in text.en.
 	enText := "The quick brown fox jumps over the lazy dog near the river."
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: identifier.New(),
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, nil),
@@ -8274,8 +8266,8 @@ func TestDetectLanguageRoutesUntaggedContent(t *testing.T) {
 
 	// A short untagged value stays in "und" (below the detection length guard).
 	short := "hello"
-	shortDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+	shortDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: identifier.New(),
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, nil),
@@ -8305,8 +8297,8 @@ func TestDetectLanguageSingleEnabled(t *testing.T) {
 	ctx := t.Context()
 
 	enText := "The quick brown fox jumps over the lazy dog near the river."
-	enDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+	enDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: identifier.New(),
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, nil),
@@ -8323,8 +8315,8 @@ func TestDetectLanguageSingleEnabled(t *testing.T) {
 	// Clearly-Slovenian content on an English-only site does not match English well enough and
 	// stays in "und" rather than being forced into the English analyzer.
 	slText := "Danes je lep sončen dan in ptice veselo prepevajo na visokih drevesih ob reki."
-	slDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+	slDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: identifier.New(),
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{{
 				CoreClaim: makeCoreClaim(document.HighConfidence, nil),
@@ -8376,8 +8368,8 @@ func TestDisplayPathsNoFallback(t *testing.T) {
 	childID := identifier.New()
 
 	// Parent has only English name.
-	parentDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: parentID}, //nolint:exhaustruct
+	parentDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: parentID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -8390,8 +8382,8 @@ func TestDisplayPathsNoFallback(t *testing.T) {
 	}
 
 	// Child has English and Slovenian names, and SUBCLASS_OF parent.
-	childDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: childID}, //nolint:exhaustruct
+	childDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: childID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -8429,7 +8421,7 @@ func TestDisplayPathsNoFallback(t *testing.T) {
 		internalCore.InstanceOfPropID:    instanceDoc,
 		enLangID:                         makeLanguageDoc(enLangID, "en"),
 		slLangID:                         makeLanguageDoc(slLangID, "sl"),
-		//nolint:exhaustruct
+		//nolint:exhaustruct_v5
 		internalCore.PropertyClassID: {CoreDocument: document.CoreDocument{ID: internalCore.PropertyClassID}},
 	}
 
@@ -8496,8 +8488,8 @@ func TestDisplayPathsEmptyAppend(t *testing.T) {
 	childID := identifier.New()
 
 	// Parent has English name.
-	parentDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: parentID}, //nolint:exhaustruct
+	parentDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: parentID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -8510,8 +8502,8 @@ func TestDisplayPathsEmptyAppend(t *testing.T) {
 	}
 
 	// Child has NO English name, only undetermined.
-	childDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: childID}, //nolint:exhaustruct
+	childDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: childID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -8609,8 +8601,8 @@ func TestBestStringLanguagePriority(t *testing.T) {
 	c.NamingProperties = []identifier.Identifier{internalCore.NamingPropID}
 
 	// Document with template (via class). NAME only exists in "sl".
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -8718,9 +8710,9 @@ func TestBuildInversePropertiesSkipsNonProperties(t *testing.T) {
 		Prop:      document.Reference{ID: internalCore.InversePropertyOfPropID},
 		To:        document.Reference{ID: propB},
 	})
-	notAProp := &document.D{
-		CoreDocument: document.CoreDocument{ID: propA}, //nolint:exhaustruct
-		Claims:       claims,
+	notAProp := &document.D{ //nolint:exhaustruct_v5
+		ID:     propA,
+		Claims: claims,
 	}
 
 	c := &Converter{}
@@ -8738,17 +8730,15 @@ func TestOutgoingInverseRelations(t *testing.T) {
 	c := newTestConverter(t, []*document.D{propDoc, propDoc2}, nil, nil)
 
 	claimID := identifier.New()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
-					CoreClaim: document.CoreClaim{
-						ID:         claimID,
-						Confidence: document.HighConfidence,
-					},
-					Prop: document.Reference{ID: testPropID},
-					To:   document.Reference{ID: testTargetDocID},
+					ID:         claimID,
+					Confidence: document.HighConfidence,
+					Prop:       document.Reference{ID: testPropID},
+					To:         document.Reference{ID: testTargetDocID},
 				},
 			},
 		},
@@ -8795,14 +8785,14 @@ func TestOutgoingInverseRelationsHierarchyExpansion(t *testing.T) {
 
 	// Source document references the city via hasLocation.
 	claimID := identifier.New()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
-					CoreClaim: document.CoreClaim{ID: claimID, Confidence: document.HighConfidence},
-					Prop:      document.Reference{ID: hasLocation},
-					To:        document.Reference{ID: city},
+					ID: claimID, Confidence: document.HighConfidence,
+					Prop: document.Reference{ID: hasLocation},
+					To:   document.Reference{ID: city},
 				},
 			},
 		},
@@ -8831,7 +8821,7 @@ func TestInverseRelationClaimIDDeterministic(t *testing.T) {
 	t.Parallel()
 
 	base := []string{"base"}
-	ir := InverseRelation{ //nolint:exhaustruct
+	ir := InverseRelation{ //nolint:exhaustruct_v5
 		Claim:      identifier.New(),
 		Source:     identifier.New(),
 		TargetProp: identifier.New(),
@@ -8852,8 +8842,8 @@ func TestInverseRelationClaimIDDiffersPerSource(t *testing.T) {
 	sourceA := identifier.New()
 	sourceB := identifier.New()
 
-	idA := inverseReferenceClaimID(base, InverseRelation{Claim: claim, Source: sourceA, TargetProp: targetProp}) //nolint:exhaustruct
-	idB := inverseReferenceClaimID(base, InverseRelation{Claim: claim, Source: sourceB, TargetProp: targetProp}) //nolint:exhaustruct
+	idA := inverseReferenceClaimID(base, InverseRelation{Claim: claim, Source: sourceA, TargetProp: targetProp}) //nolint:exhaustruct_v5
+	idB := inverseReferenceClaimID(base, InverseRelation{Claim: claim, Source: sourceB, TargetProp: targetProp}) //nolint:exhaustruct_v5
 
 	assert.NotEqual(t, idA, idB)
 }
@@ -8863,8 +8853,8 @@ func TestOutgoingInverseRelationsEmpty(t *testing.T) {
 
 	c := newTestConverter(t, nil, nil, nil)
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 
 	outgoing := outgoingInverseRows(t, c, doc)
@@ -8878,8 +8868,8 @@ func TestOutgoingInverseRelationsNoInverse(t *testing.T) {
 	propDoc := makePropertyDocFull(testPropID, nil, nil)
 	c := newTestConverter(t, []*document.D{propDoc}, nil, nil)
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -8923,8 +8913,8 @@ func TestFromDocumentIncomingInverseRelation(t *testing.T) {
 
 	// Document B has no claims of its own, but has an incoming inverse relation
 	// from source document A via property X.
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 	// TargetProp is pre-resolved: property X has inverse Y.
 	inverseRelations := []InverseRelation{
@@ -8968,8 +8958,8 @@ func TestFromDocumentIncomingInverseRelationMultipleInverses(t *testing.T) {
 
 	ctx := t.Context()
 	claimID := identifier.New()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 	inverseRelations := []InverseRelation{
 		newIR(claimID, sourceDocID, propB, propA, identifier.Identifier{}, document.HighConfidence),
@@ -9014,8 +9004,8 @@ func TestFromDocumentIncomingInverseRelationBidirectional(t *testing.T) {
 	c := newTestConverter(t, []*document.D{propADoc, propBDoc}, nil, extraDocs)
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 
 	// Incoming relation with property A, resolved TargetProp is B.
@@ -9282,9 +9272,9 @@ func makeClassDocWithField(id, fieldPropID identifier.Identifier, inversePropID 
 			},
 		},
 	}
-	return &document.D{
-		CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
-		Claims:       claims,
+	return &document.D{ //nolint:exhaustruct_v5
+		ID:     id,
+		Claims: claims,
 	}
 }
 
@@ -9339,9 +9329,9 @@ func makeClassDocWithSubField(id, parentPropID, childPropID identifier.Identifie
 			},
 		},
 	}
-	return &document.D{
-		CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
-		Claims:       claims,
+	return &document.D{ //nolint:exhaustruct_v5
+		ID:     id,
+		Claims: claims,
 	}
 }
 
@@ -9429,9 +9419,9 @@ func makeClassDocWithEmbedField(id, fieldPropID identifier.Identifier, embed []s
 			},
 		},
 	}
-	return &document.D{
-		CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
-		Claims:       claims,
+	return &document.D{ //nolint:exhaustruct_v5
+		ID:     id,
+		Claims: claims,
 	}
 }
 
@@ -9468,8 +9458,8 @@ func TestFromDocumentEmbed(t *testing.T) {
 	classDoc := makeClassDocWithEmbedField(classID, fieldProp, []string{destProp.String() + "=" + sourceProp.String()})
 
 	// Target document B has a reference claim sourceProp -> valueID.
-	targetDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testTargetDocID}, //nolint:exhaustruct
+	targetDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: testTargetDocID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -9492,7 +9482,7 @@ func TestFromDocumentEmbed(t *testing.T) {
 
 	// Source document A: an instance of classID with a reference claim fieldProp -> B.
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID, Base: []string{"test", testDocID.String()}},
+		ID: testDocID, Base: []string{"test", testDocID.String()},
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -9537,8 +9527,8 @@ func TestFromDocumentEmbedStringInText(t *testing.T) {
 	classDoc := makeClassDocWithEmbedField(classID, fieldProp, []string{destProp.String() + "=" + sourceProp.String()})
 
 	// Target document B has a string claim on sourceProp.
-	targetDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testTargetDocID}, //nolint:exhaustruct
+	targetDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: testTargetDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -9559,7 +9549,7 @@ func TestFromDocumentEmbedStringInText(t *testing.T) {
 	})
 
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID, Base: []string{"test", testDocID.String()}},
+		ID: testDocID, Base: []string{"test", testDocID.String()},
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -9630,15 +9620,15 @@ func TestFillChangedProperties(t *testing.T) {
 
 	stringClaim := func(id, prop identifier.Identifier, value string) document.StringClaim {
 		return document.StringClaim{
-			CoreClaim: document.CoreClaim{ID: id, Confidence: document.HighConfidence},
-			Prop:      document.Reference{ID: prop},
-			String:    value,
+			ID: id, Confidence: document.HighConfidence,
+			Prop:   document.Reference{ID: prop},
+			String: value,
 		}
 	}
 	docWith := func(claims *document.ClaimTypes) *document.D {
-		return &document.D{
-			CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
-			Claims:       claims,
+		return &document.D{ //nolint:exhaustruct_v5
+			ID:     testDocID,
+			Claims: claims,
 		}
 	}
 
@@ -9686,12 +9676,10 @@ func TestFillChangedProperties(t *testing.T) {
 			return &document.ClaimTypes{
 				Has: []document.HasClaim{
 					{
-						CoreClaim: document.CoreClaim{
-							ID:         hasID,
-							Confidence: document.HighConfidence,
-							Sub:        &document.ClaimTypes{String: []document.StringClaim{stringClaim(subID, propSub, value)}},
-						},
-						Prop: document.Reference{ID: propParent},
+						ID:         hasID,
+						Confidence: document.HighConfidence,
+						Sub:        &document.ClaimTypes{String: []document.StringClaim{stringClaim(subID, propSub, value)}},
+						Prop:       document.Reference{ID: propParent},
 					},
 				},
 			}
@@ -9728,17 +9716,15 @@ func TestOutgoingInverseRelationsFieldLevel(t *testing.T) {
 
 	targetDocID := identifier.New()
 	claimID := identifier.New()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
-					CoreClaim: document.CoreClaim{
-						ID:         claimID,
-						Confidence: document.HighConfidence,
-					},
-					Prop: document.Reference{ID: fieldProp},
-					To:   document.Reference{ID: targetDocID},
+					ID:         claimID,
+					Confidence: document.HighConfidence,
+					Prop:       document.Reference{ID: fieldProp},
+					To:         document.Reference{ID: targetDocID},
 				},
 			},
 		},
@@ -9775,8 +9761,8 @@ func TestOutgoingInverseRelationsFieldLevelPrecedence(t *testing.T) {
 	c := newTestConverterWithClasses(t, []*document.D{propPDoc, propInvDoc}, []*document.D{classDoc}, extraDocs)
 
 	targetDocID := identifier.New()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -9814,20 +9800,18 @@ func TestOutgoingInverseRelationsSubFieldInverse(t *testing.T) {
 	claimID := identifier.New()
 
 	// Document has Has(P1) containing Ref(P2).
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Has: []document.HasClaim{
 				{
 					CoreClaim: makeCoreClaim(document.HighConfidence, &document.ClaimTypes{
 						Reference: []document.ReferenceClaim{
 							{
-								CoreClaim: document.CoreClaim{
-									ID:         claimID,
-									Confidence: document.HighConfidence,
-								},
-								Prop: document.Reference{ID: childProp},
-								To:   document.Reference{ID: targetDocID},
+								ID:         claimID,
+								Confidence: document.HighConfidence,
+								Prop:       document.Reference{ID: childProp},
+								To:         document.Reference{ID: targetDocID},
 							},
 						},
 					}),
@@ -9872,17 +9856,17 @@ func TestOutgoingInverseRelationsDifferentPathsSameProperty(t *testing.T) {
 	claimID2 := identifier.New()
 
 	// Document has both Has(parentA)/Ref(childProp) and Has(parentB)/Ref(childProp).
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Has: []document.HasClaim{
 				{
 					CoreClaim: makeCoreClaim(document.HighConfidence, &document.ClaimTypes{
 						Reference: []document.ReferenceClaim{
 							{
-								CoreClaim: document.CoreClaim{ID: claimID1, Confidence: document.HighConfidence},
-								Prop:      document.Reference{ID: childProp},
-								To:        document.Reference{ID: targetDoc1},
+								ID: claimID1, Confidence: document.HighConfidence,
+								Prop: document.Reference{ID: childProp},
+								To:   document.Reference{ID: targetDoc1},
 							},
 						},
 					}),
@@ -9892,9 +9876,9 @@ func TestOutgoingInverseRelationsDifferentPathsSameProperty(t *testing.T) {
 					CoreClaim: makeCoreClaim(document.HighConfidence, &document.ClaimTypes{
 						Reference: []document.ReferenceClaim{
 							{
-								CoreClaim: document.CoreClaim{ID: claimID2, Confidence: document.HighConfidence},
-								Prop:      document.Reference{ID: childProp},
-								To:        document.Reference{ID: targetDoc2},
+								ID: claimID2, Confidence: document.HighConfidence,
+								Prop: document.Reference{ID: childProp},
+								To:   document.Reference{ID: targetDoc2},
 							},
 						},
 					}),
@@ -9931,8 +9915,8 @@ func TestOutgoingInverseRelationsPropertyFallback(t *testing.T) {
 	c := newTestConverter(t, []*document.D{propPDoc, propInvDoc}, nil, nil)
 
 	targetDocID := identifier.New()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
@@ -9970,20 +9954,18 @@ func TestOutgoingInverseRelationsStringSubClaimReference(t *testing.T) {
 
 	// Document has a StringClaim(Prop=nameProp) with a reference sub-claim
 	// ReferenceClaim(Prop=inLangProp, To=langDocID).
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
 					CoreClaim: makeCoreClaim(document.HighConfidence, &document.ClaimTypes{
 						Reference: []document.ReferenceClaim{
 							{
-								CoreClaim: document.CoreClaim{
-									ID:         refClaimID,
-									Confidence: document.HighConfidence,
-								},
-								Prop: document.Reference{ID: inLangProp},
-								To:   document.Reference{ID: langDocID},
+								ID:         refClaimID,
+								Confidence: document.HighConfidence,
+								Prop:       document.Reference{ID: inLangProp},
+								To:         document.Reference{ID: langDocID},
 							},
 						},
 					}),
@@ -10030,8 +10012,8 @@ func TestFromDocumentPlain(t *testing.T) {
 	c := newTestConverter(t, nil, nil, extraDocs)
 
 	ctx := t.Context()
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
@@ -10055,8 +10037,8 @@ func TestFromDocumentLastUpdated(t *testing.T) {
 	c := newTestConverter(t, nil, nil, nil)
 	ctx := t.Context()
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 
 	// LastUpdated comes from the document metadata's At timestamp (seconds since the Unix epoch).
@@ -10095,8 +10077,8 @@ func TestFromDocumentFinalizeHooks(t *testing.T) {
 	}
 	c := newTestConverter(t, []*document.D{propXDoc, propYDoc}, nil, extraDocs)
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: testDocID}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: testDocID,
 	}
 	inverseRelations := []InverseRelation{
 		newIR(identifier.New(), sourceDocID, propX, propY, identifier.Identifier{}, document.HighConfidence),
@@ -10163,8 +10145,8 @@ func TestExcludeFromTextSearch(t *testing.T) {
 	)
 
 	makeDoc := func(prop identifier.Identifier) *document.D {
-		return &document.D{
-			CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+		return &document.D{ //nolint:exhaustruct_v5
+			ID: identifier.New(),
 			Claims: &document.ClaimTypes{
 				Reference: []document.ReferenceClaim{
 					{
@@ -10200,8 +10182,8 @@ func TestExcludeFromTextSearch(t *testing.T) {
 
 	// Textual values of marked properties stay out of the text too: the values remain indexed on the
 	// claims themselves.
-	valueDoc := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+	valueDoc := &document.D{ //nolint:exhaustruct_v5
+		ID: identifier.New(),
 		Claims: &document.ClaimTypes{
 			Identifier: []document.IdentifierClaim{
 				{
@@ -10234,8 +10216,8 @@ func TestExcludeFromTextSearch(t *testing.T) {
 	// a marked claim fold nothing even though their own property is not marked (this is what keeps a
 	// permission claim's user and note out of the text). The sub-claims stay indexed either way.
 	subDoc := func(prop identifier.Identifier) *document.D {
-		return &document.D{
-			CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+		return &document.D{ //nolint:exhaustruct_v5
+			ID: identifier.New(),
 			Claims: &document.ClaimTypes{
 				Reference: []document.ReferenceClaim{
 					{
@@ -10312,8 +10294,8 @@ func TestReadAccessFields(t *testing.T) {
 	}
 
 	makeDoc := func(class identifier.Identifier) *document.D {
-		return &document.D{
-			CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+		return &document.D{ //nolint:exhaustruct_v5
+			ID: identifier.New(),
 			Claims: &document.ClaimTypes{
 				Reference: []document.ReferenceClaim{
 					{

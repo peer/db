@@ -8,28 +8,26 @@ import (
 	"gitlab.com/peerdb/peerdb/search"
 )
 
-func cnt(n int64) *int64 {
-	return &n
-}
-
 func TestFoldLevelHierarchy(t *testing.T) {
 	t.Parallel()
 
 	// Two leaf values in a continent > country > city hierarchy. doc1 is multi-placed (Paris and Berlin).
 	entries := []search.TestingBucketEntry{
-		{IDs: []string{"eu", "fr", "paris"}, Labels: []string{"Europe", "France", "Paris"}, Count: 2, Direct: []search.Result{{ID: "doc1"}, {ID: "doc2"}}}, //nolint:exhaustruct
-		{IDs: []string{"eu", "de", "berlin"}, Labels: []string{"Europe", "Germany", "Berlin"}, Count: 1, Direct: []search.Result{{ID: "doc1"}}},            //nolint:exhaustruct
+		//nolint:exhaustruct_v5
+		{IDs: []string{"eu", "fr", "paris"}, Labels: []string{"Europe", "France", "Paris"}, Count: 2, Direct: []search.Result{{ID: "doc1"}, {ID: "doc2"}}},
+		//nolint:exhaustruct_v5
+		{IDs: []string{"eu", "de", "berlin"}, Labels: []string{"Europe", "Germany", "Berlin"}, Count: 1, Direct: []search.Result{{ID: "doc1"}}},
 	}
 
 	got := search.TestingFoldLevel(entries, false, 0)
 
 	want := []search.Result{
-		{ID: "eu", Group: []search.Result{ //nolint:exhaustruct
-			{ID: "fr", Group: []search.Result{ //nolint:exhaustruct
-				{ID: "paris", Count: cnt(2), Group: []search.Result{{ID: "doc1"}, {ID: "doc2"}}}, //nolint:exhaustruct
+		{ID: "eu", Group: []search.Result{ //nolint:exhaustruct_v5
+			{ID: "fr", Group: []search.Result{ //nolint:exhaustruct_v5
+				{ID: "paris", Count: new(int64(2)), Group: []search.Result{{ID: "doc1"}, {ID: "doc2"}}}, //nolint:exhaustruct_v5
 			}},
-			{ID: "de", Group: []search.Result{ //nolint:exhaustruct
-				{ID: "berlin", Count: cnt(1), Group: []search.Result{{ID: "doc1"}}}, //nolint:exhaustruct
+			{ID: "de", Group: []search.Result{ //nolint:exhaustruct_v5
+				{ID: "berlin", Count: new(int64(1)), Group: []search.Result{{ID: "doc1"}}}, //nolint:exhaustruct_v5
 			}},
 		}},
 	}
@@ -43,16 +41,16 @@ func TestFoldLevelNodeIsBothValueAndAncestor(t *testing.T) {
 	// comes before its own direct documents. The column index (here 1) is stamped onto every heading of the
 	// level, including the synthesized ancestor (Europe), but not onto the leaf documents.
 	entries := []search.TestingBucketEntry{
-		{IDs: []string{"eu", "fr"}, Labels: []string{"Europe", "France"}, Count: 5, Direct: []search.Result{{ID: "docFR"}}},                  //nolint:exhaustruct
-		{IDs: []string{"eu", "fr", "paris"}, Labels: []string{"Europe", "France", "Paris"}, Count: 2, Direct: []search.Result{{ID: "docP"}}}, //nolint:exhaustruct
+		{IDs: []string{"eu", "fr"}, Labels: []string{"Europe", "France"}, Count: 5, Direct: []search.Result{{ID: "docFR"}}},                  //nolint:exhaustruct_v5
+		{IDs: []string{"eu", "fr", "paris"}, Labels: []string{"Europe", "France", "Paris"}, Count: 2, Direct: []search.Result{{ID: "docP"}}}, //nolint:exhaustruct_v5
 	}
 
 	got := search.TestingFoldLevel(entries, false, 1)
 
 	want := []search.Result{
-		{ID: "eu", Col: 1, Group: []search.Result{ //nolint:exhaustruct
-			{ID: "fr", Count: cnt(5), Col: 1, Group: []search.Result{
-				{ID: "paris", Count: cnt(2), Col: 1, Group: []search.Result{{ID: "docP"}}}, //nolint:exhaustruct
+		{ID: "eu", Col: 1, Group: []search.Result{ //nolint:exhaustruct_v5
+			{ID: "fr", Count: new(int64(5)), Col: 1, Group: []search.Result{
+				{ID: "paris", Count: new(int64(2)), Col: 1, Group: []search.Result{{ID: "docP"}}}, //nolint:exhaustruct_v5
 				{Count: nil, Col: 0, Group: nil, ID: "docFR"},
 			}},
 		}},
@@ -64,8 +62,8 @@ func TestFoldLevelDescendingOrder(t *testing.T) {
 	t.Parallel()
 
 	entries := []search.TestingBucketEntry{
-		{IDs: []string{"a"}, Labels: []string{"Apple"}, Count: 1, Direct: []search.Result{{ID: "d1"}}},  //nolint:exhaustruct
-		{IDs: []string{"b"}, Labels: []string{"Banana"}, Count: 1, Direct: []search.Result{{ID: "d2"}}}, //nolint:exhaustruct
+		{IDs: []string{"a"}, Labels: []string{"Apple"}, Count: 1, Direct: []search.Result{{ID: "d1"}}},  //nolint:exhaustruct_v5
+		{IDs: []string{"b"}, Labels: []string{"Banana"}, Count: 1, Direct: []search.Result{{ID: "d2"}}}, //nolint:exhaustruct_v5
 	}
 
 	asc := search.TestingFoldLevel(entries, false, 0)
@@ -80,15 +78,15 @@ func TestFoldLevelFlat(t *testing.T) {
 
 	// Depth-1 values (no hierarchy): each is its own top-level heading.
 	entries := []search.TestingBucketEntry{
-		{IDs: []string{"paris"}, Labels: []string{"Paris"}, Count: 3, Direct: []search.Result{{ID: "x"}}},   //nolint:exhaustruct
-		{IDs: []string{"berlin"}, Labels: []string{"Berlin"}, Count: 1, Direct: []search.Result{{ID: "y"}}}, //nolint:exhaustruct
+		{IDs: []string{"paris"}, Labels: []string{"Paris"}, Count: 3, Direct: []search.Result{{ID: "x"}}},   //nolint:exhaustruct_v5
+		{IDs: []string{"berlin"}, Labels: []string{"Berlin"}, Count: 1, Direct: []search.Result{{ID: "y"}}}, //nolint:exhaustruct_v5
 	}
 
 	got := search.TestingFoldLevel(entries, false, 0)
 
 	want := []search.Result{
-		{ID: "berlin", Count: cnt(1), Group: []search.Result{{ID: "y"}}}, //nolint:exhaustruct
-		{ID: "paris", Count: cnt(3), Group: []search.Result{{ID: "x"}}},  //nolint:exhaustruct
+		{ID: "berlin", Count: new(int64(1)), Group: []search.Result{{ID: "y"}}}, //nolint:exhaustruct_v5
+		{ID: "paris", Count: new(int64(3)), Group: []search.Result{{ID: "x"}}},  //nolint:exhaustruct_v5
 	}
 	assert.Equal(t, want, got)
 }
@@ -99,9 +97,9 @@ func TestLimitGroups(t *testing.T) {
 	// Three flat groups whose Count reports the true group size: g1 and g2 hold two documents each, g3 one.
 	tree := func() []search.Result {
 		return []search.Result{
-			{ID: "g1", Count: cnt(2), Group: []search.Result{{ID: "d1"}, {ID: "d2"}}}, //nolint:exhaustruct
-			{ID: "g2", Count: cnt(2), Group: []search.Result{{ID: "d3"}, {ID: "d4"}}}, //nolint:exhaustruct
-			{ID: "g3", Count: cnt(1), Group: []search.Result{{ID: "d5"}}},             //nolint:exhaustruct
+			{ID: "g1", Count: new(int64(2)), Group: []search.Result{{ID: "d1"}, {ID: "d2"}}}, //nolint:exhaustruct_v5
+			{ID: "g2", Count: new(int64(2)), Group: []search.Result{{ID: "d3"}, {ID: "d4"}}}, //nolint:exhaustruct_v5
+			{ID: "g3", Count: new(int64(1)), Group: []search.Result{{ID: "d5"}}},             //nolint:exhaustruct_v5
 		}
 	}
 
@@ -115,15 +113,15 @@ func TestLimitGroups(t *testing.T) {
 	got, n = search.TestingLimitGroups(tree(), 3)
 	assert.Equal(t, 3, n)
 	assert.Equal(t, []search.Result{
-		{ID: "g1", Count: cnt(2), Group: []search.Result{{ID: "d1"}, {ID: "d2"}}}, //nolint:exhaustruct
-		{ID: "g2", Count: cnt(2), Group: []search.Result{{ID: "d3"}}},             //nolint:exhaustruct
+		{ID: "g1", Count: new(int64(2)), Group: []search.Result{{ID: "d1"}, {ID: "d2"}}}, //nolint:exhaustruct_v5
+		{ID: "g2", Count: new(int64(2)), Group: []search.Result{{ID: "d3"}}},             //nolint:exhaustruct_v5
 	}, got)
 
 	// A limit that exactly fills g1 drops the later groups entirely: no empty headings are emitted.
 	got, n = search.TestingLimitGroups(tree(), 2)
 	assert.Equal(t, 2, n)
 	assert.Equal(t, []search.Result{
-		{ID: "g1", Count: cnt(2), Group: []search.Result{{ID: "d1"}, {ID: "d2"}}}, //nolint:exhaustruct
+		{ID: "g1", Count: new(int64(2)), Group: []search.Result{{ID: "d1"}, {ID: "d2"}}}, //nolint:exhaustruct_v5
 	}, got)
 }
 
@@ -133,12 +131,12 @@ func TestLimitGroupsNested(t *testing.T) {
 	// Two-level grouping: outer o1 nests inner i1 (two docs) and i2 (one doc); outer o2 nests i3 (two docs).
 	tree := func() []search.Result {
 		return []search.Result{
-			{ID: "o1", Count: cnt(3), Col: 0, Group: []search.Result{
-				{ID: "i1", Count: cnt(2), Group: []search.Result{{ID: "d1"}, {ID: "d2"}}}, //nolint:exhaustruct
-				{ID: "i2", Count: cnt(1), Group: []search.Result{{ID: "d3"}}},             //nolint:exhaustruct
+			{ID: "o1", Count: new(int64(3)), Col: 0, Group: []search.Result{
+				{ID: "i1", Count: new(int64(2)), Group: []search.Result{{ID: "d1"}, {ID: "d2"}}}, //nolint:exhaustruct_v5
+				{ID: "i2", Count: new(int64(1)), Group: []search.Result{{ID: "d3"}}},             //nolint:exhaustruct_v5
 			}},
-			{ID: "o2", Count: cnt(2), Col: 0, Group: []search.Result{
-				{ID: "i3", Count: cnt(2), Group: []search.Result{{ID: "d4"}, {ID: "d5"}}}, //nolint:exhaustruct
+			{ID: "o2", Count: new(int64(2)), Col: 0, Group: []search.Result{
+				{ID: "i3", Count: new(int64(2)), Group: []search.Result{{ID: "d4"}, {ID: "d5"}}}, //nolint:exhaustruct_v5
 			}},
 		}
 	}
@@ -147,9 +145,9 @@ func TestLimitGroupsNested(t *testing.T) {
 	got, n := search.TestingLimitGroups(tree(), 3)
 	assert.Equal(t, 3, n)
 	assert.Equal(t, []search.Result{
-		{ID: "o1", Count: cnt(3), Col: 0, Group: []search.Result{
-			{ID: "i1", Count: cnt(2), Group: []search.Result{{ID: "d1"}, {ID: "d2"}}}, //nolint:exhaustruct
-			{ID: "i2", Count: cnt(1), Group: []search.Result{{ID: "d3"}}},             //nolint:exhaustruct
+		{ID: "o1", Count: new(int64(3)), Col: 0, Group: []search.Result{
+			{ID: "i1", Count: new(int64(2)), Group: []search.Result{{ID: "d1"}, {ID: "d2"}}}, //nolint:exhaustruct_v5
+			{ID: "i2", Count: new(int64(1)), Group: []search.Result{{ID: "d3"}}},             //nolint:exhaustruct_v5
 		}},
 	}, got)
 
@@ -157,8 +155,8 @@ func TestLimitGroupsNested(t *testing.T) {
 	got, n = search.TestingLimitGroups(tree(), 2)
 	assert.Equal(t, 2, n)
 	assert.Equal(t, []search.Result{
-		{ID: "o1", Count: cnt(3), Col: 0, Group: []search.Result{
-			{ID: "i1", Count: cnt(2), Group: []search.Result{{ID: "d1"}, {ID: "d2"}}}, //nolint:exhaustruct
+		{ID: "o1", Count: new(int64(3)), Col: 0, Group: []search.Result{
+			{ID: "i1", Count: new(int64(2)), Group: []search.Result{{ID: "d1"}, {ID: "d2"}}}, //nolint:exhaustruct_v5
 		}},
 	}, got)
 }

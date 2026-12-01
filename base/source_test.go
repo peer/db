@@ -47,22 +47,22 @@ func sourceCheckGrants(withEveryone bool, readRoles ...string) map[string]auth.R
 func TestDefaultIndexingSourceCheck(t *testing.T) {
 	t.Parallel()
 
-	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+	doc := &document.D{ //nolint:exhaustruct_v5
+		ID: identifier.New(),
 	}
 
 	// With read for everyone, every document is a source at every level, and a document-level
 	// permission claim changes nothing: permission claims grant actions to specific subjects and never
 	// take access away, so they do not affect uniform readability.
 	check := base.DefaultIndexingSourceCheck(sourceCheckVisibility(), sourceCheckGrants(true), false)
-	claimed := &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.New()}, //nolint:exhaustruct
+	claimed := &document.D{ //nolint:exhaustruct_v5
+		ID: identifier.New(),
 		Claims: &document.ClaimTypes{
 			Reference: []document.ReferenceClaim{
 				{
-					CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-					Prop:      document.Reference{ID: internalCore.HasPermissionPropID},
-					To:        document.Reference{ID: auth.ActionRead},
+					ID: identifier.New(), Confidence: document.HighConfidence,
+					Prop: document.Reference{ID: internalCore.HasPermissionPropID},
+					To:   document.Reference{ID: auth.ActionRead},
 				},
 			},
 		},

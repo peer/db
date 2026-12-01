@@ -136,10 +136,8 @@ func property(mnemonic, en, sl, pt string, opts ...propertyOption) *core.Propert
 	}
 	return &core.Property{
 		PropertyFields: fields,
-		DocumentFields: core.DocumentFields{
-			ID:         []string{Namespace, mnemonic},
-			InstanceOf: []core.Ref{coreRef("PROPERTY")},
-		},
+		ID:             []string{Namespace, mnemonic},
+		InstanceOf:     []core.Ref{coreRef("PROPERTY")},
 	}
 }
 
@@ -222,10 +220,8 @@ func class(mnemonic, en, sl, pt string, fields *core.Fields, opts ...classOption
 	}
 	return &core.Class{
 		ClassFields: f,
-		DocumentFields: core.DocumentFields{
-			ID:         []string{Namespace, mnemonic},
-			InstanceOf: []core.Ref{coreRef("CLASS")},
-		},
+		ID:          []string{Namespace, mnemonic},
+		InstanceOf:  []core.Ref{coreRef("CLASS")},
 	}
 }
 

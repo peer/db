@@ -211,7 +211,7 @@ func NewMockAuthenticator(
 	keySet := &oidc.StaticKeySet{
 		PublicKeys: []crypto.PublicKey{&privateKey.PublicKey},
 	}
-	tokenVerifier := oidc.NewVerifier(issuer, keySet, &oidc.Config{ //nolint:exhaustruct
+	tokenVerifier := oidc.NewVerifier(issuer, keySet, &oidc.Config{ //nolint:exhaustruct_v5
 		ClientID: clientID,
 	})
 
@@ -264,20 +264,18 @@ func NewMockAuthenticator(
 	}
 
 	return &MockAuthenticator{
-		baseAuthenticator: baseAuthenticator{
-			TokenVerifier:   tokenVerifier,
-			UserInfoCache:   cache,
-			FlowStore:       fs,
-			RevocationStore: rs,
-		},
-		issuer:        issuer,
-		clientID:      clientID,
-		subjectSuffix: subjectSuffix,
-		privateKey:    privateKey,
-		keyID:         keyID,
-		grantedRoles:  grantedRoles,
-		redirectURI:   redirectURI,
-		signInURI:     signInURI,
+		TokenVerifier:   tokenVerifier,
+		UserInfoCache:   cache,
+		FlowStore:       fs,
+		RevocationStore: rs,
+		issuer:          issuer,
+		clientID:        clientID,
+		subjectSuffix:   subjectSuffix,
+		privateKey:      privateKey,
+		keyID:           keyID,
+		grantedRoles:    grantedRoles,
+		redirectURI:     redirectURI,
+		signInURI:       signInURI,
 	}, nil
 }
 

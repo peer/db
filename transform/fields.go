@@ -225,8 +225,7 @@ func (fc *fieldsCollector) processLevel(
 	fieldPath []string,
 	structPath []reflect.Type,
 ) errors.E {
-	for i := range structType.NumField() {
-		field := structType.Field(i)
+	for field := range structType.Fields() {
 		fieldType := field.Type
 
 		newFieldPath := append(slices.Clone(fieldPath), field.Name)
@@ -360,8 +359,7 @@ func (fc *fieldsCollector) processSubFields(
 ) ([]internalCore.Field, errors.E) {
 	fields := make([]internalCore.Field, 0, structType.NumField())
 
-	for i := range structType.NumField() {
-		field := structType.Field(i)
+	for field := range structType.Fields() {
 		fieldType := field.Type
 
 		newFieldPath := append(slices.Clone(fieldPath), field.Name)
@@ -766,8 +764,7 @@ func determineValueTypeFromReflect(fieldType reflect.Type, typeTag string) (inte
 //
 // Returns errValueClaimNotFound if no value field is found.
 func determineStructValueType(structType reflect.Type) (internalCore.Ref, errors.E) {
-	for i := range structType.NumField() {
-		field := structType.Field(i)
+	for field := range structType.Fields() {
 		if _, ok := field.Tag.Lookup("value"); ok {
 			fieldType := field.Type
 			if fieldType.Kind() == reflect.Pointer {
@@ -938,8 +935,7 @@ func isRefValueStruct(t reflect.Type) bool {
 	if t.Kind() != reflect.Struct {
 		return false
 	}
-	for i := range t.NumField() {
-		field := t.Field(i)
+	for field := range t.Fields() {
 		if _, ok := field.Tag.Lookup("value"); ok {
 			return internalCore.UnwrapSliceAndPointer(field.Type) == internalCore.RefType
 		}
@@ -957,8 +953,7 @@ func parseStructValueFieldValues(fieldType reflect.Type) ([]string, errors.E) {
 		return nil, nil
 	}
 
-	for i := range fieldType.NumField() {
-		field := fieldType.Field(i)
+	for field := range fieldType.Fields() {
 		if _, ok := field.Tag.Lookup("value"); ok {
 			return parseValuesTag(field)
 		}
@@ -1066,8 +1061,7 @@ func structValueFieldInputComponent(fieldType reflect.Type) (string, string) {
 		return "", ""
 	}
 
-	for i := range fieldType.NumField() {
-		field := fieldType.Field(i)
+	for field := range fieldType.Fields() {
 		if _, ok := field.Tag.Lookup("value"); ok {
 			return strings.TrimSpace(field.Tag.Get("inputComponent")), strings.TrimSpace(field.Tag.Get("inputComponentProps"))
 		}
@@ -1094,8 +1088,7 @@ func parseStructValueFieldDefault(fieldType reflect.Type) (*internalCore.Ref, er
 		return nil, nil //nolint:nilnil
 	}
 
-	for i := range fieldType.NumField() {
-		field := fieldType.Field(i)
+	for field := range fieldType.Fields() {
 		if _, ok := field.Tag.Lookup("value"); ok {
 			return defaultValueTypeRef(field.Tag.Get("default"))
 		}

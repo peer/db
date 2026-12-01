@@ -87,7 +87,7 @@ func newDocID() (identifier.Identifier, []string) {
 func newDoc() *document.D {
 	id, base := newDocID()
 	return &document.D{
-		CoreDocument: document.CoreDocument{ID: id, Base: base},
+		ID: id, Base: base,
 	}
 }
 
@@ -95,20 +95,20 @@ func makePropertyDoc(t *testing.T, id identifier.Identifier, base []string, inve
 	t.Helper()
 	claims := &document.ClaimTypes{}
 	claims.Reference = append(claims.Reference, document.ReferenceClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-		Prop:      document.Reference{ID: internalCore.InstanceOfPropID},
-		To:        document.Reference{ID: internalCore.PropertyClassID},
+		ID: identifier.New(), Confidence: document.HighConfidence,
+		Prop: document.Reference{ID: internalCore.InstanceOfPropID},
+		To:   document.Reference{ID: internalCore.PropertyClassID},
 	})
 	if inverseOf != nil {
 		claims.Reference = append(claims.Reference, document.ReferenceClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-			Prop:      document.Reference{ID: internalCore.InversePropertyOfPropID},
-			To:        document.Reference{ID: *inverseOf},
+			ID: identifier.New(), Confidence: document.HighConfidence,
+			Prop: document.Reference{ID: internalCore.InversePropertyOfPropID},
+			To:   document.Reference{ID: *inverseOf},
 		})
 	}
 	return &document.D{
-		CoreDocument: document.CoreDocument{ID: id, Base: base},
-		Claims:       claims,
+		ID: id, Base: base,
+		Claims: claims,
 	}
 }
 
@@ -134,9 +134,9 @@ func TestInsertOrReplaceDocument(t *testing.T) {
 	doc.Claims = &document.ClaimTypes{
 		String: []document.StringClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: identifier.New()},
-				String:    "updated",
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop:   document.Reference{ID: identifier.New()},
+				String: "updated",
 			},
 		},
 	}
@@ -177,9 +177,9 @@ func TestInsertOrReplaceDocumentCarriesOverMetadata(t *testing.T) {
 	docADoc.Claims = &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: propX},
-				To:        document.Reference{ID: docB},
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop: document.Reference{ID: propX},
+				To:   document.Reference{ID: docB},
 			},
 		},
 	}
@@ -204,9 +204,9 @@ func TestInsertOrReplaceDocumentCarriesOverMetadata(t *testing.T) {
 		Claims: &document.ClaimTypes{
 			String: []document.StringClaim{
 				{
-					CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-					Prop:      document.Reference{ID: identifier.New()},
-					String:    "replaced",
+					ID: identifier.New(), Confidence: document.HighConfidence,
+					Prop:   document.Reference{ID: identifier.New()},
+					String: "replaced",
 				},
 			},
 		},
@@ -356,7 +356,7 @@ func TestDocumentEditSession(t *testing.T) {
 	changeBase := append(append([]string{}, doc.Base...), "SESSION", session.String(), "1")
 	claimID := identifier.From(changeBase...)
 
-	addChange := document.AddClaimChange{ //nolint:exhaustruct
+	addChange := document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: changeBase,
 		Patch: document.StringClaimPatch{
@@ -462,7 +462,7 @@ func TestDocumentEditSessionDiscard(t *testing.T) {
 	propID := identifier.New()
 	changeBase := append(append([]string{}, doc.Base...), "SESSION", session.String(), "1")
 	claimID := identifier.From(changeBase...)
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: changeBase,
 		Patch: document.StringClaimPatch{
@@ -535,7 +535,7 @@ func TestDocumentCreateSession(t *testing.T) {
 	propID := identifier.New()
 	changeBase := append(append([]string{}, docBase...), "SESSION", session.String(), "1")
 	claimID := identifier.From(changeBase...)
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: changeBase,
 		Patch: document.StringClaimPatch{
@@ -599,7 +599,7 @@ func TestDocumentCreateSessionDiscard(t *testing.T) {
 	propID := identifier.New()
 	changeBase := append(append([]string{}, docBase...), "SESSION", session.String(), "1")
 	claimID := identifier.From(changeBase...)
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: changeBase,
 		Patch: document.StringClaimPatch{
@@ -682,9 +682,9 @@ func TestDocumentEditSessionCarriesOverMetadata(t *testing.T) {
 	docADoc.Claims = &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: propX},
-				To:        document.Reference{ID: docB},
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop: document.Reference{ID: propX},
+				To:   document.Reference{ID: docB},
 			},
 		},
 	}
@@ -716,7 +716,7 @@ func TestDocumentEditSessionCarriesOverMetadata(t *testing.T) {
 	propID := identifier.New()
 	changeBase := append(append([]string{}, docBDoc.Base...), "SESSION", session.String(), "1")
 	claimID := identifier.From(changeBase...)
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: changeBase,
 		Patch: document.StringClaimPatch{
@@ -792,9 +792,9 @@ func TestDocumentEditSessionInverseRelationsAddedDuringEdit(t *testing.T) {
 	docADoc.Claims = &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: propX},
-				To:        document.Reference{ID: docB},
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop: document.Reference{ID: propX},
+				To:   document.Reference{ID: docB},
 			},
 		},
 	}
@@ -819,7 +819,7 @@ func TestDocumentEditSessionInverseRelationsAddedDuringEdit(t *testing.T) {
 	propID := identifier.New()
 	changeBase := append(append([]string{}, docBDoc.Base...), "SESSION", session.String(), "1")
 	claimID := identifier.From(changeBase...)
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: changeBase,
 		Patch: document.StringClaimPatch{
@@ -892,7 +892,7 @@ func TestDocumentEditSessionMultipleActors(t *testing.T) {
 	propID := identifier.New()
 	changeBase := append(append([]string{}, doc.Base...), "SESSION", session.String(), "1")
 	claimID := identifier.From(changeBase...)
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: changeBase,
 		Patch: document.StringClaimPatch{
@@ -971,7 +971,7 @@ func TestDocumentEditSessionIndexing(t *testing.T) {
 	confidence := document.HighConfidence
 	changeBase := append(append([]string{}, docADoc.Base...), "SESSION", session.String(), "1")
 	claimID := identifier.From(changeBase...)
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: changeBase,
 		Patch: document.ReferenceClaimPatch{
@@ -1226,9 +1226,9 @@ func TestInsertDocument(t *testing.T) {
 	doc.Claims = &document.ClaimTypes{
 		String: []document.StringClaim{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: identifier.New()},
-				String:    "inserted",
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop:   document.Reference{ID: identifier.New()},
+				String: "inserted",
 			},
 		},
 	}
@@ -1264,7 +1264,7 @@ func TestDocumentEditSessionMultipleChanges(t *testing.T) {
 	propID1 := identifier.New()
 	changeBase0 := append(append([]string{}, doc.Base...), "SESSION", session.String(), "1")
 	claimID0 := identifier.From(changeBase0...)
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID0,
 		Base: changeBase0,
 		Patch: document.StringClaimPatch{
@@ -1281,7 +1281,7 @@ func TestDocumentEditSessionMultipleChanges(t *testing.T) {
 	propID2 := identifier.New()
 	changeBase1 := append(append([]string{}, doc.Base...), "SESSION", session.String(), "2")
 	claimID1 := identifier.From(changeBase1...)
-	changeJSON = marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON = marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID1,
 		Base: changeBase1,
 		Patch: document.StringClaimPatch{
@@ -1353,7 +1353,7 @@ func TestDocumentEditSessionSequential(t *testing.T) {
 	propID1 := identifier.New()
 	changeBase1 := append(append([]string{}, doc.Base...), "SESSION", session1.String(), "1")
 	claimID1 := identifier.From(changeBase1...)
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID1,
 		Base: changeBase1,
 		Patch: document.StringClaimPatch{
@@ -1401,7 +1401,7 @@ func TestDocumentEditSessionSequential(t *testing.T) {
 	propID2 := identifier.New()
 	changeBase2 := append(append([]string{}, doc.Base...), "SESSION", session2.String(), "1")
 	claimID2 := identifier.From(changeBase2...)
-	changeJSON = marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON = marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID2,
 		Base: changeBase2,
 		Patch: document.StringClaimPatch{
@@ -1523,7 +1523,7 @@ func TestAppendDocumentChangeToEndedSession(t *testing.T) {
 	confidence := document.HighConfidence
 	propID := identifier.New()
 	changeBase := append(append([]string{}, doc.Base...), "SESSION", session.String(), "1")
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   identifier.From(changeBase...),
 		Base: changeBase,
 		Patch: document.StringClaimPatch{
@@ -1590,7 +1590,7 @@ func TestAppendDocumentChangeWithBadBase(t *testing.T) {
 	propID := identifier.New()
 	wrongBase := []string{"wrong", "base", "1"}
 	claimID := identifier.From(wrongBase...)
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: wrongBase,
 		Patch: document.StringClaimPatch{
@@ -1796,7 +1796,7 @@ func TestFileUploadDuringDocumentEdit(t *testing.T) {
 	propID := identifier.New()
 	changeBase := append(append([]string{}, doc.Base...), "SESSION", session.String(), "1")
 	claimID := identifier.From(changeBase...)
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: changeBase,
 		Patch: document.StringClaimPatch{
@@ -2100,7 +2100,7 @@ func TestGetEditDocumentSessionCompleted(t *testing.T) {
 	propID := identifier.New()
 	changeBase := append(append([]string{}, doc.Base...), "SESSION", session.String(), "1")
 	claimID := identifier.From(changeBase...)
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: changeBase,
 		Patch: document.StringClaimPatch{
@@ -2159,7 +2159,7 @@ func TestAppendDocumentChangeFullValidation(t *testing.T) {
 	propID := identifier.New()
 	changeBase := append(append([]string{}, doc.Base...), "SESSION", session.String(), "1")
 	claimID := identifier.From(changeBase...)
-	addJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	addJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: changeBase,
 		Patch: document.StringClaimPatch{
@@ -2229,7 +2229,7 @@ func TestAppendDocumentChangeValidationCache(t *testing.T) {
 	propID := identifier.New()
 	changeBase := append(append([]string{}, doc.Base...), "SESSION", session.String(), "1")
 	claimID := identifier.From(changeBase...)
-	addJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	addJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: changeBase,
 		Patch: document.StringClaimPatch{
@@ -2330,7 +2330,7 @@ func TestAppendDocumentChangeFullValidationCreateSession(t *testing.T) {
 	propID := identifier.New()
 	changeBase := append(append([]string{}, docBase...), "SESSION", session.String(), "1")
 	claimID := identifier.From(changeBase...)
-	addJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	addJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: changeBase,
 		Patch: document.StringClaimPatch{
@@ -2379,7 +2379,7 @@ func TestAppendDocumentChangeManyOperations(t *testing.T) {
 		if op%2 == 1 {
 			changeBase := append(append([]string{}, doc.Base...), "SESSION", session.String(), strconv.FormatInt(op, 10))
 			lastClaimID = identifier.From(changeBase...)
-			changeJSON = marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+			changeJSON = marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 				ID:   lastClaimID,
 				Base: changeBase,
 				Patch: document.StringClaimPatch{

@@ -22,7 +22,7 @@ func sortKey(disp, idPath string) map[string][]string {
 // hierRef builds an indexed ref rel record for a value at a hierarchy path. toPath is
 // "<prop>:<root>/.../<value>" and disp is the matching display labels joined by the null byte.
 //
-//nolint:exhaustruct
+//nolint:exhaustruct_v5
 func hierRef(prop, to identifier.Identifier, toPath, disp string, isLeaf bool) internalSearch.RelClaim {
 	target := to
 	return internalSearch.RelClaim{
@@ -61,7 +61,7 @@ func idClaimsDoc(id identifier.Identifier, claims internalSearch.ClaimTypes) int
 }
 
 func hierDoc(id identifier.Identifier, rels []internalSearch.RelClaim) internalSearch.Document {
-	return idClaimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct
+	return idClaimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: rels,
 	})
 }
@@ -105,8 +105,8 @@ func TestResultsGetGroupedIntegration(t *testing.T) {
 	refreshIndex(t, ctx, esClient, index)
 
 	// Group by location (a ref column). View resolves to "feed", which enables grouping.
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Sort: []search.SortKey{{Type: "ref", Prop: []string{loc.String()}, Group: true}}, //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Sort: []search.SortKey{{Type: "ref", Prop: []string{loc.String()}, Group: true}}, //nolint:exhaustruct_v5
 	})
 
 	results, metadata, errE := search.ResultsGet(ctx, getSearchService, &session.SessionData, []string{"en"}, 0)
@@ -167,14 +167,14 @@ func TestResultsGetGroupedFlatMissing(t *testing.T) {
 	// missing definition excludes any rel, amount, or time claim for the property), while neither
 	// contributes a present leaf value, so these documents appear in no group.
 	indexDocument(t, ctx, esClient, index, hierDoc(docE, []internalSearch.RelClaim{simpleRelRecord(internalSearch.ClaimTypeUnknown, medium, nil)}))
-	indexDocument(t, ctx, esClient, index, idClaimsDoc(docF, internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, idClaimsDoc(docF, internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Amount: internalSearch.AmountClaims{amountRecord(medium, nil, &one, &two, nil)},
 	}))
 	refreshIndex(t, ctx, esClient, index)
 
 	// Group by a flat ref column (medium). View resolves to "feed", which enables grouping.
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Sort: []search.SortKey{{Type: "ref", Prop: []string{medium.String()}, Group: true}}, //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Sort: []search.SortKey{{Type: "ref", Prop: []string{medium.String()}, Group: true}}, //nolint:exhaustruct_v5
 	})
 
 	results, metadata, errE := search.ResultsGet(ctx, getSearchService, &session.SessionData, []string{"en"}, 0)
@@ -235,10 +235,10 @@ func TestResultsGetGroupedMultiLevelMissing(t *testing.T) {
 	refreshIndex(t, ctx, esClient, index)
 
 	// Group by medium, then by creator: two leading group columns.
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
 		Sort: []search.SortKey{
-			{Type: "ref", Prop: []string{medium.String()}, Group: true},  //nolint:exhaustruct
-			{Type: "ref", Prop: []string{creator.String()}, Group: true}, //nolint:exhaustruct
+			{Type: "ref", Prop: []string{medium.String()}, Group: true},  //nolint:exhaustruct_v5
+			{Type: "ref", Prop: []string{creator.String()}, Group: true}, //nolint:exhaustruct_v5
 		},
 	})
 
@@ -317,8 +317,8 @@ func TestResultsGetGroupedSortTieBreakByIDIntegration(t *testing.T) {
 	}
 	refreshIndex(t, ctx, esClient, index)
 
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Sort: []search.SortKey{{Type: "ref", Prop: []string{medium.String()}, Group: true}}, //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Sort: []search.SortKey{{Type: "ref", Prop: []string{medium.String()}, Group: true}}, //nolint:exhaustruct_v5
 	})
 
 	results, _, errE := search.ResultsGet(ctx, getSearchService, &session.SessionData, []string{"en"}, 0)

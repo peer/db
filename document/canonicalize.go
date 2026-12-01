@@ -79,7 +79,7 @@ func mustCanonicalEmptyHTML() string {
 // whitespace transform, newline-to-space, leaves no convertible newlines for a second pass to
 // change.
 //
-//nolint:gochecknoglobals,exhaustruct
+//nolint:gochecknoglobals,exhaustruct_v5
 var htmlParseOptions = model.ParseOptions{PreserveWhitespace: model.PreserveWhitespaceTrue}
 
 // CanonicalizeHTML parses the input HTML into an editor document and serializes that document

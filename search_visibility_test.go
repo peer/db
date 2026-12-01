@@ -8,7 +8,6 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/tozd/waf"
 
 	"gitlab.com/peerdb/peerdb"
 	"gitlab.com/peerdb/peerdb/auth"
@@ -54,11 +53,9 @@ func TestSearchVisibilityReadRouting(t *testing.T) {
 			ts, service := startTestServer(t, func(globals *peerdb.Globals, _ *peerdb.ServeCommand) {
 				globals.Sites = []internalSite.Site{
 					{
-						Site: waf.Site{
-							Domain:   "localhost",
-							CertFile: "",
-							KeyFile:  "",
-						},
+						Domain:               "localhost",
+						CertFile:             "",
+						KeyFile:              "",
 						Build:                nil,
 						IndexPrefix:          "",
 						Schema:               "",

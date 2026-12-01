@@ -19,7 +19,7 @@ func makePermissionsDoc(t *testing.T) *document.D {
 	t.Helper()
 
 	id := identifier.New()
-	return &document.D{CoreDocument: document.CoreDocument{ID: id, Base: []string{"test", id.String()}}}
+	return &document.D{ID: id, Base: []string{"test", id.String()}}
 }
 
 // addPermissionClaim adds to the document a HAS_PERMISSION claim with the action as the value, a
@@ -39,23 +39,23 @@ func addPermissionClaimOfProp(
 	t.Helper()
 
 	claim := &document.ReferenceClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: confidence},
-		Prop:      document.Reference{ID: prop},
-		To:        document.Reference{ID: action},
+		ID: identifier.New(), Confidence: confidence,
+		Prop: document.Reference{ID: prop},
+		To:   document.Reference{ID: action},
 	}
 	if user != "" {
 		errE := claim.Add(&document.IdentifierClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: confidence},
-			Prop:      document.Reference{ID: internalCore.PermissionUserPropID},
-			Value:     user,
+			ID: identifier.New(), Confidence: confidence,
+			Prop:  document.Reference{ID: internalCore.PermissionUserPropID},
+			Value: user,
 		})
 		require.NoError(t, errE, "% -+#.1v", errE)
 	}
 	for _, scope := range scopes {
 		errE := claim.Add(&document.StringClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: confidence},
-			Prop:      document.Reference{ID: internalCore.PermissionScopePropID},
-			String:    scope,
+			ID: identifier.New(), Confidence: confidence,
+			Prop:   document.Reference{ID: internalCore.PermissionScopePropID},
+			String: scope,
 		})
 		require.NoError(t, errE, "% -+#.1v", errE)
 	}
@@ -247,9 +247,9 @@ func TestGrantsAllowsDocument(t *testing.T) {
 	classB := identifier.New()
 	addClass := func(doc *document.D, class identifier.Identifier) {
 		errE := doc.Add(&document.ReferenceClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-			Prop:      document.Reference{ID: prop},
-			To:        document.Reference{ID: class},
+			ID: identifier.New(), Confidence: document.HighConfidence,
+			Prop: document.Reference{ID: prop},
+			To:   document.Reference{ID: class},
 		})
 		require.NoError(t, errE, "% -+#.1v", errE)
 	}
@@ -357,9 +357,9 @@ func TestHasDocumentPermission(t *testing.T) {
 		doc := makePermissionsDoc(t)
 		if class != nil {
 			errE := doc.Add(&document.ReferenceClaim{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      document.Reference{ID: internalCore.InstanceOfPropID},
-				To:        document.Reference{ID: *class},
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop: document.Reference{ID: internalCore.InstanceOfPropID},
+				To:   document.Reference{ID: *class},
 			})
 			require.NoError(t, errE, "% -+#.1v", errE)
 		}

@@ -27,9 +27,9 @@ import (
 // refClaim returns a top-level reference claim.
 func refClaim(id, prop, to identifier.Identifier) *document.ReferenceClaim {
 	return &document.ReferenceClaim{
-		CoreClaim: document.CoreClaim{ID: id, Confidence: document.HighConfidence},
-		Prop:      document.Reference{ID: prop},
-		To:        document.Reference{ID: to},
+		ID: id, Confidence: document.HighConfidence,
+		Prop: document.Reference{ID: prop},
+		To:   document.Reference{ID: to},
 	}
 }
 
@@ -38,15 +38,15 @@ func permissionClaim(t *testing.T, id identifier.Identifier, user string, action
 	t.Helper()
 	claim := refClaim(id, internalCore.HasPermissionPropID, action)
 	errE := claim.Add(&document.IdentifierClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-		Prop:      document.Reference{ID: internalCore.PermissionUserPropID},
-		Value:     user,
+		ID: identifier.New(), Confidence: document.HighConfidence,
+		Prop:  document.Reference{ID: internalCore.PermissionUserPropID},
+		Value: user,
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 	errE = claim.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-		Prop:      document.Reference{ID: internalCore.PermissionScopePropID},
-		String:    auth.ScopeSelf,
+		ID: identifier.New(), Confidence: document.HighConfidence,
+		Prop:   document.Reference{ID: internalCore.PermissionScopePropID},
+		String: auth.ScopeSelf,
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 	return claim
@@ -55,7 +55,7 @@ func permissionClaim(t *testing.T, id identifier.Identifier, user string, action
 // docWithClaims returns a document with the given ID and top-level claims.
 func docWithClaims(t *testing.T, id identifier.Identifier, claims ...document.Claim) *document.D {
 	t.Helper()
-	doc := &document.D{CoreDocument: document.CoreDocument{ID: id, Base: []string{"test", id.String()}}}
+	doc := &document.D{ID: id, Base: []string{"test", id.String()}}
 	for _, claim := range claims {
 		errE := doc.Add(claim)
 		require.NoError(t, errE, "% -+#.1v", errE)
@@ -213,12 +213,12 @@ func TestCheckChangePermission(t *testing.T) {
 	// same) is still a change to a claim of its property: the claim type is part of the comparison.
 	castID := identifier.New()
 	castBefore := makeDoc(append(slices.Clone(baseClaims), &document.NoneClaim{
-		CoreClaim: document.CoreClaim{ID: castID, Confidence: document.HighConfidence},
-		Prop:      document.Reference{ID: internalCore.InstanceOfPropID},
+		ID: castID, Confidence: document.HighConfidence,
+		Prop: document.Reference{ID: internalCore.InstanceOfPropID},
 	})...)
 	castAfter := makeDoc(append(slices.Clone(baseClaims), &document.HasClaim{
-		CoreClaim: document.CoreClaim{ID: castID, Confidence: document.HighConfidence},
-		Prop:      document.Reference{ID: internalCore.InstanceOfPropID},
+		ID: castID, Confidence: document.HighConfidence,
+		Prop: document.Reference{ID: internalCore.InstanceOfPropID},
 	})...)
 	errE = peerdb.TestingCheckChangePermission(ctxCollab, site, castBefore, castAfter)
 	assert.ErrorIs(t, errE, auth.ErrAccessDenied)
@@ -552,9 +552,9 @@ func TestChangedClaimProperties(t *testing.T) {
 	// A modified sub-claim contributes its top-level claim's property.
 	withSub := refClaim(claim1.ID, prop1, target)
 	errE = withSub.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-		Prop:      document.Reference{ID: subProp},
-		String:    "note",
+		ID: identifier.New(), Confidence: document.HighConfidence,
+		Prop:   document.Reference{ID: subProp},
+		String: "note",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 	changed, _, errE = peerdb.TestingChangedClaimProperties(baseDoc, docWithClaims(t, docID, withSub, claim2))
@@ -570,12 +570,12 @@ func TestChangedClaimProperties(t *testing.T) {
 	castID := identifier.New()
 	changed, _, errE = peerdb.TestingChangedClaimProperties(
 		docWithClaims(t, docID, &document.NoneClaim{
-			CoreClaim: document.CoreClaim{ID: castID, Confidence: document.HighConfidence},
-			Prop:      document.Reference{ID: prop1},
+			ID: castID, Confidence: document.HighConfidence,
+			Prop: document.Reference{ID: prop1},
 		}),
 		docWithClaims(t, docID, &document.HasClaim{
-			CoreClaim: document.CoreClaim{ID: castID, Confidence: document.HighConfidence},
-			Prop:      document.Reference{ID: prop1},
+			ID: castID, Confidence: document.HighConfidence,
+			Prop: document.Reference{ID: prop1},
 		}),
 	)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -824,11 +824,9 @@ func TestSessionPermissions(t *testing.T) {
 		globals = g
 		g.Sites = []internalSite.Site{
 			{
-				Site: waf.Site{
-					Domain:   "localhost",
-					CertFile: "",
-					KeyFile:  "",
-				},
+				Domain:           "localhost",
+				CertFile:         "",
+				KeyFile:          "",
 				Build:            nil,
 				IndexPrefix:      "",
 				Schema:           "",
@@ -909,7 +907,7 @@ func TestSessionPermissions(t *testing.T) {
 	require.Len(t, claimChanges, 3)
 	_, errE = site.Base.AppendDocumentChanges(sysCtx, session, claimChanges, 0)
 	require.NoError(t, errE, "% -+#.1v", errE)
-	doc := &document.D{CoreDocument: document.CoreDocument{ID: identifier.From(docBase...), Base: docBase}}
+	doc := &document.D{ID: identifier.From(docBase...), Base: docBase}
 	errE = claimChanges.Apply(doc)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	assert.True(t, auth.HasPermissionClaim(auth.ActionUpdate, "collab", doc))

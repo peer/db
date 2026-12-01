@@ -18,16 +18,13 @@ import (
 func TestExtractDiagramClassInfo_FromCoreClass(t *testing.T) {
 	t.Parallel()
 
-	doc := &core.Class{
-		ClassFields: core.ClassFields{ //nolint:exhaustruct
-			Mnemonic: "LANGUAGE",
-			SubclassOf: []core.Ref{{
-				ID: []string{core.Namespace, "VOCABULARY"},
-			}},
-		},
-		DocumentFields: core.DocumentFields{ //nolint:exhaustruct
-			ID: []string{core.Namespace, "LANGUAGE"},
-		},
+	doc := &core.Class{ //nolint:exhaustruct_v5
+		Mnemonic: "LANGUAGE",
+		SubclassOf: []core.Ref{{
+			ID: []string{core.Namespace, "VOCABULARY"},
+		}},
+
+		ID: []string{core.Namespace, "LANGUAGE"},
 	}
 
 	id, mnemonic, parents, ok := export.TestingExtractDiagramClassInfo(zerolog.Nop(), doc)
@@ -42,13 +39,10 @@ func TestExtractDiagramClassInfo_FromCoreClass(t *testing.T) {
 func TestExtractDiagramClassInfo_NoParents(t *testing.T) {
 	t.Parallel()
 
-	doc := &core.Class{
-		ClassFields: core.ClassFields{ //nolint:exhaustruct
-			Mnemonic: "PROPERTY",
-		},
-		DocumentFields: core.DocumentFields{ //nolint:exhaustruct
-			ID: []string{core.Namespace, "PROPERTY"},
-		},
+	doc := &core.Class{ //nolint:exhaustruct_v5
+		Mnemonic: "PROPERTY",
+
+		ID: []string{core.Namespace, "PROPERTY"},
 	}
 
 	id, mnemonic, parents, ok := export.TestingExtractDiagramClassInfo(zerolog.Nop(), doc)
@@ -92,13 +86,10 @@ func TestExtractDiagramClassInfo_NonStruct(t *testing.T) {
 func TestExtractDiagramClassInfo_MissingMnemonic(t *testing.T) {
 	t.Parallel()
 
-	doc := &core.Class{
-		ClassFields: core.ClassFields{ //nolint:exhaustruct
-			Mnemonic: "",
-		},
-		DocumentFields: core.DocumentFields{ //nolint:exhaustruct
-			ID: []string{core.Namespace, "NAMELESS"},
-		},
+	doc := &core.Class{ //nolint:exhaustruct_v5
+		Mnemonic: "",
+
+		ID: []string{core.Namespace, "NAMELESS"},
 	}
 
 	var buf bytes.Buffer
@@ -117,13 +108,10 @@ func TestExtractDiagramClassInfo_MissingMnemonic(t *testing.T) {
 func TestExtractDiagramClassInfo_MissingID(t *testing.T) {
 	t.Parallel()
 
-	doc := &core.Class{
-		ClassFields: core.ClassFields{ //nolint:exhaustruct
-			Mnemonic: "ORPHAN",
-		},
-		DocumentFields: core.DocumentFields{ //nolint:exhaustruct
-			ID: nil,
-		},
+	doc := &core.Class{ //nolint:exhaustruct_v5
+		Mnemonic: "ORPHAN",
+
+		ID: nil,
 	}
 
 	var buf bytes.Buffer
@@ -142,17 +130,14 @@ func TestExtractDiagramClassInfo_MissingID(t *testing.T) {
 func TestExtractDiagramClassInfo_MultipleParents(t *testing.T) {
 	t.Parallel()
 
-	doc := &core.Class{
-		ClassFields: core.ClassFields{ //nolint:exhaustruct
-			Mnemonic: "CHIMERA",
-			SubclassOf: []core.Ref{
-				{ID: []string{"ns", "A"}},
-				{ID: []string{"ns", "B"}},
-			},
+	doc := &core.Class{ //nolint:exhaustruct_v5
+		Mnemonic: "CHIMERA",
+		SubclassOf: []core.Ref{
+			{ID: []string{"ns", "A"}},
+			{ID: []string{"ns", "B"}},
 		},
-		DocumentFields: core.DocumentFields{ //nolint:exhaustruct
-			ID: []string{"ns", "CHIMERA"},
-		},
+
+		ID: []string{"ns", "CHIMERA"},
 	}
 
 	_, _, parents, ok := export.TestingExtractDiagramClassInfo(zerolog.Nop(), doc)

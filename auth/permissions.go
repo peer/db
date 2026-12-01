@@ -347,8 +347,6 @@ func scopesAllowDocument(scopes []Scope, doc *document.D) bool {
 // codes to lists of permission scope expressions (see ParseRoleGrants); they marshal to JSON in their
 // resolved form (action document IDs and resolved scope strings), so JSON consumers do not need to parse
 // expressions.
-//
-//nolint:recvcheck
 type RoleGrants map[identifier.Identifier][]Scope
 
 // UnmarshalYAML parses a map of permission action codes to lists of permission scope expressions and

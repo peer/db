@@ -87,11 +87,9 @@ func TestCoreClaimMethods(t *testing.T) {
 	id2 := identifier.New()
 
 	claim := &document.NoneClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: 1.0,
-		},
-		Prop: document.Reference{ID: prop},
+		ID:         identifier.New(),
+		Confidence: 1.0,
+		Prop:       document.Reference{ID: prop},
 	}
 
 	// Initially empty.
@@ -100,19 +98,15 @@ func TestCoreClaimMethods(t *testing.T) {
 	assert.Empty(t, claim.Get(prop))
 
 	subClaim1 := &document.StringClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         id1,
-			Confidence: 1.0,
-		},
-		Prop:   document.Reference{ID: prop},
-		String: "first",
+		ID:         id1,
+		Confidence: 1.0,
+		Prop:       document.Reference{ID: prop},
+		String:     "first",
 	}
 	subClaim2 := &document.UnknownClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         id2,
-			Confidence: 1.0,
-		},
-		Prop: document.Reference{ID: otherProp},
+		ID:         id2,
+		Confidence: 1.0,
+		Prop:       document.Reference{ID: otherProp},
 	}
 
 	errE := claim.Add(subClaim1)
@@ -152,23 +146,23 @@ func TestClaimTypesReplaceByID(t *testing.T) {
 
 	ct := &document.ClaimTypes{}
 	top := &document.HasClaim{
-		CoreClaim: document.CoreClaim{ID: topID, Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
+		ID: topID, Confidence: 1.0,
+		Prop: document.Reference{ID: prop},
 	}
 	errE := ct.Add(top)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	sub := &document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: subID, Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		String:    "x",
+		ID: subID, Confidence: 1.0,
+		Prop:   document.Reference{ID: prop},
+		String: "x",
 	}
 	errE = ct.GetByID(topID).Add(sub)
 	require.NoError(t, errE, "% -+#.1v", errE)
 
 	// Replace the nested sub-claim with a different type.
 	newSub := &document.UnknownClaim{
-		CoreClaim: document.CoreClaim{ID: subID, Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
+		ID: subID, Confidence: 1.0,
+		Prop: document.Reference{ID: prop},
 	}
 	old, errE := ct.ReplaceByID(subID, newSub)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -188,8 +182,8 @@ func TestClaimTypesReplaceByID(t *testing.T) {
 
 	// Replacing a non-existent ID returns nil without error.
 	missing := &document.NoneClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
+		ID: identifier.New(), Confidence: 1.0,
+		Prop: document.Reference{ID: prop},
 	}
 	old, errE = ct.ReplaceByID(identifier.New(), missing)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -223,7 +217,7 @@ func TestDocumentWithAllClaimTypes(t *testing.T) {
 	strClaim := &document.StringClaim{CoreClaim: newCore(), Prop: ref, String: "text"}
 	htmlClaim := &document.HTMLClaim{CoreClaim: newCore(), Prop: ref, HTML: "<b>html</b>"}
 	amtClaim := &document.AmountClaim{CoreClaim: newCore(), Prop: ref, Amount: document.Amount("42"), Precision: 1.0}
-	amtIntervalClaim := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	amtIntervalClaim := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     newCore(),
 		Prop:          ref,
 		From:          &from,
@@ -237,7 +231,7 @@ func TestDocumentWithAllClaimTypes(t *testing.T) {
 		Time:      "2025-01-01",
 		Precision: document.TimePrecisionDay,
 	}
-	timeIntervalClaim := &document.TimeIntervalClaim{ //nolint:exhaustruct
+	timeIntervalClaim := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     newCore(),
 		Prop:          ref,
 		From:          &fromTS,
@@ -453,7 +447,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 
 	t.Run("TimeIntervalClaim/valid", func(t *testing.T) {
 		t.Parallel()
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -466,7 +460,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 	})
 	t.Run("TimeIntervalClaim/missing_from", func(t *testing.T) {
 		t.Parallel()
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:   core,
 			Prop:        ref,
 			To:          &to,
@@ -476,7 +470,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 	})
 	t.Run("TimeIntervalClaim/multiple_from_flags", func(t *testing.T) {
 		t.Parallel()
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			FromIsUnknown: true,
@@ -488,7 +482,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 	})
 	t.Run("TimeIntervalClaim/from_and_unknown_flag", func(t *testing.T) {
 		t.Parallel()
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -501,7 +495,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 	})
 	t.Run("TimeIntervalClaim/missing_to", func(t *testing.T) {
 		t.Parallel()
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -511,7 +505,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 	})
 	t.Run("TimeIntervalClaim/multiple_to_flags", func(t *testing.T) {
 		t.Parallel()
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -524,7 +518,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 	t.Run("TimeIntervalClaim/invalid_from_precision", func(t *testing.T) {
 		t.Parallel()
 		invalidPrec := document.TimePrecision(99)
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -537,7 +531,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 	t.Run("TimeIntervalClaim/invalid_to_precision", func(t *testing.T) {
 		t.Parallel()
 		invalidPrec := document.TimePrecision(99)
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -549,7 +543,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 	})
 	t.Run("TimeIntervalClaim/from_and_none_flag", func(t *testing.T) {
 		t.Parallel()
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -562,7 +556,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 	})
 	t.Run("TimeIntervalClaim/to_and_unknown_flag", func(t *testing.T) {
 		t.Parallel()
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -576,7 +570,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 
 	t.Run("TimeIntervalClaim/empty_interval_from_open", func(t *testing.T) {
 		t.Parallel()
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -589,7 +583,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 	})
 	t.Run("TimeIntervalClaim/empty_interval_to_open", func(t *testing.T) {
 		t.Parallel()
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -605,7 +599,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 		// from == to with both bounds open: un-swapped start = WindowEnd >
 		// end = WindowStart, so un-swapped is empty. Swapped is the same
 		// case (symmetric), also empty. Validate must reject.
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -619,7 +613,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 	})
 	t.Run("TimeIntervalClaim/single_point_default_flags_valid", func(t *testing.T) {
 		t.Parallel()
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -639,7 +633,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 		yearPrec := document.TimePrecisionYear
 		dayStr := document.Time("2020-01-01")
 		dayPrec := document.TimePrecisionDay
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &yearStr,
@@ -659,7 +653,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 		fromY := document.Time("2025")
 		toY := document.Time("2024")
 		yearPrec := document.TimePrecisionYear
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &fromY,
@@ -679,7 +673,7 @@ func TestClaimValidations(t *testing.T) { //nolint:maintidx
 		fromY := document.Time("2025")
 		toY := document.Time("2024")
 		yearPrec := document.TimePrecisionYear
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &fromY,
@@ -707,7 +701,7 @@ func TestAmountIntervalClaimValidateExtra(t *testing.T) {
 
 	t.Run("multiple_from_flags", func(t *testing.T) {
 		t.Parallel()
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			FromIsUnknown: true,
@@ -719,7 +713,7 @@ func TestAmountIntervalClaimValidateExtra(t *testing.T) {
 	})
 	t.Run("from_set_with_unknown_flag", func(t *testing.T) {
 		t.Parallel()
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -732,7 +726,7 @@ func TestAmountIntervalClaimValidateExtra(t *testing.T) {
 	})
 	t.Run("multiple_to_flags", func(t *testing.T) {
 		t.Parallel()
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -744,7 +738,7 @@ func TestAmountIntervalClaimValidateExtra(t *testing.T) {
 	})
 	t.Run("to_set_with_none_flag", func(t *testing.T) {
 		t.Parallel()
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -757,7 +751,7 @@ func TestAmountIntervalClaimValidateExtra(t *testing.T) {
 	})
 	t.Run("to_precision_mismatch", func(t *testing.T) {
 		t.Parallel()
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -768,7 +762,7 @@ func TestAmountIntervalClaimValidateExtra(t *testing.T) {
 	})
 	t.Run("from_precision_mismatch", func(t *testing.T) {
 		t.Parallel()
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:   core,
 			Prop:        ref,
 			FromIsNone:  true,
@@ -780,7 +774,7 @@ func TestAmountIntervalClaimValidateExtra(t *testing.T) {
 	})
 	t.Run("empty_interval_from_open", func(t *testing.T) {
 		t.Parallel()
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -793,7 +787,7 @@ func TestAmountIntervalClaimValidateExtra(t *testing.T) {
 	})
 	t.Run("empty_interval_to_open", func(t *testing.T) {
 		t.Parallel()
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -809,7 +803,7 @@ func TestAmountIntervalClaimValidateExtra(t *testing.T) {
 		// from == to with both bounds open: un-swapped start = WindowEnd >
 		// end = WindowStart, so un-swapped is empty. Swapped is the same
 		// case (symmetric), also empty. Validate must reject.
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -823,7 +817,7 @@ func TestAmountIntervalClaimValidateExtra(t *testing.T) {
 	})
 	t.Run("single_point_default_flags_valid", func(t *testing.T) {
 		t.Parallel()
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from,
@@ -841,7 +835,7 @@ func TestAmountIntervalClaimValidateExtra(t *testing.T) {
 		intAmount := document.Amount("10")
 		fineP := 1.0
 		coarseP := 10.0
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &intAmount,
@@ -862,7 +856,7 @@ func TestAmountIntervalClaimValidateExtra(t *testing.T) {
 		from11 := document.Amount("11")
 		to10 := document.Amount("10")
 		prec := 1.0
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from11,
@@ -882,7 +876,7 @@ func TestAmountIntervalClaimValidateExtra(t *testing.T) {
 		from11 := document.Amount("11")
 		to10 := document.Amount("10")
 		prec := 1.0
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 			CoreClaim:     core,
 			Prop:          ref,
 			From:          &from11,
@@ -953,7 +947,7 @@ func TestAmountIntervalClaimValidateNegativePrecision(t *testing.T) {
 	posP := 0.1
 
 	// Invalid: negative FromPrecision.
-	c := &document.AmountIntervalClaim{ //nolint:exhaustruct
+	c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     core,
 		Prop:          ref,
 		From:          &from,
@@ -964,7 +958,7 @@ func TestAmountIntervalClaimValidateNegativePrecision(t *testing.T) {
 	assert.EqualError(t, c.Validate(), "FromPrecision must be finite positive number")
 
 	// Invalid: negative ToPrecision.
-	c = &document.AmountIntervalClaim{ //nolint:exhaustruct
+	c = &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
 		CoreClaim:     core,
 		Prop:          ref,
 		From:          &from,
@@ -1014,25 +1008,23 @@ func TestCoreClaimAddDuplicateID(t *testing.T) {
 
 	subID := identifier.New()
 	claim := &document.NoneClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: 1.0,
-		},
-		Prop: document.Reference{ID: identifier.New()},
+		ID:         identifier.New(),
+		Confidence: 1.0,
+		Prop:       document.Reference{ID: identifier.New()},
 	}
 
 	errE := claim.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: subID, Confidence: 1.0},
-		Prop:      document.Reference{ID: identifier.New()},
-		String:    "first",
+		ID: subID, Confidence: 1.0,
+		Prop:   document.Reference{ID: identifier.New()},
+		String: "first",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 
 	// Adding with same ID should fail.
 	errE = claim.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: subID, Confidence: 1.0},
-		Prop:      document.Reference{ID: identifier.New()},
-		String:    "duplicate",
+		ID: subID, Confidence: 1.0,
+		Prop:   document.Reference{ID: identifier.New()},
+		String: "duplicate",
 	})
 	assert.EqualError(t, errE, "claim with ID already exists")
 }
@@ -1042,16 +1034,14 @@ func TestCoreClaimValidateWithInvalidSub(t *testing.T) {
 	t.Parallel()
 
 	claim := &document.NoneClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: 1.0,
-			Sub: &document.ClaimTypes{
-				String: document.StringClaims{
-					{
-						CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-						Prop:      document.Reference{ID: identifier.New()},
-						String:    "", // Invalid: empty string.
-					},
+		ID:         identifier.New(),
+		Confidence: 1.0,
+		Sub: &document.ClaimTypes{
+			String: document.StringClaims{
+				{
+					ID: identifier.New(), Confidence: 1.0,
+					Prop:   document.Reference{ID: identifier.New()},
+					String: "", // Invalid: empty string.
 				},
 			},
 		},
@@ -1075,22 +1065,22 @@ func TestClaimTypesGet(t *testing.T) {
 	ct := &document.ClaimTypes{
 		Identifier: document.IdentifierClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: id1, Confidence: 0.5},
-				Prop:      document.Reference{ID: prop1},
-				Value:     "v1",
+				ID: id1, Confidence: 0.5,
+				Prop:  document.Reference{ID: prop1},
+				Value: "v1",
 			},
 		},
 		String: document.StringClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: id2, Confidence: 1.0},
-				Prop:      document.Reference{ID: prop1},
-				String:    "s1",
+				ID: id2, Confidence: 1.0,
+				Prop:   document.Reference{ID: prop1},
+				String: "s1",
 			},
 		},
 		None: document.NoneClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: id3, Confidence: 0.75},
-				Prop:      document.Reference{ID: prop2},
+				ID: id3, Confidence: 0.75,
+				Prop: document.Reference{ID: prop2},
 			},
 		},
 	}
@@ -1121,16 +1111,16 @@ func TestClaimTypesGetByID(t *testing.T) {
 	ct := &document.ClaimTypes{
 		Identifier: document.IdentifierClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: id1, Confidence: 1.0},
-				Prop:      document.Reference{ID: identifier.New()},
-				Value:     "val",
+				ID: id1, Confidence: 1.0,
+				Prop:  document.Reference{ID: identifier.New()},
+				Value: "val",
 			},
 		},
 		HTML: document.HTMLClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: id2, Confidence: 0.5},
-				Prop:      document.Reference{ID: identifier.New()},
-				HTML:      "<p>hi</p>",
+				ID: id2, Confidence: 0.5,
+				Prop: document.Reference{ID: identifier.New()},
+				HTML: "<p>hi</p>",
 			},
 		},
 	}
@@ -1156,14 +1146,14 @@ func TestClaimTypesRemove(t *testing.T) {
 	ct := &document.ClaimTypes{
 		String: document.StringClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: id1, Confidence: 1.0},
-				Prop:      document.Reference{ID: prop},
-				String:    "s1",
+				ID: id1, Confidence: 1.0,
+				Prop:   document.Reference{ID: prop},
+				String: "s1",
 			},
 			{
-				CoreClaim: document.CoreClaim{ID: id2, Confidence: 0.5},
-				Prop:      document.Reference{ID: prop},
-				String:    "s2",
+				ID: id2, Confidence: 0.5,
+				Prop:   document.Reference{ID: prop},
+				String: "s2",
 			},
 		},
 	}
@@ -1183,13 +1173,13 @@ func TestClaimTypesRemoveByID(t *testing.T) {
 	ct := &document.ClaimTypes{
 		Amount: document.AmountClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: id1, Confidence: 1.0},
+				ID: id1, Confidence: 1.0,
 				Prop:      document.Reference{ID: identifier.New()},
 				Amount:    "42",
 				Precision: 1,
 			},
 			{
-				CoreClaim: document.CoreClaim{ID: id2, Confidence: 0.5},
+				ID: id2, Confidence: 0.5,
 				Prop:      document.Reference{ID: identifier.New()},
 				Amount:    "100",
 				Precision: 1,
@@ -1216,15 +1206,15 @@ func TestClaimTypesGetWithAllTypes(t *testing.T) {
 	ct := &document.ClaimTypes{
 		Amount: document.AmountClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
+				ID: identifier.New(), Confidence: 1.0,
 				Prop:      document.Reference{ID: prop},
 				Amount:    "42",
 				Precision: 1,
 			},
 		},
 		AmountInterval: document.AmountIntervalClaims{
-			{ //nolint:exhaustruct
-				CoreClaim:   document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
+			{ //nolint:exhaustruct_v5
+				ID: identifier.New(), Confidence: 1.0,
 				Prop:        document.Reference{ID: prop},
 				FromIsNone:  true,
 				ToIsUnknown: true,
@@ -1232,15 +1222,15 @@ func TestClaimTypesGetWithAllTypes(t *testing.T) {
 		},
 		Time: document.TimeClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
+				ID: identifier.New(), Confidence: 1.0,
 				Prop:      document.Reference{ID: prop},
 				Time:      ts,
 				Precision: document.TimePrecisionYear,
 			},
 		},
 		TimeInterval: document.TimeIntervalClaims{
-			{ //nolint:exhaustruct
-				CoreClaim:   document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
+			{ //nolint:exhaustruct_v5
+				ID: identifier.New(), Confidence: 1.0,
 				Prop:        document.Reference{ID: prop},
 				FromIsNone:  true,
 				ToIsUnknown: true,
@@ -1248,28 +1238,28 @@ func TestClaimTypesGetWithAllTypes(t *testing.T) {
 		},
 		Link: document.LinkClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-				Prop:      document.Reference{ID: prop},
-				IRI:       "https://example.com",
+				ID: identifier.New(), Confidence: 1.0,
+				Prop: document.Reference{ID: prop},
+				IRI:  "https://example.com",
 			},
 		},
 		Reference: document.ReferenceClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-				Prop:      document.Reference{ID: prop},
-				To:        document.Reference{ID: identifier.New()},
+				ID: identifier.New(), Confidence: 1.0,
+				Prop: document.Reference{ID: prop},
+				To:   document.Reference{ID: identifier.New()},
 			},
 		},
 		Has: document.HasClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-				Prop:      document.Reference{ID: prop},
+				ID: identifier.New(), Confidence: 1.0,
+				Prop: document.Reference{ID: prop},
 			},
 		},
 		Unknown: document.UnknownClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-				Prop:      document.Reference{ID: prop},
+				ID: identifier.New(), Confidence: 1.0,
+				Prop: document.Reference{ID: prop},
 			},
 		},
 	}
@@ -1287,14 +1277,14 @@ func TestGetBestClaimOfType(t *testing.T) {
 	ct := &document.ClaimTypes{
 		String: document.StringClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 0.5},
-				Prop:      document.Reference{ID: prop},
-				String:    "low",
+				ID: identifier.New(), Confidence: 0.5,
+				Prop:   document.Reference{ID: prop},
+				String: "low",
 			},
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-				Prop:      document.Reference{ID: prop},
-				String:    "high",
+				ID: identifier.New(), Confidence: 1.0,
+				Prop:   document.Reference{ID: prop},
+				String: "high",
 			},
 		},
 	}
@@ -1311,9 +1301,9 @@ func TestGetBestClaimOfType(t *testing.T) {
 // stringClaimWithConfidence builds a string claim of the given property, said with the given confidence.
 func stringClaimWithConfidence(prop identifier.Identifier, value string, confidence document.Confidence) document.StringClaim {
 	return document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: confidence},
-		Prop:      document.Reference{ID: prop},
-		String:    value,
+		ID: identifier.New(), Confidence: confidence,
+		Prop:   document.Reference{ID: prop},
+		String: value,
 	}
 }
 
@@ -1409,19 +1399,19 @@ func TestGetClaimsOfTypeWithConfidence(t *testing.T) {
 	ct := &document.ClaimTypes{
 		String: document.StringClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 0.3},
-				Prop:      document.Reference{ID: prop},
-				String:    "low",
+				ID: identifier.New(), Confidence: 0.3,
+				Prop:   document.Reference{ID: prop},
+				String: "low",
 			},
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 0.8},
-				Prop:      document.Reference{ID: prop},
-				String:    "high",
+				ID: identifier.New(), Confidence: 0.8,
+				Prop:   document.Reference{ID: prop},
+				String: "high",
 			},
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-				Prop:      document.Reference{ID: prop},
-				String:    "top",
+				ID: identifier.New(), Confidence: 1.0,
+				Prop:   document.Reference{ID: prop},
+				String: "top",
 			},
 		},
 	}
@@ -1457,45 +1447,39 @@ func TestGetClaimsListsOfType(t *testing.T) {
 	ct := &document.ClaimTypes{
 		String: document.StringClaims{
 			{
-				CoreClaim: document.CoreClaim{
-					ID: identifier.New(), Confidence: 1.0,
-					Sub: &document.ClaimTypes{
-						Identifier: document.IdentifierClaims{
-							{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0}, Prop: document.Reference{ID: listProp}, Value: listA.String()},
-						},
-						Amount: document.AmountClaims{
-							{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0}, Prop: document.Reference{ID: orderProp}, Amount: "2", Precision: 1},
-						},
+				ID: identifier.New(), Confidence: 1.0,
+				Sub: &document.ClaimTypes{
+					Identifier: document.IdentifierClaims{
+						{ID: identifier.New(), Confidence: 1.0, Prop: document.Reference{ID: listProp}, Value: listA.String()},
+					},
+					Amount: document.AmountClaims{
+						{ID: identifier.New(), Confidence: 1.0, Prop: document.Reference{ID: orderProp}, Amount: "2", Precision: 1},
 					},
 				},
 				Prop:   document.Reference{ID: prop},
 				String: "a2",
 			},
 			{
-				CoreClaim: document.CoreClaim{
-					ID: identifier.New(), Confidence: 1.0,
-					Sub: &document.ClaimTypes{
-						Identifier: document.IdentifierClaims{
-							{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0}, Prop: document.Reference{ID: listProp}, Value: listA.String()},
-						},
-						Amount: document.AmountClaims{
-							{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0}, Prop: document.Reference{ID: orderProp}, Amount: "1", Precision: 1},
-						},
+				ID: identifier.New(), Confidence: 1.0,
+				Sub: &document.ClaimTypes{
+					Identifier: document.IdentifierClaims{
+						{ID: identifier.New(), Confidence: 1.0, Prop: document.Reference{ID: listProp}, Value: listA.String()},
+					},
+					Amount: document.AmountClaims{
+						{ID: identifier.New(), Confidence: 1.0, Prop: document.Reference{ID: orderProp}, Amount: "1", Precision: 1},
 					},
 				},
 				Prop:   document.Reference{ID: prop},
 				String: "a1",
 			},
 			{
-				CoreClaim: document.CoreClaim{
-					ID: identifier.New(), Confidence: 1.0,
-					Sub: &document.ClaimTypes{
-						Identifier: document.IdentifierClaims{
-							{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0}, Prop: document.Reference{ID: listProp}, Value: listB.String()},
-						},
-						Amount: document.AmountClaims{
-							{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0}, Prop: document.Reference{ID: orderProp}, Amount: "1", Precision: 1},
-						},
+				ID: identifier.New(), Confidence: 1.0,
+				Sub: &document.ClaimTypes{
+					Identifier: document.IdentifierClaims{
+						{ID: identifier.New(), Confidence: 1.0, Prop: document.Reference{ID: listProp}, Value: listB.String()},
+					},
+					Amount: document.AmountClaims{
+						{ID: identifier.New(), Confidence: 1.0, Prop: document.Reference{ID: orderProp}, Amount: "1", Precision: 1},
 					},
 				},
 				Prop:   document.Reference{ID: prop},
@@ -1526,22 +1510,22 @@ func TestGetClaimsListsOfType(t *testing.T) {
 func stringClaimInList(prop identifier.Identifier, value, list, order string) document.StringClaim {
 	sub := &document.ClaimTypes{
 		Identifier: document.IdentifierClaims{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0}, Prop: document.Reference{ID: internalCore.ListPropID}, Value: list},
+			{ID: identifier.New(), Confidence: 1.0, Prop: document.Reference{ID: internalCore.ListPropID}, Value: list},
 		},
 	}
 	if order != "" {
 		sub.Amount = document.AmountClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-				Prop:      document.Reference{ID: internalCore.OrderInListPropID},
-				Amount:    document.Amount(order), Precision: 1,
+				ID: identifier.New(), Confidence: 1.0,
+				Prop:   document.Reference{ID: internalCore.OrderInListPropID},
+				Amount: document.Amount(order), Precision: 1,
 			},
 		}
 	}
 	return document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0, Sub: sub},
-		Prop:      document.Reference{ID: prop},
-		String:    value,
+		ID: identifier.New(), Confidence: 1.0, Sub: sub,
+		Prop:   document.Reference{ID: prop},
+		String: value,
 	}
 }
 
@@ -1585,14 +1569,14 @@ func TestGetClaimsListsOfTypeNoList(t *testing.T) {
 	ct := &document.ClaimTypes{
 		String: document.StringClaims{
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-				Prop:      document.Reference{ID: prop},
-				String:    "no-list-1",
+				ID: identifier.New(), Confidence: 1.0,
+				Prop:   document.Reference{ID: prop},
+				String: "no-list-1",
 			},
 			{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 0.8},
-				Prop:      document.Reference{ID: prop},
-				String:    "no-list-2",
+				ID: identifier.New(), Confidence: 0.8,
+				Prop:   document.Reference{ID: prop},
+				String: "no-list-2",
 			},
 		},
 	}
@@ -1626,16 +1610,14 @@ func TestCoreClaimGetRemove(t *testing.T) {
 	subID := identifier.New()
 
 	claim := &document.NoneClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: 1.0,
-			Sub: &document.ClaimTypes{
-				String: document.StringClaims{
-					{
-						CoreClaim: document.CoreClaim{ID: subID, Confidence: 0.8},
-						Prop:      document.Reference{ID: subProp},
-						String:    "sub",
-					},
+		ID:         identifier.New(),
+		Confidence: 1.0,
+		Sub: &document.ClaimTypes{
+			String: document.StringClaims{
+				{
+					ID: subID, Confidence: 0.8,
+					Prop:   document.Reference{ID: subProp},
+					String: "sub",
 				},
 			},
 		},
@@ -1662,11 +1644,9 @@ func TestCoreClaimGetRemoveNoSub(t *testing.T) {
 	t.Parallel()
 
 	claim := &document.NoneClaim{
-		CoreClaim: document.CoreClaim{
-			ID:         identifier.New(),
-			Confidence: 1.0,
-		},
-		Prop: document.Reference{ID: identifier.New()},
+		ID:         identifier.New(),
+		Confidence: 1.0,
+		Prop:       document.Reference{ID: identifier.New()},
 	}
 
 	got := claim.Get(identifier.New())
@@ -1692,12 +1672,12 @@ func TestRemoveByIDSubClaim(t *testing.T) {
 
 	docBase := []string{"testdoc"}
 	doc := document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.From(docBase...), Base: docBase},
+		ID: identifier.From(docBase...), Base: docBase,
 	}
 
 	errE := doc.Add(&document.NoneClaim{
-		CoreClaim: document.CoreClaim{ID: topID, Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
+		ID: topID, Confidence: 1.0,
+		Prop: document.Reference{ID: prop},
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 
@@ -1705,9 +1685,9 @@ func TestRemoveByIDSubClaim(t *testing.T) {
 	require.NotNil(t, topClaim)
 
 	errE = topClaim.Add(&document.StringClaim{
-		CoreClaim: document.CoreClaim{ID: subID, Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
-		String:    "sub value",
+		ID: subID, Confidence: 1.0,
+		Prop:   document.Reference{ID: prop},
+		String: "sub value",
 	})
 	require.NoError(t, errE, "% -+#.1v", errE)
 
@@ -1733,17 +1713,17 @@ func TestClaimEqualityKey(t *testing.T) {
 	sub := func(value string) *document.ClaimTypes {
 		return &document.ClaimTypes{
 			Identifier: document.IdentifierClaims{{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence},
-				Prop:      prop,
-				Value:     value,
+				ID: identifier.New(), Confidence: document.HighConfidence,
+				Prop:  prop,
+				Value: value,
 			}},
 		}
 	}
 	claim := func(value string, subClaims *document.ClaimTypes) *document.StringClaim {
 		return &document.StringClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: document.HighConfidence, Sub: subClaims},
-			Prop:      prop,
-			String:    value,
+			ID: identifier.New(), Confidence: document.HighConfidence, Sub: subClaims,
+			Prop:   prop,
+			String: value,
 		}
 	}
 

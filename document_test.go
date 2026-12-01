@@ -7,7 +7,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"gitlab.com/tozd/identifier"
-	"gitlab.com/tozd/waf"
 
 	"gitlab.com/peerdb/peerdb"
 	"gitlab.com/peerdb/peerdb/auth"
@@ -19,7 +18,7 @@ import (
 func newTestDoc() *document.D {
 	base := []string{"test", identifier.New().String()}
 	return &document.D{
-		CoreDocument: document.CoreDocument{ID: identifier.From(base...), Base: base},
+		ID: identifier.From(base...), Base: base,
 	}
 }
 
@@ -35,11 +34,9 @@ func TestListReadableDocuments(t *testing.T) {
 		globals = g
 		g.Sites = []internalSite.Site{
 			{
-				Site: waf.Site{
-					Domain:   "localhost",
-					CertFile: "",
-					KeyFile:  "",
-				},
+				Domain:               "localhost",
+				CertFile:             "",
+				KeyFile:              "",
 				Build:                nil,
 				IndexPrefix:          "",
 				Schema:               "",
@@ -142,11 +139,9 @@ func TestDocumentListGetAPIRequiresBulkRead(t *testing.T) {
 			ts, service := startTestServer(t, func(g *peerdb.Globals, _ *peerdb.ServeCommand) {
 				g.Sites = []internalSite.Site{
 					{
-						Site: waf.Site{
-							Domain:   "localhost",
-							CertFile: "",
-							KeyFile:  "",
-						},
+						Domain:               "localhost",
+						CertFile:             "",
+						KeyFile:              "",
 						Build:                nil,
 						IndexPrefix:          "",
 						Schema:               "",

@@ -65,7 +65,7 @@ type revocationStore struct {
 // the per-site schema when Init/IsRevoked/Revoke run outside of a
 // WAF-routed request.
 func newRevocationStore(dbpool *pgxpool.Pool) *revocationStore {
-	return &revocationStore{ //nolint:exhaustruct // mu is a zero-value sync.Mutex.
+	return &revocationStore{ //nolint:exhaustruct_v5 // mu is a zero-value sync.Mutex.
 		DBPool: dbpool,
 		items:  map[string]revocationCacheEntry{},
 		Now:    time.Now,

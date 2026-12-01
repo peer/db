@@ -20,14 +20,14 @@ import (
 
 // relDoc builds an indexable document carrying only the given rel records.
 func relDoc(id string, records internalSearch.RelClaims) internalSearch.Document {
-	return claimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct
+	return claimsDoc(id, internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: records,
 	})
 }
 
 // relSub builds a Sub container holding only the given rel records.
 func relSub(records ...internalSearch.RelClaim) *internalSearch.ClaimTypes {
-	return &internalSearch.ClaimTypes{ //nolint:exhaustruct
+	return &internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Rel: records,
 	}
 }
@@ -201,8 +201,8 @@ func TestRefFilterGetIntegration(t *testing.T) {
 	refreshIndex(t, ctx, esClient, index)
 
 	// Create a session with a ref filter so we can look up the filter by ID.
-	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	session := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop: []identifier.Identifier{refProp},
 			Ref: &search.RefFilter{
 				To:     []search.ToValue{{ID: target1}},
@@ -315,11 +315,11 @@ func TestRefFilterGetMissingUniverseRuleIntegration(t *testing.T) {
 	// A doc with a ref claim for the property.
 	indexDocument(t, ctx, esClient, index, relDoc("refDoc1", internalSearch.RelClaims{refRecord(refProp, target1, nil)}))
 	// A doc stating the property only as an amount claim: not missing, counted in otherTypes.
-	indexDocument(t, ctx, esClient, index, claimsDoc("amountDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("amountDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Amount: internalSearch.AmountClaims{amountRecord(refProp, nil, &amountFrom, &amountTo, nil)},
 	}))
 	// A doc stating the property only as a time claim: not missing, counted in otherTypes.
-	indexDocument(t, ctx, esClient, index, claimsDoc("timeDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct
+	indexDocument(t, ctx, esClient, index, claimsDoc("timeDoc", internalSearch.ClaimTypes{ //nolint:exhaustruct_v5
 		Time: internalSearch.TimeClaims{timeRecord(refProp, &timeFrom, &timeTo, nil)},
 	}))
 	// A doc with no claim for the property at all: the only missing one.
@@ -567,8 +567,8 @@ func TestRefFilterDirectIntegration(t *testing.T) {
 
 	// Filter selections compile only through the session query. The "direct" selection selects exactly the
 	// artist-only documents (most-specific artist), none of the painters or sculptors.
-	directSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	directSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop: []identifier.Identifier{refProp},
 			Ref:  &search.RefFilter{To: nil, Direct: []search.ToValue{{ID: artist}}},
 		}},
@@ -576,8 +576,8 @@ func TestRefFilterDirectIntegration(t *testing.T) {
 	assert.ElementsMatch(t, []string{artistDoc1.String(), artistDoc2.String(), artistDoc3.String()}, hitIDs(directSession.ToQuery(nil)))
 
 	// The plain value selection selects every artist, painters and sculptors included.
-	toSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct
-		Filters: []search.Filter{{ //nolint:exhaustruct
+	toSession := createSession(t, ctx, search.SessionData{ //nolint:exhaustruct_v5
+		Filters: []search.Filter{{ //nolint:exhaustruct_v5
 			Prop: []identifier.Identifier{refProp},
 			Ref:  &search.RefFilter{To: []search.ToValue{{ID: artist}}, Direct: nil},
 		}},
@@ -1550,12 +1550,12 @@ func TestRefFilterGetSubRefChildCountAtLeastIntegration(t *testing.T) {
 		childRecord(identifier.From("smallChild2"), smallParent),
 	)
 	indexDocument(t, ctx, esClient, index, relDoc("childCountDoc1", internalSearch.RelClaims{
-		refRecord(locationProp, venue, &internalSearch.ClaimTypes{Rel: records}), //nolint:exhaustruct
+		refRecord(locationProp, venue, &internalSearch.ClaimTypes{Rel: records}), //nolint:exhaustruct_v5
 	}))
 	// A second document referencing only the two parents lifts them above the children in the
 	// document-count ordering, so both are within the value list cap.
 	indexDocument(t, ctx, esClient, index, relDoc("childCountDoc2", internalSearch.RelClaims{
-		refRecord(locationProp, venue, &internalSearch.ClaimTypes{Rel: internalSearch.RelClaims{ //nolint:exhaustruct
+		refRecord(locationProp, venue, &internalSearch.ClaimTypes{Rel: internalSearch.RelClaims{ //nolint:exhaustruct_v5
 			refRecord(artistProp, bigParent, nil), refRecord(artistProp, smallParent, nil),
 		}}),
 	}))

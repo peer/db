@@ -557,7 +557,7 @@ func (s *Service) DocumentCreatePostAPI(w http.ResponseWriter, req *http.Request
 	// The session's initial document state: the seed changes are validated and applied to it
 	// before anything is appended to the session, so a misbehaving seed hook fails early.
 	changesetBase := append(slices.Clone(docBase), "SESSION", session.String())
-	doc := &document.D{CoreDocument: document.CoreDocument{ID: identifier.From(docBase...), Base: docBase}}
+	doc := &document.D{ID: identifier.From(docBase...), Base: docBase}
 	errE = seedChanges.ValidateAndApply(doc, changesetBase, 0)
 	if errE != nil {
 		// Attempt to discard the session to cleanup.

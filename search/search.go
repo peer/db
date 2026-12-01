@@ -782,7 +782,7 @@ func ResultsGet(
 	} else {
 		results = make([]Result, 0, len(res.Hits.Hits))
 		for _, hit := range res.Hits.Hits {
-			results = append(results, Result{ID: *hit.Id_}) //nolint:exhaustruct
+			results = append(results, Result{ID: *hit.Id_}) //nolint:exhaustruct_v5
 		}
 	}
 

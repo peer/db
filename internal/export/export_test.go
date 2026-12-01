@@ -27,10 +27,6 @@ var (
 	langSL = identifier.From("test", "lang", "sl")
 )
 
-func ptrID(id identifier.Identifier) *identifier.Identifier {
-	return &id
-}
-
 func ref(id identifier.Identifier) document.Reference {
 	return document.Reference{ID: id}
 }
@@ -112,7 +108,7 @@ func TestResolveIDs_Error(t *testing.T) {
 }
 
 func seg(id identifier.Identifier) export.PathSegment {
-	return export.PathSegment{ID: ptrID(id), Recursive: false}
+	return export.PathSegment{ID: new(id), Recursive: false}
 }
 
 func wildSeg() export.PathSegment {
@@ -483,34 +479,34 @@ func TestClaimValue_AllTypes(t *testing.T) {
 		{
 			"identifier",
 			&document.IdentifierClaim{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
-				Prop:      ref(internalCore.NamePropID),
-				Value:     "Q42",
+				ID: identifier.New(), Confidence: 1, Sub: nil,
+				Prop:  ref(internalCore.NamePropID),
+				Value: "Q42",
 			},
 			"Q42",
 		},
 		{
 			"string",
 			&document.StringClaim{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
-				Prop:      ref(internalCore.NamePropID),
-				String:    "hello",
+				ID: identifier.New(), Confidence: 1, Sub: nil,
+				Prop:   ref(internalCore.NamePropID),
+				String: "hello",
 			},
 			"hello",
 		},
 		{
 			"html",
 			&document.HTMLClaim{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
-				Prop:      ref(internalCore.NamePropID),
-				HTML:      "<b>bold</b>",
+				ID: identifier.New(), Confidence: 1, Sub: nil,
+				Prop: ref(internalCore.NamePropID),
+				HTML: "<b>bold</b>",
 			},
 			"<b>bold</b>",
 		},
 		{
 			"amount",
 			&document.AmountClaim{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+				ID: identifier.New(), Confidence: 1, Sub: nil,
 				Prop:      ref(internalCore.NamePropID),
 				Amount:    amount,
 				Precision: 1,
@@ -520,7 +516,7 @@ func TestClaimValue_AllTypes(t *testing.T) {
 		{
 			"time",
 			&document.TimeClaim{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+				ID: identifier.New(), Confidence: 1, Sub: nil,
 				Prop:      ref(internalCore.NamePropID),
 				Time:      ti,
 				Precision: document.TimePrecisionSecond,
@@ -530,42 +526,42 @@ func TestClaimValue_AllTypes(t *testing.T) {
 		{
 			"link",
 			&document.LinkClaim{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
-				Prop:      ref(internalCore.NamePropID),
-				IRI:       "https://example.com",
+				ID: identifier.New(), Confidence: 1, Sub: nil,
+				Prop: ref(internalCore.NamePropID),
+				IRI:  "https://example.com",
 			},
 			"https://example.com",
 		},
 		{
 			"reference",
 			&document.ReferenceClaim{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
-				Prop:      ref(internalCore.NamePropID),
-				To:        ref(docID1),
+				ID: identifier.New(), Confidence: 1, Sub: nil,
+				Prop: ref(internalCore.NamePropID),
+				To:   ref(docID1),
 			},
 			docID1.String(),
 		},
 		{
 			"none",
 			&document.NoneClaim{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
-				Prop:      ref(internalCore.NamePropID),
+				ID: identifier.New(), Confidence: 1, Sub: nil,
+				Prop: ref(internalCore.NamePropID),
 			},
 			export.NoneValue,
 		},
 		{
 			"unknown",
 			&document.UnknownClaim{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
-				Prop:      ref(internalCore.NamePropID),
+				ID: identifier.New(), Confidence: 1, Sub: nil,
+				Prop: ref(internalCore.NamePropID),
 			},
 			export.UnknownValue,
 		},
 		{
 			"has",
 			&document.HasClaim{
-				CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
-				Prop:      ref(internalCore.NamePropID),
+				ID: identifier.New(), Confidence: 1, Sub: nil,
+				Prop: ref(internalCore.NamePropID),
 			},
 			"",
 		},
@@ -584,17 +580,9 @@ func ptrAmount(s string) *document.Amount {
 	return &a
 }
 
-func ptrFloat(f float64) *float64 {
-	return &f
-}
-
 func ptrTime(s string) *document.Time {
 	t := document.Time(s)
 	return &t
-}
-
-func ptrTimePrecision(p document.TimePrecision) *document.TimePrecision {
-	return &p
 }
 
 func TestFormatAmountInterval(t *testing.T) {
@@ -607,71 +595,71 @@ func TestFormatAmountInterval(t *testing.T) {
 	}{
 		{
 			"closed",
-			&document.AmountIntervalClaim{ //nolint:exhaustruct
-				CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+			&document.AmountIntervalClaim{ //nolint:exhaustruct_v5
+				ID: identifier.New(), Confidence: 1, Sub: nil,
 				Prop:          ref(internalCore.NamePropID),
 				From:          ptrAmount("1"),
-				FromPrecision: ptrFloat(1),
+				FromPrecision: new(float64(1)),
 				To:            ptrAmount("10"),
-				ToPrecision:   ptrFloat(1),
+				ToPrecision:   new(float64(1)),
 			},
 			"[1, 10]",
 		},
 		{
 			"closed open",
-			&document.AmountIntervalClaim{ //nolint:exhaustruct
-				CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+			&document.AmountIntervalClaim{ //nolint:exhaustruct_v5
+				ID: identifier.New(), Confidence: 1, Sub: nil,
 				Prop:          ref(internalCore.NamePropID),
 				From:          ptrAmount("1"),
-				FromPrecision: ptrFloat(1),
+				FromPrecision: new(float64(1)),
 				To:            ptrAmount("10"),
-				ToPrecision:   ptrFloat(1),
+				ToPrecision:   new(float64(1)),
 				ToIsOpen:      true,
 			},
 			"[1, 10)",
 		},
 		{
 			"open closed",
-			&document.AmountIntervalClaim{ //nolint:exhaustruct
-				CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+			&document.AmountIntervalClaim{ //nolint:exhaustruct_v5
+				ID: identifier.New(), Confidence: 1, Sub: nil,
 				Prop:          ref(internalCore.NamePropID),
 				From:          ptrAmount("1"),
-				FromPrecision: ptrFloat(1),
+				FromPrecision: new(float64(1)),
 				FromIsOpen:    true,
 				To:            ptrAmount("10"),
-				ToPrecision:   ptrFloat(1),
+				ToPrecision:   new(float64(1)),
 			},
 			"(1, 10]",
 		},
 		{
 			"to none",
-			&document.AmountIntervalClaim{ //nolint:exhaustruct
-				CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+			&document.AmountIntervalClaim{ //nolint:exhaustruct_v5
+				ID: identifier.New(), Confidence: 1, Sub: nil,
 				Prop:          ref(internalCore.NamePropID),
 				From:          ptrAmount("1"),
-				FromPrecision: ptrFloat(1),
+				FromPrecision: new(float64(1)),
 				ToIsNone:      true,
 			},
 			"[1, " + export.NoneValue + "]",
 		},
 		{
 			"from unknown",
-			&document.AmountIntervalClaim{ //nolint:exhaustruct
-				CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+			&document.AmountIntervalClaim{ //nolint:exhaustruct_v5
+				ID: identifier.New(), Confidence: 1, Sub: nil,
 				Prop:          ref(internalCore.NamePropID),
 				FromIsUnknown: true,
 				To:            ptrAmount("5"),
-				ToPrecision:   ptrFloat(1),
+				ToPrecision:   new(float64(1)),
 			},
 			"[" + export.UnknownValue + ", 5]",
 		},
 		{
 			"to unknown",
-			&document.AmountIntervalClaim{ //nolint:exhaustruct
-				CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+			&document.AmountIntervalClaim{ //nolint:exhaustruct_v5
+				ID: identifier.New(), Confidence: 1, Sub: nil,
 				Prop:          ref(internalCore.NamePropID),
 				From:          ptrAmount("1"),
-				FromPrecision: ptrFloat(1),
+				FromPrecision: new(float64(1)),
 				ToIsUnknown:   true,
 			},
 			"[1, " + export.UnknownValue + "]",
@@ -698,33 +686,33 @@ func TestFormatTimeInterval(t *testing.T) {
 	}{
 		{
 			"closed",
-			&document.TimeIntervalClaim{ //nolint:exhaustruct
-				CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+			&document.TimeIntervalClaim{ //nolint:exhaustruct_v5
+				ID: identifier.New(), Confidence: 1, Sub: nil,
 				Prop:          ref(internalCore.NamePropID),
 				From:          ptrTime("2020-01-01 00:00:00"),
-				FromPrecision: ptrTimePrecision(document.TimePrecisionSecond),
+				FromPrecision: new(document.TimePrecisionSecond),
 				To:            ptrTime("2025-01-01 00:00:00"),
-				ToPrecision:   ptrTimePrecision(document.TimePrecisionSecond),
+				ToPrecision:   new(document.TimePrecisionSecond),
 			},
 			"[2020-01-01 00:00:00, 2025-01-01 00:00:00]",
 		},
 		{
 			"open closed",
-			&document.TimeIntervalClaim{ //nolint:exhaustruct
-				CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+			&document.TimeIntervalClaim{ //nolint:exhaustruct_v5
+				ID: identifier.New(), Confidence: 1, Sub: nil,
 				Prop:          ref(internalCore.NamePropID),
 				From:          ptrTime("2020-01-01 00:00:00"),
-				FromPrecision: ptrTimePrecision(document.TimePrecisionSecond),
+				FromPrecision: new(document.TimePrecisionSecond),
 				FromIsOpen:    true,
 				To:            ptrTime("2025-01-01 00:00:00"),
-				ToPrecision:   ptrTimePrecision(document.TimePrecisionSecond),
+				ToPrecision:   new(document.TimePrecisionSecond),
 			},
 			"(2020-01-01 00:00:00, 2025-01-01 00:00:00]",
 		},
 		{
 			"from none to none",
-			&document.TimeIntervalClaim{ //nolint:exhaustruct
-				CoreClaim:  document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+			&document.TimeIntervalClaim{ //nolint:exhaustruct_v5
+				ID: identifier.New(), Confidence: 1, Sub: nil,
 				Prop:       ref(internalCore.NamePropID),
 				FromIsNone: true,
 				ToIsNone:   true,
@@ -733,22 +721,22 @@ func TestFormatTimeInterval(t *testing.T) {
 		},
 		{
 			"from unknown",
-			&document.TimeIntervalClaim{ //nolint:exhaustruct
-				CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+			&document.TimeIntervalClaim{ //nolint:exhaustruct_v5
+				ID: identifier.New(), Confidence: 1, Sub: nil,
 				Prop:          ref(internalCore.NamePropID),
 				FromIsUnknown: true,
 				To:            ptrTime("2025-01-01 00:00:00"),
-				ToPrecision:   ptrTimePrecision(document.TimePrecisionSecond),
+				ToPrecision:   new(document.TimePrecisionSecond),
 			},
 			"[" + export.UnknownValue + ", 2025-01-01 00:00:00]",
 		},
 		{
 			"to unknown",
-			&document.TimeIntervalClaim{ //nolint:exhaustruct
-				CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+			&document.TimeIntervalClaim{ //nolint:exhaustruct_v5
+				ID: identifier.New(), Confidence: 1, Sub: nil,
 				Prop:          ref(internalCore.NamePropID),
 				From:          ptrTime("2020-01-01 00:00:00"),
-				FromPrecision: ptrTimePrecision(document.TimePrecisionSecond),
+				FromPrecision: new(document.TimePrecisionSecond),
 				ToIsUnknown:   true,
 			},
 			"[2020-01-01 00:00:00, " + export.UnknownValue + "]",
@@ -768,12 +756,12 @@ func TestFormatTimeInterval(t *testing.T) {
 func TestFormatTimeBound_Unknown(t *testing.T) {
 	t.Parallel()
 
-	c := &document.TimeIntervalClaim{ //nolint:exhaustruct
-		CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+	c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
+		ID: identifier.New(), Confidence: 1, Sub: nil,
 		Prop:          ref(internalCore.NamePropID),
 		FromIsUnknown: true,
 		To:            ptrTime("2025-01-01 00:00:00"),
-		ToPrecision:   ptrTimePrecision(document.TimePrecisionSecond),
+		ToPrecision:   new(document.TimePrecisionSecond),
 	}
 	errE := c.Validate()
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -783,11 +771,11 @@ func TestFormatTimeBound_Unknown(t *testing.T) {
 func TestFormatTimeBound_ToUnknown(t *testing.T) {
 	t.Parallel()
 
-	c := &document.TimeIntervalClaim{ //nolint:exhaustruct
-		CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil},
+	c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
+		ID: identifier.New(), Confidence: 1, Sub: nil,
 		Prop:          ref(internalCore.NamePropID),
 		From:          ptrTime("2020-01-01 00:00:00"),
-		FromPrecision: ptrTimePrecision(document.TimePrecisionSecond),
+		FromPrecision: new(document.TimePrecisionSecond),
 		ToIsUnknown:   true,
 	}
 	errE := c.Validate()
@@ -812,7 +800,7 @@ func TestBuildMnemonicMap(t *testing.T) {
 
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.MnemonicPropID), String: "TEST_PROP"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.MnemonicPropID), String: "TEST_PROP"},
 		},
 	})
 	m := export.BuildMnemonicMap([]*document.D{doc})
@@ -824,7 +812,7 @@ func TestBuildMnemonicMap_NoMnemonic(t *testing.T) {
 
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "just a name"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "just a name"},
 		},
 	})
 	m := export.BuildMnemonicMap([]*document.D{doc})
@@ -836,8 +824,8 @@ func TestDisplayNameFromDoc_Mnemonic(t *testing.T) {
 
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.MnemonicPropID), String: "MY_MNEMONIC"},
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "My Name"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.MnemonicPropID), String: "MY_MNEMONIC"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "My Name"},
 		},
 	})
 	assert.Equal(t, "MY_MNEMONIC", export.DisplayNameFromDoc(doc))
@@ -848,7 +836,7 @@ func TestDisplayNameFromDoc_NameFallback(t *testing.T) {
 
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "My Name"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "My Name"},
 		},
 	})
 	assert.Equal(t, "My Name", export.DisplayNameFromDoc(doc))
@@ -869,7 +857,7 @@ func TestNameCache_Preload(t *testing.T) {
 	})
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.MnemonicPropID), String: "CACHED"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.MnemonicPropID), String: "CACHED"},
 		},
 	})
 	nc.Preload([]*document.D{doc})
@@ -885,7 +873,7 @@ func TestNameCache_PreloadSkipExisting(t *testing.T) {
 	nc.Names[docID1] = "EXISTING"
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.MnemonicPropID), String: "NEW"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.MnemonicPropID), String: "NEW"},
 		},
 	})
 	nc.Preload([]*document.D{doc})
@@ -899,7 +887,7 @@ func TestNameCache_FetchFallback(t *testing.T) {
 		if id == docID1 {
 			return makeDoc(docID1, &document.ClaimTypes{
 				String: []document.StringClaim{
-					{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "Fetched Name"},
+					{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "Fetched Name"},
 				},
 			}), nil
 		}
@@ -919,9 +907,9 @@ func TestNameCache_FetchError(t *testing.T) {
 }
 
 func makeDoc(id identifier.Identifier, claims *document.ClaimTypes) *document.D {
-	return &document.D{
-		CoreDocument: document.CoreDocument{ID: id}, //nolint:exhaustruct
-		Claims:       claims,
+	return &document.D{ //nolint:exhaustruct_v5
+		ID:     id,
+		Claims: claims,
 	}
 }
 
@@ -930,8 +918,8 @@ func TestProcessCSVDocument_StringClaims(t *testing.T) {
 
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "Alice"},
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "Bob"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "Alice"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "Bob"},
 		},
 	})
 	names := makeNameCache()
@@ -948,8 +936,8 @@ func TestProcessCSVDocument_LowConfidenceFiltered(t *testing.T) {
 
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "kept"},
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 0.1, Sub: nil}, Prop: ref(internalCore.DescriptionPropID), String: "filtered"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "kept"},
+			{ID: identifier.New(), Confidence: 0.1, Sub: nil, Prop: ref(internalCore.DescriptionPropID), String: "filtered"},
 		},
 	})
 	names := makeNameCache()
@@ -965,7 +953,7 @@ func TestProcessCSVDocument_NoneClaim(t *testing.T) {
 
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		None: []document.NoneClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID)},
 		},
 	})
 	names := makeNameCache()
@@ -980,7 +968,7 @@ func TestProcessCSVDocument_UnknownClaim(t *testing.T) {
 
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		Unknown: []document.UnknownClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID)},
 		},
 	})
 	names := makeNameCache()
@@ -995,7 +983,7 @@ func TestProcessCSVDocument_SimpleHasClaim(t *testing.T) {
 
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID)},
 		},
 	})
 	names := makeNameCache()
@@ -1012,12 +1000,12 @@ func TestProcessCSVDocument_HasClaimWithSubClaims(t *testing.T) {
 
 	subClaims := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.CardinalityPropID), To: ref(docID2)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.CardinalityPropID), To: ref(docID2)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: subClaims}, Prop: ref(internalCore.FieldsPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: subClaims, Prop: ref(internalCore.FieldsPropID)},
 		},
 	})
 	names := makeNameCache()
@@ -1033,17 +1021,17 @@ func TestProcessCSVDocument_HasClaimRecursiveSubClaims(t *testing.T) {
 
 	fieldSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.CardinalityPropID), To: ref(docID3)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.CardinalityPropID), To: ref(docID3)},
 		},
 	}
 	fieldsClaims := &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: fieldSub}, Prop: ref(internalCore.FieldPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: fieldSub, Prop: ref(internalCore.FieldPropID)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: fieldsClaims}, Prop: ref(internalCore.FieldsPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: fieldsClaims, Prop: ref(internalCore.FieldsPropID)},
 		},
 	})
 	names := makeNameCache()
@@ -1060,12 +1048,12 @@ func TestProcessCSVDocument_SubClaimsOnRegularClaim(t *testing.T) {
 	// Also tests that ** (recursive wildcard) discovers sub-claims.
 	nameSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nameSub}, Prop: ref(internalCore.NamePropID), String: "hello"},
+			{ID: identifier.New(), Confidence: 1, Sub: nameSub, Prop: ref(internalCore.NamePropID), String: "hello"},
 		},
 	})
 	names := makeNameCache()
@@ -1085,12 +1073,12 @@ func TestProcessCSVDocument_PropertySpecExcludesSubClaims(t *testing.T) {
 
 	nameSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nameSub}, Prop: ref(internalCore.NamePropID), String: "hello"},
+			{ID: identifier.New(), Confidence: 1, Sub: nameSub, Prop: ref(internalCore.NamePropID), String: "hello"},
 		},
 	})
 	names := makeNameCache()
@@ -1107,12 +1095,12 @@ func TestProcessCSVDocument_PropertySpecIncludesSubWildcard(t *testing.T) {
 
 	nameSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nameSub}, Prop: ref(internalCore.NamePropID), String: "hello"},
+			{ID: identifier.New(), Confidence: 1, Sub: nameSub, Prop: ref(internalCore.NamePropID), String: "hello"},
 		},
 	})
 	names := makeNameCache()
@@ -1128,8 +1116,8 @@ func TestProcessCSVDocument_PropertySpecFiltersProperties(t *testing.T) {
 
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "Alice"},
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.DescriptionPropID), String: "A description"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "Alice"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.DescriptionPropID), String: "A description"},
 		},
 	})
 	names := makeNameCache()
@@ -1158,13 +1146,13 @@ func TestProcessCSVDocument_SpecFilterSubClaim(t *testing.T) {
 
 	subClaims := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.CardinalityPropID), To: ref(docID2)},
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.FieldPropID), To: ref(docID3)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.CardinalityPropID), To: ref(docID2)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.FieldPropID), To: ref(docID3)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: subClaims}, Prop: ref(internalCore.FieldsPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: subClaims, Prop: ref(internalCore.FieldsPropID)},
 		},
 	})
 	names := makeNameCache()
@@ -1181,12 +1169,12 @@ func TestProcessCSVDocument_LowConfidenceSubClaimFiltered(t *testing.T) {
 
 	subClaims := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 0.1, Sub: nil}, Prop: ref(internalCore.CardinalityPropID), To: ref(docID2)},
+			{ID: identifier.New(), Confidence: 0.1, Sub: nil, Prop: ref(internalCore.CardinalityPropID), To: ref(docID2)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: subClaims}, Prop: ref(internalCore.FieldsPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: subClaims, Prop: ref(internalCore.FieldsPropID)},
 		},
 	})
 	names := makeNameCache()
@@ -1202,20 +1190,20 @@ func TestProcessCSVDocument_ThreeLevelSpec(t *testing.T) {
 	// FIELDS (has) -> FIELD (has) -> CARDINALITY (ref to docID3).
 	cardSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.CardinalityPropID), To: ref(docID3)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.CardinalityPropID), To: ref(docID3)},
 		},
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "should be excluded"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "should be excluded"},
 		},
 	}
 	fieldSub := &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: cardSub}, Prop: ref(internalCore.FieldPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: cardSub, Prop: ref(internalCore.FieldPropID)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: fieldSub}, Prop: ref(internalCore.FieldsPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: fieldSub, Prop: ref(internalCore.FieldsPropID)},
 		},
 	})
 	names := makeNameCache()
@@ -1236,20 +1224,20 @@ func TestProcessCSVDocument_ThreeLevelSpec(t *testing.T) {
 func makeFieldsDoc() *document.D {
 	fieldSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.CardinalityPropID), To: ref(docID3)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.CardinalityPropID), To: ref(docID3)},
 		},
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "fieldname"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "fieldname"},
 		},
 	}
 	fieldsClaims := &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: fieldSub}, Prop: ref(internalCore.FieldPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: fieldSub, Prop: ref(internalCore.FieldPropID)},
 		},
 	}
 	return makeDoc(docID1, &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: fieldsClaims}, Prop: ref(internalCore.FieldsPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: fieldsClaims, Prop: ref(internalCore.FieldsPropID)},
 		},
 	})
 }
@@ -1296,12 +1284,12 @@ func TestProcessCSVDocument_SingleWildcardNoSubs(t *testing.T) {
 	// * should match all properties but NOT include sub-claims.
 	nameSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nameSub}, Prop: ref(internalCore.NamePropID), String: "hello"},
+			{ID: identifier.New(), Confidence: 1, Sub: nameSub, Prop: ref(internalCore.NamePropID), String: "hello"},
 		},
 	})
 	names := makeNameCache()
@@ -1318,8 +1306,8 @@ func TestProcessJSONDocument_StringClaims(t *testing.T) {
 
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "Alice"},
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "Bob"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "Alice"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "Bob"},
 		},
 	})
 	names := makeNameCache()
@@ -1336,12 +1324,12 @@ func TestProcessJSONDocument_HasClaimWithSubClaims(t *testing.T) {
 
 	subClaims := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.CardinalityPropID), To: ref(docID2)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.CardinalityPropID), To: ref(docID2)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: subClaims}, Prop: ref(internalCore.FieldsPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: subClaims, Prop: ref(internalCore.FieldsPropID)},
 		},
 	})
 	names := makeNameCache()
@@ -1358,17 +1346,17 @@ func TestProcessJSONDocument_HasClaimRecursiveSubClaims(t *testing.T) {
 
 	fieldSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.CardinalityPropID), To: ref(docID3)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.CardinalityPropID), To: ref(docID3)},
 		},
 	}
 	fieldsClaims := &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: fieldSub}, Prop: ref(internalCore.FieldPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: fieldSub, Prop: ref(internalCore.FieldPropID)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: fieldsClaims}, Prop: ref(internalCore.FieldsPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: fieldsClaims, Prop: ref(internalCore.FieldsPropID)},
 		},
 	})
 	names := makeNameCache()
@@ -1387,12 +1375,12 @@ func TestProcessJSONDocument_PropertySpecExcludesSubClaims(t *testing.T) {
 
 	nameSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nameSub}, Prop: ref(internalCore.NamePropID), String: "hello"},
+			{ID: identifier.New(), Confidence: 1, Sub: nameSub, Prop: ref(internalCore.NamePropID), String: "hello"},
 		},
 	})
 	names := makeNameCache()
@@ -1409,12 +1397,12 @@ func TestProcessJSONDocument_PropertySpecIncludesSubWildcard(t *testing.T) {
 
 	nameSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nameSub}, Prop: ref(internalCore.NamePropID), String: "hello"},
+			{ID: identifier.New(), Confidence: 1, Sub: nameSub, Prop: ref(internalCore.NamePropID), String: "hello"},
 		},
 	})
 	names := makeNameCache()
@@ -1432,7 +1420,7 @@ func TestProcessJSONDocument_SimpleHasClaim(t *testing.T) {
 
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID)},
 		},
 	})
 	names := makeNameCache()
@@ -1447,13 +1435,13 @@ func TestProcessJSONDocument_MultipleWithSameProp(t *testing.T) {
 
 	subClaims := &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "first"},
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "second"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "first"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "second"},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: subClaims}, Prop: ref(internalCore.FieldsPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: subClaims, Prop: ref(internalCore.FieldsPropID)},
 		},
 	})
 	names := makeNameCache()
@@ -1473,12 +1461,12 @@ func TestProcessJSONDocument_RecursiveWildcardAll(t *testing.T) {
 	// ** discovers everything including sub-claims at all depths.
 	nameSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nameSub}, Prop: ref(internalCore.NamePropID), String: "hello"},
+			{ID: identifier.New(), Confidence: 1, Sub: nameSub, Prop: ref(internalCore.NamePropID), String: "hello"},
 		},
 	})
 	names := makeNameCache()
@@ -1497,12 +1485,12 @@ func TestProcessJSONDocument_LowConfidenceSubClaimFiltered(t *testing.T) {
 	// Sub-claims with low confidence should be excluded from JSON output.
 	nameSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 0.1, Sub: nil}, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
+			{ID: identifier.New(), Confidence: 0.1, Sub: nil, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nameSub}, Prop: ref(internalCore.NamePropID), String: "hello"},
+			{ID: identifier.New(), Confidence: 1, Sub: nameSub, Prop: ref(internalCore.NamePropID), String: "hello"},
 		},
 	})
 	names := makeNameCache()
@@ -1520,12 +1508,12 @@ func TestProcessJSONDocument_EmptySubClaimsNoEntry(t *testing.T) {
 	// should not produce spurious entries.
 	innerSub := &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.FieldPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.FieldPropID)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: innerSub}, Prop: ref(internalCore.FieldsPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: innerSub, Prop: ref(internalCore.FieldsPropID)},
 		},
 	})
 	names := makeNameCache()
@@ -1541,14 +1529,14 @@ func TestProcessJSONDocument_AppendSubValueMerging(t *testing.T) {
 	// Three sub-claims with the same property should be collected into an array.
 	subClaims := &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "first"},
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "second"},
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "third"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "first"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "second"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "third"},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: subClaims}, Prop: ref(internalCore.FieldsPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: subClaims, Prop: ref(internalCore.FieldsPropID)},
 		},
 	})
 	names := makeNameCache()
@@ -1756,32 +1744,32 @@ func TestWriteJSONEntry_HasClaimWithSubValues(t *testing.T) {
 func makeTestDocs() map[identifier.Identifier]*document.D {
 	nameSub1 := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
 		},
 	}
 	nameSub2 := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.InLanguagePropID), To: ref(langSL)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.InLanguagePropID), To: ref(langSL)},
 		},
 	}
 	doc1 := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nameSub1}, Prop: ref(internalCore.NamePropID), String: "byte"},
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nameSub2}, Prop: ref(internalCore.NamePropID), String: "bajt"},
+			{ID: identifier.New(), Confidence: 1, Sub: nameSub1, Prop: ref(internalCore.NamePropID), String: "byte"},
+			{ID: identifier.New(), Confidence: 1, Sub: nameSub2, Prop: ref(internalCore.NamePropID), String: "bajt"},
 		},
 		Identifier: []document.IdentifierClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.MnemonicPropID), Value: "BYTE"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.MnemonicPropID), Value: "BYTE"},
 		},
 	})
 	doc2 := makeDoc(docID2, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.NamePropID), String: "metre"},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.NamePropID), String: "metre"},
 		},
 		None: []document.NoneClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.DescriptionPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.DescriptionPropID)},
 		},
 		Has: []document.HasClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.FieldsPropID)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.FieldsPropID)},
 		},
 	})
 	return map[identifier.Identifier]*document.D{docID1: doc1, docID2: doc2}
@@ -1962,12 +1950,12 @@ func TestExportCSV_DotSeparatedSubColumns(t *testing.T) {
 
 	nameSub := &document.ClaimTypes{
 		Reference: []document.ReferenceClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nil}, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
+			{ID: identifier.New(), Confidence: 1, Sub: nil, Prop: ref(internalCore.InLanguagePropID), To: ref(langEN)},
 		},
 	}
 	doc := makeDoc(docID1, &document.ClaimTypes{
 		String: []document.StringClaim{
-			{CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1, Sub: nameSub}, Prop: ref(internalCore.NamePropID), String: "hello"},
+			{ID: identifier.New(), Confidence: 1, Sub: nameSub, Prop: ref(internalCore.NamePropID), String: "hello"},
 		},
 	})
 	docs := map[identifier.Identifier]*document.D{docID1: doc}

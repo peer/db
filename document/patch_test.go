@@ -75,38 +75,30 @@ func TestPatchJSON(t *testing.T) {
 
 	docID := identifier.From(base...)
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{
-			ID:   docID,
-			Base: base,
-		},
+		ID:   docID,
+		Base: base,
 	}
 	errE = changes.Validate(base, 0)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	errE = changes.Apply(doc)
 	require.NoError(t, errE, "% -+#.1v", errE)
 	assert.Equal(t, &document.D{
-		CoreDocument: document.CoreDocument{
-			ID:   docID,
-			Base: base,
-		},
+		ID:   docID,
+		Base: base,
 		Claims: &document.ClaimTypes{
 			Amount: []document.AmountClaim{
 				{
-					CoreClaim: document.CoreClaim{
-						ID:         id1Claim,
-						Confidence: 1.0,
-						Sub: &document.ClaimTypes{
-							Identifier: []document.IdentifierClaim{
-								{
-									CoreClaim: document.CoreClaim{
-										ID:         id2Claim,
-										Confidence: 1.0,
-									},
-									Prop: document.Reference{
-										ID: prop2,
-									},
-									Value: value,
+					ID:         id1Claim,
+					Confidence: 1.0,
+					Sub: &document.ClaimTypes{
+						Identifier: []document.IdentifierClaim{
+							{
+								ID:         id2Claim,
+								Confidence: 1.0,
+								Prop: document.Reference{
+									ID: prop2,
 								},
+								Value: value,
 							},
 						},
 					},
@@ -223,8 +215,8 @@ func TestIntervalClaimPatchApplyClearsMarkers(t *testing.T) {
 
 		from := document.Time("1984")
 		yearPrec := document.TimePrecisionYear
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
-			CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
+			ID: identifier.New(), Confidence: 1.0,
 			Prop:          document.Reference{ID: identifier.New()},
 			From:          &from,
 			FromPrecision: &yearPrec,
@@ -249,8 +241,8 @@ func TestIntervalClaimPatchApplyClearsMarkers(t *testing.T) {
 
 		to := document.Amount("9.5")
 		toPrecision := 0.1
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
-			CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
+			ID: identifier.New(), Confidence: 1.0,
 			Prop:          document.Reference{ID: identifier.New()},
 			To:            &to,
 			ToPrecision:   &toPrecision,
@@ -279,8 +271,8 @@ func TestIntervalClaimPatchApplyClearsMarkers(t *testing.T) {
 
 		from := document.Time("1984")
 		yearPrec := document.TimePrecisionYear
-		c := &document.TimeIntervalClaim{ //nolint:exhaustruct
-			CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
+		c := &document.TimeIntervalClaim{ //nolint:exhaustruct_v5
+			ID: identifier.New(), Confidence: 1.0,
 			Prop:          document.Reference{ID: identifier.New()},
 			From:          &from,
 			FromPrecision: &yearPrec,
@@ -305,8 +297,8 @@ func TestIntervalClaimPatchApplyClearsMarkers(t *testing.T) {
 		fromPrecision := 0.1
 		to := document.Amount("9.5")
 		toPrecision := 0.1
-		c := &document.AmountIntervalClaim{ //nolint:exhaustruct
-			CoreClaim:     document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
+		c := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
+			ID: identifier.New(), Confidence: 1.0,
 			Prop:          document.Reference{ID: identifier.New()},
 			From:          &from,
 			FromPrecision: &fromPrecision,
@@ -363,8 +355,8 @@ func TestAmountIntervalClaimValidate(t *testing.T) {
 	to := document.Amount("9.0")
 	toP := 0.1
 
-	valid := &document.AmountIntervalClaim{ //nolint:exhaustruct
-		CoreClaim:     document.CoreClaim{ID: id, Confidence: 1.0},
+	valid := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
+		ID: id, Confidence: 1.0,
 		Prop:          document.Reference{ID: prop},
 		From:          &from,
 		FromPrecision: &fromP,
@@ -375,8 +367,8 @@ func TestAmountIntervalClaimValidate(t *testing.T) {
 	require.NoError(t, errE, "% -+#.1v", errE)
 
 	// Missing From and no flag set.
-	invalid := &document.AmountIntervalClaim{ //nolint:exhaustruct
-		CoreClaim:   document.CoreClaim{ID: id, Confidence: 1.0},
+	invalid := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
+		ID: id, Confidence: 1.0,
 		Prop:        document.Reference{ID: prop},
 		To:          &to,
 		ToPrecision: &toP,
@@ -384,8 +376,8 @@ func TestAmountIntervalClaimValidate(t *testing.T) {
 	assert.EqualError(t, invalid.Validate(), "one of From, FromIsUnknown, or FromIsNone must be set")
 
 	// From set with FromIsNone.
-	conflicting := &document.AmountIntervalClaim{ //nolint:exhaustruct
-		CoreClaim:     document.CoreClaim{ID: id, Confidence: 1.0},
+	conflicting := &document.AmountIntervalClaim{ //nolint:exhaustruct_v5
+		ID: id, Confidence: 1.0,
 		Prop:          document.Reference{ID: prop},
 		From:          &from,
 		FromPrecision: &fromP,
@@ -727,11 +719,11 @@ func TestSetClaimChange(t *testing.T) {
 	str := "original"
 
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: docID, Base: base},
+		ID: docID, Base: base,
 	}
 
 	// Add initial claim via AddClaimChange.
-	addChange := document.AddClaimChange{ //nolint:exhaustruct
+	addChange := document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: id1,
 		Patch: document.StringClaimPatch{
@@ -798,11 +790,11 @@ func TestRemoveClaimChange(t *testing.T) {
 	confidence := document.Confidence(1.0)
 
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: docID, Base: base},
+		ID: docID, Base: base,
 	}
 
 	// Add a claim first.
-	addChange := document.AddClaimChange{ //nolint:exhaustruct
+	addChange := document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   claimID,
 		Base: id1,
 		Patch: document.NoneClaimPatch{
@@ -859,11 +851,11 @@ func TestCastClaimChange(t *testing.T) {
 	confidence := document.Confidence(1.0)
 
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: docID, Base: base},
+		ID: docID, Base: base,
 	}
 
 	// Add an UnknownClaim (e.g. studio with an unknown location).
-	addUnknown := document.AddClaimChange{ //nolint:exhaustruct
+	addUnknown := document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:    claimID,
 		Base:  []string{base[0], "0"},
 		Patch: document.UnknownClaimPatch{Confidence: &confidence, Prop: &prop1},
@@ -985,7 +977,7 @@ func TestChangeMarshalJSON(t *testing.T) {
 	conf := document.Confidence(1.0)
 
 	changes := []document.Change{
-		document.AddClaimChange{ //nolint:exhaustruct
+		document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   identifier.From("base", "0"),
 			Base: []string{"base", "0"},
 			Patch: document.HasClaimPatch{
@@ -1041,28 +1033,28 @@ func TestAllChangePatchTypesViaChanges(t *testing.T) {
 	}
 
 	changes := document.Changes{
-		document.AddClaimChange{ //nolint:exhaustruct
+		document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   makeID(0),
 			Base: makeBase(0),
 			Patch: document.StringClaimPatch{
 				Confidence: &conf, Prop: &prop, String: "hello",
 			},
 		},
-		document.AddClaimChange{ //nolint:exhaustruct
+		document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   makeID(1),
 			Base: makeBase(1),
 			Patch: document.HTMLClaimPatch{
 				Confidence: &conf, Prop: &prop, HTML: "<p>hi</p>",
 			},
 		},
-		document.AddClaimChange{ //nolint:exhaustruct
+		document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   makeID(2),
 			Base: makeBase(2),
 			Patch: document.AmountClaimPatch{
 				Confidence: &conf, Prop: &prop, Amount: &amount, Precision: &precision,
 			},
 		},
-		document.AddClaimChange{ //nolint:exhaustruct
+		document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   makeID(3),
 			Base: makeBase(3),
 			Patch: document.AmountIntervalClaimPatch{
@@ -1071,14 +1063,14 @@ func TestAllChangePatchTypesViaChanges(t *testing.T) {
 				To: &to, ToPrecision: &toP,
 			},
 		},
-		document.AddClaimChange{ //nolint:exhaustruct
+		document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   makeID(4),
 			Base: makeBase(4),
 			Patch: document.TimeClaimPatch{
 				Confidence: &conf, Prop: &prop, Time: &ts, Precision: &tsPrec,
 			},
 		},
-		document.AddClaimChange{ //nolint:exhaustruct
+		document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   makeID(5),
 			Base: makeBase(5),
 			Patch: document.TimeIntervalClaimPatch{
@@ -1087,35 +1079,35 @@ func TestAllChangePatchTypesViaChanges(t *testing.T) {
 				To: &toTS, ToPrecision: &toTSPrec,
 			},
 		},
-		document.AddClaimChange{ //nolint:exhaustruct
+		document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   makeID(6),
 			Base: makeBase(6),
 			Patch: document.LinkClaimPatch{
 				Confidence: &conf, Prop: &prop, IRI: "https://example.com",
 			},
 		},
-		document.AddClaimChange{ //nolint:exhaustruct
+		document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   makeID(7),
 			Base: makeBase(7),
 			Patch: document.ReferenceClaimPatch{
 				Confidence: &conf, Prop: &prop, To: &target,
 			},
 		},
-		document.AddClaimChange{ //nolint:exhaustruct
+		document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   makeID(8),
 			Base: makeBase(8),
 			Patch: document.HasClaimPatch{
 				Confidence: &conf, Prop: &prop,
 			},
 		},
-		document.AddClaimChange{ //nolint:exhaustruct
+		document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   makeID(9),
 			Base: makeBase(9),
 			Patch: document.NoneClaimPatch{
 				Confidence: &conf, Prop: &prop,
 			},
 		},
-		document.AddClaimChange{ //nolint:exhaustruct
+		document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   makeID(10),
 			Base: makeBase(10),
 			Patch: document.UnknownClaimPatch{
@@ -1136,7 +1128,7 @@ func TestAllChangePatchTypesViaChanges(t *testing.T) {
 	// Apply to document.
 	docID := identifier.From(base...)
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: docID, Base: base},
+		ID: docID, Base: base,
 	}
 	errE = changes.Apply(doc)
 	require.NoError(t, errE, "% -+#.1v", errE)
@@ -1204,8 +1196,8 @@ func TestPatchApplyWrongType(t *testing.T) {
 	prop := identifier.New()
 	conf := document.Confidence(1.0)
 	wrongClaim := &document.NoneClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
+		ID: identifier.New(), Confidence: 1.0,
+		Prop: document.Reference{ID: prop},
 	}
 
 	t.Run("StringClaimPatch", func(t *testing.T) {
@@ -1242,9 +1234,9 @@ func TestPatchApplyWrongType(t *testing.T) {
 	t.Run("NoneClaimPatch/wrong_type", func(t *testing.T) {
 		t.Parallel()
 		wrongNonNone := &document.StringClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-			Prop:      document.Reference{ID: prop},
-			String:    "x",
+			ID: identifier.New(), Confidence: 1.0,
+			Prop:   document.Reference{ID: prop},
+			String: "x",
 		}
 		p := document.NoneClaimPatch{Confidence: &conf}
 		assert.EqualError(t, p.Apply(wrongNonNone), "not none claim")
@@ -1291,8 +1283,8 @@ func TestIdentifierClaimPatchApply(t *testing.T) {
 
 	// Test Apply with wrong claim type returns error.
 	wrongClaim := &document.NoneClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
+		ID: identifier.New(), Confidence: 1.0,
+		Prop: document.Reference{ID: prop},
 	}
 	applyPatch2 := document.IdentifierClaimPatch{Value: "x"}
 	errE = applyPatch2.Apply(wrongClaim)
@@ -1336,8 +1328,8 @@ func TestAmountClaimPatchApply(t *testing.T) {
 
 	// Test Apply with wrong claim type returns error.
 	wrongClaim := &document.NoneClaim{
-		CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-		Prop:      document.Reference{ID: prop},
+		ID: identifier.New(), Confidence: 1.0,
+		Prop: document.Reference{ID: prop},
 	}
 	errE = applyPatch.Apply(wrongClaim)
 	assert.EqualError(t, errE, "not amount claim")
@@ -1352,21 +1344,21 @@ func TestPatchApplyEmptyPatch(t *testing.T) {
 	// Create valid claims for each type to test Apply against.
 	makeStrClaim := func() document.Claim {
 		return &document.StringClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-			Prop:      document.Reference{ID: prop},
-			String:    "test",
+			ID: identifier.New(), Confidence: 1.0,
+			Prop:   document.Reference{ID: prop},
+			String: "test",
 		}
 	}
 	makeHTMLClaim := func() document.Claim {
 		return &document.HTMLClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-			Prop:      document.Reference{ID: prop},
-			HTML:      "<p>test</p>",
+			ID: identifier.New(), Confidence: 1.0,
+			Prop: document.Reference{ID: prop},
+			HTML: "<p>test</p>",
 		}
 	}
 	makeTimeClaim := func() document.Claim {
 		return &document.TimeClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
+			ID: identifier.New(), Confidence: 1.0,
 			Prop:      document.Reference{ID: prop},
 			Time:      "2025-01-01",
 			Precision: document.TimePrecisionDay,
@@ -1374,9 +1366,9 @@ func TestPatchApplyEmptyPatch(t *testing.T) {
 	}
 	makeRefClaim := func() document.Claim {
 		return &document.LinkClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-			Prop:      document.Reference{ID: prop},
-			IRI:       "https://example.com",
+			ID: identifier.New(), Confidence: 1.0,
+			Prop: document.Reference{ID: prop},
+			IRI:  "https://example.com",
 		}
 	}
 
@@ -1457,10 +1449,10 @@ func TestChangesApplyError(t *testing.T) {
 	conf := document.Confidence(1.0)
 
 	doc := &document.D{
-		CoreDocument: document.CoreDocument{ID: docID, Base: base},
+		ID: docID, Base: base,
 	}
 
-	addChange := document.AddClaimChange{ //nolint:exhaustruct
+	addChange := document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   identifier.From(id1...),
 		Base: id1,
 		Patch: document.HasClaimPatch{
@@ -1490,7 +1482,7 @@ func TestChangesValidateError(t *testing.T) {
 
 	// An AddClaimChange with wrong ID should fail validation.
 	changes := document.Changes{
-		document.AddClaimChange{ //nolint:exhaustruct
+		document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   identifier.New(),
 			Base: []string{"TqtRsbk7rTKviW3TJapTim", "1"},
 			Patch: document.HasClaimPatch{
@@ -1538,7 +1530,7 @@ func TestClaimPatchValidate(t *testing.T) {
 	// AddClaimChange.Validate validates the patch through New.
 	base := []string{"TqtRsbk7rTKviW3TJapTim"}
 	id1 := []string{"TqtRsbk7rTKviW3TJapTim", "1"}
-	addChange := document.AddClaimChange{ //nolint:exhaustruct
+	addChange := document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:    identifier.From(id1...),
 		Base:  id1,
 		Patch: document.HTMLClaimPatch{HTML: "<p>x</p>"},
@@ -1546,7 +1538,7 @@ func TestClaimPatchValidate(t *testing.T) {
 	errE = addChange.Validate(base, 1)
 	assert.EqualError(t, errE, "incomplete patch")
 
-	addChange = document.AddClaimChange{ //nolint:exhaustruct
+	addChange = document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   identifier.From(id1...),
 		Base: id1,
 		Patch: document.HTMLClaimPatch{
@@ -1558,7 +1550,7 @@ func TestClaimPatchValidate(t *testing.T) {
 	errE = addChange.Validate(base, 1)
 	assert.EqualError(t, errE, "HTML is not canonical")
 
-	addChange = document.AddClaimChange{ //nolint:exhaustruct
+	addChange = document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   identifier.From(id1...),
 		Base: id1,
 		Patch: document.HTMLClaimPatch{
@@ -1963,8 +1955,8 @@ func TestTimeIntervalClaimPatchApplyBranches(t *testing.T) {
 	t.Run("wrong_type", func(t *testing.T) {
 		t.Parallel()
 		wrongClaim := &document.NoneClaim{
-			CoreClaim: document.CoreClaim{ID: identifier.New(), Confidence: 1.0},
-			Prop:      document.Reference{ID: identifier.New()},
+			ID: identifier.New(), Confidence: 1.0,
+			Prop: document.Reference{ID: identifier.New()},
 		}
 		isOpen := true
 		patch := document.TimeIntervalClaimPatch{FromIsOpen: &isOpen}

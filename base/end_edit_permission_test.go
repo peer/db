@@ -52,7 +52,7 @@ func TestDocumentSessionEndEditPermissionCheck(t *testing.T) {
 		confidence := document.HighConfidence
 		propID := identifier.New()
 		changeBase := append(append([]string{}, docBase...), "SESSION", session.String(), "1")
-		changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+		changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   identifier.From(changeBase...),
 			Base: changeBase,
 			Patch: document.StringClaimPatch{
@@ -261,7 +261,7 @@ func TestDocumentSessionChangePermissionCheck(t *testing.T) {
 	appendChange := func(ctx context.Context, seqNo int64) errors.E {
 		confidence := document.HighConfidence
 		changeBase := append(append([]string{}, docBase...), "SESSION", session.String(), strconv.FormatInt(seqNo, 10))
-		changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+		changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 			ID:   identifier.From(changeBase...),
 			Base: changeBase,
 			Patch: document.StringClaimPatch{
@@ -302,7 +302,7 @@ func TestDocumentSessionChangePermissionCheck(t *testing.T) {
 	require.NoError(t, errE, "% -+#.1v", errE)
 	confidence := document.HighConfidence
 	changeBase := append(append([]string{}, systemDocBase...), "SESSION", systemSession.String(), "1")
-	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct
+	changeJSON := marshalChange(t, document.AddClaimChange{ //nolint:exhaustruct_v5
 		ID:   identifier.From(changeBase...),
 		Base: changeBase,
 		Patch: document.StringClaimPatch{

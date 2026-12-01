@@ -3,7 +3,7 @@
 # for the Dockerfile frontend image to be pulled.
 # The frontend dist is architecture-independent, so we build it once on the native build
 # platform instead of re-running the bundler under emulation for every target platform.
-FROM --platform=$BUILDPLATFORM node:24.10-alpine3.22 AS node-build
+FROM --platform=$BUILDPLATFORM node:24.21-alpine3.24 AS node-build
 
 ARG VITE_COVERAGE
 ARG VITE_E2E_TESTS
@@ -16,7 +16,7 @@ RUN \
   npm audit signatures && \
   VITE_COVERAGE=$VITE_COVERAGE VITE_E2E_TESTS=$VITE_E2E_TESTS make dist
 
-FROM golang:1.25-alpine3.22 AS go-build
+FROM golang:1.27-alpine3.24 AS go-build
 
 RUN apk --update add make bash git gcc musl-dev ca-certificates tzdata mailcap && \
   adduser -D -H -g "" -s /sbin/nologin -u 1000 user
@@ -35,7 +35,7 @@ RUN \
   VERSION=$VERSION BUILD_TIMESTAMP=$BUILD_TIMESTAMP PEERDB_BUILD_FLAGS="$PEERDB_BUILD_FLAGS" make -o dist build-static && \
   mv peerdb /go/bin/peerdb
 
-FROM alpine:3.22 AS debug
+FROM alpine:3.24 AS debug
 COPY --from=go-build /usr/share/zoneinfo /usr/share/zoneinfo
 COPY --from=go-build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=go-build /etc/mime.types /etc/mime.types

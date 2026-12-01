@@ -52,7 +52,7 @@ func (jobArgs) Kind() string {
 
 // InsertOpts implements river.JobArgsWithInsertOpts interface.
 func (a jobArgs) InsertOpts() river.InsertOpts {
-	return river.InsertOpts{ //nolint:exhaustruct
+	return river.InsertOpts{ //nolint:exhaustruct_v5
 		// Every job kind runs in its own queue named after the kind.
 		Queue: internalStore.RiverQueueName(a.Kind()),
 	}
@@ -208,7 +208,7 @@ type Coordinator[Data, OperationMetadata, BeginMetadata, EndMetadata, CompleteDa
 	//
 	// The idea is that you use CompleteSession to do any heavy but idempotent processing while
 	// you use CompleteSessionTx to then do any database operations.
-	CompleteSession func(ctx context.Context, session identifier.Identifier) (CompleteData, errors.E) `exhaustruct:"optional"`
+	CompleteSession func(ctx context.Context, session identifier.Identifier) (CompleteData, errors.E) //exhaustruct:optional
 
 	// CompleteSessionTx is called after a session has ended and after CompleteSession has run successfully
 	// (if defined). CompleteSessionTx is required.
@@ -231,33 +231,33 @@ type Coordinator[Data, OperationMetadata, BeginMetadata, EndMetadata, CompleteDa
 	// CompleteSessionTimeout is the maximum time the CoordinatorCompleteSession job for this coordinator is
 	// allowed to run before River cancels it. Zero means the River client default is used. Set a larger value
 	// for coordinators whose completion can be slow.
-	CompleteSessionTimeout time.Duration `exhaustruct:"optional"`
+	CompleteSessionTimeout time.Duration //exhaustruct:optional
 
 	// MetadataIndex enables indices on metadata of sessions and their operations.
 	// It requires MetadataType to be jsonb.
-	MetadataIndex bool `exhaustruct:"optional"`
+	MetadataIndex bool //exhaustruct:optional
 
 	// AppendedSize is the size of the channel to which operations are sent when they are appended.
 	//
 	// Set to a negative value to disable creating the channel.
-	AppendedSize int `exhaustruct:"optional"`
+	AppendedSize int //exhaustruct:optional
 
 	// A channel to which operations are sent when they are appended.
 	// Operations are sent in the order in which they were appended to the database.
 	//
 	// Channel is created by the listener when started and recreated on reconnection.
-	Appended x.RecreatableChannel[OperationAppended] `exhaustruct:"optional"`
+	Appended x.RecreatableChannel[OperationAppended] //exhaustruct:optional
 
 	// ChangedSize is the size of the channel to which session state changes are sent.
 	//
 	// Set to a negative value to disable creating the channel.
-	ChangedSize int `exhaustruct:"optional"`
+	ChangedSize int //exhaustruct:optional
 
 	// A channel to which session state changes are sent.
 	// State changes are sent in the order in which they were serialized by the database.
 	//
 	// Channel is created by the listener when started and recreated on reconnection.
-	Changed x.RecreatableChannel[SessionStateChanged] `exhaustruct:"optional"`
+	Changed x.RecreatableChannel[SessionStateChanged] //exhaustruct:optional
 
 	dbpool *pgxpool.Pool
 	schema string
@@ -429,7 +429,7 @@ func (c *Coordinator[Data, OperationMetadata, BeginMetadata, EndMetadata, Comple
 			schema:         r.Schema,
 			byPrefix:       map[string]coordinatorJob{},
 		}
-		return w, river.QueueConfig{MaxWorkers: runtime.GOMAXPROCS(0)}, nil //nolint:exhaustruct
+		return w, river.QueueConfig{MaxWorkers: runtime.GOMAXPROCS(0)}, nil //nolint:exhaustruct_v5
 	})
 	if errE != nil {
 		return errE

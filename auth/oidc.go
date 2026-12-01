@@ -126,14 +126,12 @@ func NewOIDCAuthenticator(
 	}
 
 	return &OIDCAuthenticator{
-		baseAuthenticator: baseAuthenticator{
-			TokenVerifier: provider.Verifier(&oidc.Config{ //nolint:exhaustruct
-				ClientID: clientID,
-			}),
-			UserInfoCache:   newUserInfoCache(fetchUserInfo(discovered.UserInfoEndpoint, client), fetchIdentity(issuer, organization, client)),
-			FlowStore:       fs,
-			RevocationStore: rs,
-		},
+		TokenVerifier: provider.Verifier(&oidc.Config{ //nolint:exhaustruct_v5
+			ClientID: clientID,
+		}),
+		UserInfoCache:      newUserInfoCache(fetchUserInfo(discovered.UserInfoEndpoint, client), fetchIdentity(issuer, organization, client)),
+		FlowStore:          fs,
+		RevocationStore:    rs,
 		clientID:           clientID,
 		httpClient:         client,
 		revocationEndpoint: discovered.RevocationEndpoint,

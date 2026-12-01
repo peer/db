@@ -153,7 +153,7 @@ func (jobArgs) Kind() string {
 
 // InsertOpts implements river.JobArgsWithInsertOpts interface.
 func (a jobArgs) InsertOpts() river.InsertOpts {
-	return river.InsertOpts{ //nolint:exhaustruct
+	return river.InsertOpts{ //nolint:exhaustruct_v5
 		// Every job kind runs in its own queue named after the kind. The queue's single worker
 		// (set at registration) makes bridge jobs run sequentially.
 		Queue: internalStore.RiverQueueName(a.Kind()),
@@ -503,7 +503,7 @@ func (b *Bridge) registerWorker(r *internalStore.River) errors.E {
 		// execution are never processed. Instead we currently allow multiple jobs for
 		// correctness even if it means that some jobs will not do anything.
 		// See: https://github.com/riverqueue/river/issues/1183
-		return w, river.QueueConfig{MaxWorkers: 1}, nil //nolint:exhaustruct
+		return w, river.QueueConfig{MaxWorkers: 1}, nil //nolint:exhaustruct_v5
 	})
 	if errE != nil {
 		return errE
@@ -1486,7 +1486,7 @@ func (b *Bridge) indexCommit( //nolint:maintidx
 				for i, t := range b.targets {
 					index := t.Index
 					if deleted || docs[i] == nil {
-						err := bulkService.DeleteOp(types.DeleteOperation{Index_: &index, Id_: &id, Version: &commitVersion, VersionType: &externalGte}) //nolint:exhaustruct
+						err := bulkService.DeleteOp(types.DeleteOperation{Index_: &index, Id_: &id, Version: &commitVersion, VersionType: &externalGte}) //nolint:exhaustruct_v5
 						if err != nil {
 							return referenceChanges{}, nil, embedChanges{}, errors.WithStack(err)
 						}
@@ -1503,7 +1503,7 @@ func (b *Bridge) indexCommit( //nolint:maintidx
 					if errE != nil {
 						return referenceChanges{}, nil, embedChanges{}, withCommitDetails(errE, committed.Seq, committed.View.Name(), cs.String(), change.ID.String())
 					}
-					err := bulkService.IndexOp(types.IndexOperation{Index_: &index, Id_: &id, Version: &commitVersion, VersionType: &externalGte}, searchDoc) //nolint:exhaustruct
+					err := bulkService.IndexOp(types.IndexOperation{Index_: &index, Id_: &id, Version: &commitVersion, VersionType: &externalGte}, searchDoc) //nolint:exhaustruct_v5
 					if err != nil {
 						return referenceChanges{}, nil, embedChanges{}, errors.WithStack(err)
 					}
@@ -2998,7 +2998,7 @@ func (b *Bridge) bulkIndexReindexed(ctx context.Context, snapshotSeq int64, pend
 				continue
 			}
 			index := t.Index
-			err := bulkService.IndexOp(types.IndexOperation{Index_: &index, Id_: &id, Version: &reindexVersion, VersionType: &externalGte}, e.docs[i]) //nolint:exhaustruct
+			err := bulkService.IndexOp(types.IndexOperation{Index_: &index, Id_: &id, Version: &reindexVersion, VersionType: &externalGte}, e.docs[i]) //nolint:exhaustruct_v5
 			if err != nil {
 				return 0, errors.WithStack(err)
 			}

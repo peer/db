@@ -13,8 +13,6 @@ const RFC3339Milli = "2006-01-02T15:04:05.000Z07:00"
 
 // Time is a timestamp which is represented in JSON with millisecond
 // precision and not (Go default) nanosecond precision.
-//
-//nolint:recvcheck
 type Time time.Time
 
 // MarshalJSON marshals Time to JSON with millisecond precision.

@@ -553,7 +553,7 @@ func TestRetryTransactionSerializationFailure(t *testing.T) {
 	errE := internalStore.RetryTransaction(ctx, dbpool, pgx.ReadOnly, func(_ context.Context, _ pgx.Tx) errors.E {
 		attempts++
 		if attempts < 2 {
-			return errors.WithStack(&pgconn.PgError{ //nolint:exhaustruct
+			return errors.WithStack(&pgconn.PgError{ //nolint:exhaustruct_v5
 				Code: pgerrcode.SerializationFailure,
 			})
 		}
@@ -572,7 +572,7 @@ func TestRetryTransactionDeadlockDetected(t *testing.T) {
 	errE := internalStore.RetryTransaction(ctx, dbpool, pgx.ReadOnly, func(_ context.Context, _ pgx.Tx) errors.E {
 		attempts++
 		if attempts < 2 {
-			return errors.WithStack(&pgconn.PgError{ //nolint:exhaustruct
+			return errors.WithStack(&pgconn.PgError{ //nolint:exhaustruct_v5
 				Code: pgerrcode.DeadlockDetected,
 			})
 		}
