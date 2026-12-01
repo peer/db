@@ -34,7 +34,7 @@ require (
 	github.com/temoto/robotstxt v1.1.2
 	gitlab.com/tozd/go/cli v0.8.1
 	gitlab.com/tozd/go/errors v0.12.0
-	gitlab.com/tozd/go/prosemirror v0.3.0
+	gitlab.com/tozd/go/prosemirror v0.4.0
 	gitlab.com/tozd/go/x v0.0.0-20261130220629-c5455e421e50
 	gitlab.com/tozd/go/zerolog v0.12.0
 	gitlab.com/tozd/identifier v0.9.0
