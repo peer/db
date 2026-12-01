@@ -36,9 +36,9 @@ require (
 	gitlab.com/tozd/go/errors v0.12.0
 	gitlab.com/tozd/go/prosemirror v0.3.0
 	gitlab.com/tozd/go/x v0.0.0-20261130220629-c5455e421e50
-	gitlab.com/tozd/go/zerolog v0.11.5-0.20260611093043-190c71b8bcda
+	gitlab.com/tozd/go/zerolog v0.12.0
 	gitlab.com/tozd/identifier v0.9.0
-	gitlab.com/tozd/waf v0.24.1-0.20260706220440-2f388181964d
+	gitlab.com/tozd/waf v0.25.0
 	golang.org/x/oauth2 v0.37.0
 	golang.org/x/sync v0.25.0
 	golang.org/x/text v0.44.0
@@ -58,7 +58,6 @@ require (
 	github.com/chainguard-dev/git-urls v1.0.2 // indirect
 	github.com/cloudflare/circl v1.6.5 // indirect
 	github.com/cyphar/filepath-securejoin v0.7.0 // indirect
-	github.com/deckarep/golang-set/v2 v2.8.0 // indirect
 	github.com/emirpasic/gods v1.18.1 // indirect
 	github.com/felixge/httpsnoop v1.1.0 // indirect
 	github.com/go-git/gcfg v1.5.1-0.20230307220236-3a3c6141e376 // indirect
@@ -85,6 +84,7 @@ require (
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/mitchellh/copystructure v1.2.0 // indirect
 	github.com/mitchellh/reflectwalk v1.0.2 // indirect
+	github.com/pires/go-proxyproto v0.15.0 // indirect
 	github.com/pjbgf/sha1cd v0.7.0 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/riverqueue/apiframe v0.0.0-20260908014005-b546730aa405 // indirect

@@ -52,7 +52,6 @@ const { t } = useI18n({ useScope: "global" })
     :class="{ invisible: !changed }"
     @click="emit('revert')"
   >
-    <span class="@max-[12rem]/labels:hidden">{{ t("common.labels.changed") }}</span
-    ><ArrowPathSingleCounterclockwiseIcon class="size-3" aria-hidden="true" />
+    <span class="@max-[12rem]/labels:hidden">{{ t("common.labels.changed") }}</span><ArrowPathSingleCounterclockwiseIcon class="size-3" aria-hidden="true" />
   </button>
 </template>

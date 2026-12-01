@@ -48,8 +48,6 @@ github.com/cyphar/filepath-securejoin v0.7.0 h1:s0Y3ITPy6sQn5xt54DuYvTF8hu134ooY
 github.com/cyphar/filepath-securejoin v0.7.0/go.mod h1:ymLGms/u3BYaviIiuKFnUx8EkQEZeK6cInNoAPJA3o4=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/deckarep/golang-set/v2 v2.8.0 h1:swm0rlPCmdWn9mESxKOjWk8hXSqoxOp+ZlfuyaAdFlQ=
-github.com/deckarep/golang-set/v2 v2.8.0/go.mod h1:VAky9rY/yGXJOLEDv3OMci+7wtDpOF4IN+y82NBOac4=
 github.com/deckarep/golang-set/v3 v3.0.0 h1:Jn/HhA4IIh0odCMtBuiW2Gith2AlgO4+J/x7YgpGywQ=
 github.com/deckarep/golang-set/v3 v3.0.0/go.mod h1:n8bXs6b+vTxST3g+6yxlve6cVvnHr+kmWzQ/K6FXdks=
 github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=
@@ -179,6 +177,8 @@ github.com/onsi/gomega v1.34.1/go.mod h1:kU1QgUvBDLXBJq618Xvm2LUX6rSAfRaFRTcdOeD
 github.com/pelletier/go-toml v1.0.1-0.20170904195809-1d6b12b7cb29/go.mod h1:5z9KED0ma1S8pY6P1sdut58dfprrGBbd/94hg7ilaic=
 github.com/pemistahl/lingua-go v1.4.0 h1:ifYhthrlW7iO4icdubwlduYnmwU37V1sbNrwhKBR4rM=
 github.com/pemistahl/lingua-go v1.4.0/go.mod h1:ECuM1Hp/3hvyh7k8aWSqNCPlTxLemFZsRjocUf3KgME=
+github.com/pires/go-proxyproto v0.15.0 h1:dTshmNbFm/D+0+sbrxUuddPOZ5Y0B7c5NhtsBkm6LqI=
+github.com/pires/go-proxyproto v0.15.0/go.mod h1:OXsCrKwrK2tXS9YrI5tkHx5xaQlO8FH3lFW76orFh24=
 github.com/pjbgf/sha1cd v0.7.0 h1:ZRNPKHj+gfkLBf0KJv/p1Hmz+7bqCT5o311YX0nq+DA=
 github.com/pjbgf/sha1cd v0.7.0/go.mod h1:pKR5Li+qTCo+ebqITZfwPlJGoCFCvSO00qxjbNtTUFQ=
 github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
@@ -260,12 +260,12 @@ gitlab.com/tozd/go/prosemirror v0.3.0 h1:bbgRh3BuckiQX/81k4m5RalvtMwHAlwGPjH6C8A
 gitlab.com/tozd/go/prosemirror v0.3.0/go.mod h1:6shvSeWmI7XT2iH6tx5anY53iEbb22x573+llt7WFAc=
 gitlab.com/tozd/go/x v0.0.0-20261130220629-c5455e421e50 h1:MPHlEezkOzE715wccZjwCYdmlbwCehcyVS2yn5B9DPc=
 gitlab.com/tozd/go/x v0.0.0-20261130220629-c5455e421e50/go.mod h1:k2DoK2DBVh4I2LL5SXU5l3BgvFFG6TKE0fDrsFUhpqo=
-gitlab.com/tozd/go/zerolog v0.11.5-0.20260611093043-190c71b8bcda h1:+TbzXG0qt0u8J/0cCeNAxNI4/cDh3HiSSWdAT0a7if8=
-gitlab.com/tozd/go/zerolog v0.11.5-0.20260611093043-190c71b8bcda/go.mod h1:ka0DToFzoMewpADCf2otD0CtpylPLxmF4pibklyoolA=
+gitlab.com/tozd/go/zerolog v0.12.0 h1:PO5dQ+aREmH3ioP/fZrIqbCooP4fh03kql5sOeDXmLc=
+gitlab.com/tozd/go/zerolog v0.12.0/go.mod h1:+pAx8AhYt9Hozwqee3bF39P/vo9v0KoAHBo6B6kfP8k=
 gitlab.com/tozd/identifier v0.9.0 h1:nfIAvkikkmi+QvLaN1iixeuMveAk424dc6NCW/td8/w=
 gitlab.com/tozd/identifier v0.9.0/go.mod h1:phXsS5e+2FsFJhUnpGvlVY19H6zfJRvP8fzd4MheqQE=
-gitlab.com/tozd/waf v0.24.1-0.20260706220440-2f388181964d h1:UGzr/uk7AM77ZJAW2JqobTQ6oY/37aGVyUBWpPzyBOQ=
-gitlab.com/tozd/waf v0.24.1-0.20260706220440-2f388181964d/go.mod h1:EpuSld0Ve3wE4MbjfOmgNIiE5uJFLGa9uxbGNc70VDw=
+gitlab.com/tozd/waf v0.25.0 h1:iS7JqDCgqFm9yOGkeKZBVTV5EdSLqUW88H7aIobf5Bg=
+gitlab.com/tozd/waf v0.25.0/go.mod h1:FqbivEp1LKAq3OiDDCqjEIv1aEvxJIUlT9svhJQLcrY=
 go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
 go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
 go.opentelemetry.io/otel v1.47.0 h1:j7ALJ/zgkS7Z6aeJW09p8VC9804bC+PpeTfCD4XPnOM=
