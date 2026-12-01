@@ -19,6 +19,8 @@ linters:
     - wsl
     - wsl_v5
   settings:
+    canonicalheader:
+      use-default-exclusions: false
     errcheck:
       check-type-assertions: true
     exhaustruct_v5:
@@ -102,6 +104,9 @@ linters:
         fn-pattern: ^(NoError|NotErrorIs)$
     testpackage:
       skip-regexp: internal_test\.go$
+    wrapcheck:
+      ignore-sig-regexps:
+        - 'gitlab\.com/tozd/go/errors\.E\)?$'
   exclusions:
     generated: strict
     warn-unused: true
