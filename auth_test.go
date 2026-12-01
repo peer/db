@@ -83,7 +83,7 @@ func TestBasicAuth(t *testing.T) {
 			assert.Equal(t, tt.expectedStatus, resp.StatusCode)
 
 			if tt.expectedStatus == http.StatusUnauthorized {
-				authHeader := resp.Header.Get("WWW-Authenticate")
+				authHeader := resp.Header.Get("Www-Authenticate")
 				require.NotEmpty(t, authHeader)
 				assert.Contains(t, authHeader, `Basic realm="`+tt.expectedRealm+`"`)
 			}
@@ -153,7 +153,7 @@ func TestBasicAuthWithSiteContext(t *testing.T) {
 			t.Cleanup(func(r *http.Response) func() { return func() { r.Body.Close() } }(resp)) //nolint:errcheck,gosec
 
 			assert.Equal(t, http.StatusUnauthorized, resp.StatusCode)
-			authHeader := resp.Header.Get("WWW-Authenticate")
+			authHeader := resp.Header.Get("Www-Authenticate")
 			require.NotEmpty(t, authHeader)
 			assert.Contains(t, authHeader, `Basic realm="`+tt.expectedRealm+`"`)
 		})

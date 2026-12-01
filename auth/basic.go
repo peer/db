@@ -41,7 +41,7 @@ func BasicAuthMiddleware(username, password string, realm func(req *http.Request
 			userCompare := subtle.ConstantTimeCompare(hasherSHA256(user), usernameHash)
 			passwordCompare := subtle.ConstantTimeCompare(hasherSHA256(pass), passwordHash)
 			if !ok || userCompare+passwordCompare != 2 {
-				w.Header().Set("WWW-Authenticate", `Basic realm="`+realm(req)+`"`)
+				w.Header().Set("Www-Authenticate", `Basic realm="`+realm(req)+`"`)
 				waf.Error(w, req, http.StatusUnauthorized)
 				return
 			}

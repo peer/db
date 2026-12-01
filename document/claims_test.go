@@ -89,7 +89,7 @@ func TestCoreClaimMethods(t *testing.T) {
 	claim := &document.NoneClaim{
 		ID:         identifier.New(),
 		Confidence: 1.0,
-		Prop:       document.Reference{ID: prop},
+		Prop:       document.Reference{ID: prop}, //nolint:govet
 	}
 
 	// Initially empty.
@@ -994,7 +994,7 @@ func TestCoreClaimValidateInvalidConfidence(t *testing.T) {
 			}
 			claim := &document.NoneClaim{
 				CoreClaim: cc,
-				Prop:      document.Reference{ID: identifier.New()},
+				Prop:      document.Reference{ID: identifier.New()}, //nolint:govet
 			}
 			errE := claim.Validate()
 			assert.EqualError(t, errE, "confidence out of range [-1, 1]")
@@ -1010,7 +1010,7 @@ func TestCoreClaimAddDuplicateID(t *testing.T) {
 	claim := &document.NoneClaim{
 		ID:         identifier.New(),
 		Confidence: 1.0,
-		Prop:       document.Reference{ID: identifier.New()},
+		Prop:       document.Reference{ID: identifier.New()}, //nolint:govet
 	}
 
 	errE := claim.Add(&document.StringClaim{
@@ -1045,7 +1045,7 @@ func TestCoreClaimValidateWithInvalidSub(t *testing.T) {
 				},
 			},
 		},
-		Prop: document.Reference{ID: identifier.New()},
+		Prop: document.Reference{ID: identifier.New()}, //nolint:govet
 	}
 
 	errE := claim.Validate()
@@ -1621,7 +1621,7 @@ func TestCoreClaimGetRemove(t *testing.T) {
 				},
 			},
 		},
-		Prop: document.Reference{ID: prop},
+		Prop: document.Reference{ID: prop}, //nolint:govet
 	}
 
 	// Get sub-claims by prop.
@@ -1646,7 +1646,7 @@ func TestCoreClaimGetRemoveNoSub(t *testing.T) {
 	claim := &document.NoneClaim{
 		ID:         identifier.New(),
 		Confidence: 1.0,
-		Prop:       document.Reference{ID: identifier.New()},
+		Prop:       document.Reference{ID: identifier.New()}, //nolint:govet
 	}
 
 	got := claim.Get(identifier.New())
