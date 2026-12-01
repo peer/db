@@ -446,12 +446,16 @@ test.describe("PeerDB HTML Editor Keyboard Flows", () => {
     await expect(toolbarButton(page, "bold"), "the bold button of the toolbar shows the mark the shortcut applied").toHaveAttribute("aria-pressed", "true")
     await checkpointElement(page, notesSlot(page), "htmlkeyboard-marks-bold")
 
-    // Undo and redo are shortcuts as well, and they take the mark back out of the value and put it back.
+    // Undo and redo are shortcuts as well. Undo removes the mark from the value and selects the text it was applied to again, while redo
+    // adds the mark again and leaves the cursor at the end of the text it marked, so the text is selected once more for the marks which follow.
     await page.keyboard.press("Control+z")
-    await expect.poll(() => editorHtml(page), { message: "Control-z takes the mark back out" }).not.toContain("<b>")
+    await expect.poll(() => editorHtml(page), { message: "Control-z removes the mark" }).not.toContain("<b>")
+    await expect.poll(() => selectedText(page), { message: "undo selects the text the mark was applied to again" }).toContain("A marked sentence.")
     await page.keyboard.press("Control+y")
-    await expectEditorHtml(page, "<p><b>A marked sentence.</b></p>", "Control-y puts the mark back")
-    await expect.poll(() => selectedText(page), { message: "undo and redo restore the selection they were applied to" }).toContain("A marked sentence.")
+    await expectEditorHtml(page, "<p><b>A marked sentence.</b></p>", "Control-y adds the mark again")
+    await expect.poll(() => selectedText(page), { message: "redo leaves the cursor at the end of the marked text, with nothing selected" }).toBe("")
+    await page.keyboard.press("Control+a")
+    await expect.poll(() => selectedText(page), { message: "the whole paragraph is selected again" }).toContain("A marked sentence.")
 
     await page.keyboard.press("Control+i")
     await expectEditorHtml(page, "<p><b><i>A marked sentence.</i></b></p>", "Control-i adds the italic mark to the bold one")
