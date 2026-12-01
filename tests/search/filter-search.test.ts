@@ -10,6 +10,7 @@ import {
   filter,
   filterValue,
   hasValue,
+  isFilterList,
   LOADING_TIMEOUT,
   openFilters,
   resultCount,
@@ -46,26 +47,54 @@ async function openSearch(page: Page): Promise<void> {
   await expect(page.locator(".pd-filtersresult"), "the panel shows its first batch of facets").toHaveCount(SHOWN)
 }
 
-// Waits until the panel has answered whatever was last typed into the box which searches the filters.
+// The statuses the server redirects a request with.
+const REDIRECT_STATUSES = [301, 302, 303, 307, 308]
+
+// Waits for the facet list the panel fetches for a term typed into the box which searches the filters, and checks that the list was
+// fetched successfully. It has to be called before the term is typed, and what it returns awaited after. The page keeps every response
+// it has fetched and serves it again without a request, so the term has to be one the search has not been given before.
 //
-// Which facets the panel ends up with is what says a term has been answered, and there is nothing to wait
-// for which is true for every term, so the wait is for the panel to stop changing: it is read until two
-// readings agree, which also covers a term which leaves the panel as it is.
+// A term the search has not been given before is answered with exactly one facet list, also when the term leaves the panel as it is,
+// and only that list adds a facet the panel did not show before or removes a facet without values of its own to search (on an amount
+// or on a moment in time). Fetching it can be slow, so it is waited for with the time loading is allowed rather than leaving it to the
+// assertions which follow.
+async function filterListFetched(page: Page, term: string): Promise<void> {
+  const response = await page.waitForResponse(
+    (response) => {
+      // The server first redirects the request to the canonical form of its address, and the redirect is not what the panel reads.
+      if (!isFilterList(response.url()) || REDIRECT_STATUSES.includes(response.status())) {
+        return false
+      }
+      // The term is sent with a wildcard appended when it ends with a letter or a digit.
+      const sent = new URL(response.url()).searchParams.get("q")
+      return sent === term || sent === `${term}*`
+    },
+    { timeout: LOADING_TIMEOUT },
+  )
+  expect(response.status(), `the facet list fetched for the term "${term}"`).toBe(200)
+}
+
+// Waits until the panel has rendered its answer to the term last typed into the box which searches the filters. The panel has to hold
+// the facet list for the term already, which for a term the search has not been given before is waited for with filterListFetched.
+//
+// Every facet the panel shows fetches its own values for the term and removes itself when none of them match. These fetches light the
+// progress bar, so the panel is done once the bar is out and two readings of how many facets the panel shows agree. The readings are
+// at least 100 milliseconds apart, which gives the facets the list has just added the time to start fetching their values.
 async function settlePanel(page: Page): Promise<void> {
   const facets = page.locator(".pd-filtersresult")
+  const progress = page.locator(".pd-navbar-progress")
   let previous = -1
   await expect
     .poll(
       async () => {
         const count = await facets.count()
-        const settled = count === previous
+        const settled = count === previous && (await progress.count()) === 0
         previous = count
         return settled
       },
       { message: "the panel stops changing which facets it shows", timeout: LOADING_TIMEOUT },
     )
     .toBe(true)
-  await page.waitForLoadState("networkidle")
   await expectNothingLoading(page)
 }
 
@@ -75,8 +104,11 @@ async function settlePanel(page: Page): Promise<void> {
 async function searchFilters(page: Page, term: string): Promise<void> {
   const input = page.locator(".pd-searchresultsfeed-input-filters")
   await expect(input, "the box which searches the filters").toBeVisible()
+  // Emptying the box brings back the facet list the search was opened with, which the page serves from what it has kept, without a request.
+  const fetched = term === "" ? null : filterListFetched(page, term)
   await input.fill(term)
   await expect(input, "the box holds the typed term").toHaveValue(term)
+  await fetched
   await settlePanel(page)
 }
 
@@ -248,15 +280,18 @@ test.describe("PeerDB Search Filter Search Flows", () => {
     // the characters typed while the panel was busy.
     const input = page.locator(".pd-searchresultsfeed-input-filters")
     await expect(input, "the box which searches the filters").toBeVisible()
-    await expect(input, "the box takes typing").toBeEditable()
+    await expect(input, "the box accepts typing").toBeEditable()
+    // Only the facet list fetched for the whole term is waited for, because the fetches for the characters typed before it are aborted.
+    const fetched = filterListFetched(page, VALUE_TERM)
     await input.click()
     await input.pressSequentially(VALUE_TERM, { delay: 30 })
     await expect(input, "every character which was typed landed in the box").toHaveValue(VALUE_TERM)
-    await expect(input, "the box still takes typing while it answers").toBeEditable()
+    await expect(input, "the box still accepts typing while it answers").toBeEditable()
 
     // A term which is being answered can be dropped through the button the box grows next to it.
     const clearQuery = page.locator(".pd-searchresultsfeed-button-clearfilterquery")
     await expect(clearQuery, "the box offers to be emptied").toBeVisible()
+    await fetched
     await settlePanel(page)
     await checkpointElement(page, page.locator(".pd-searchresultsfeed-input-filters"), "filter-search-box-typed")
 

@@ -414,6 +414,13 @@ const SEARCH_UPDATE_API = "/api/s/update/"
 // itself from, so every replacement of its list of facets is a response of this route.
 const SEARCH_FILTERS_API = "/api/s/filters/"
 
+// Whether an address is the one the facets of a search are listed from. The values of a single facet are
+// fetched from addresses which start the same way and carry the kind and the property path after the session,
+// so only an address which ends with the session counts.
+export function isFilterList(url: string): boolean {
+  return /^\/api\/s\/filters\/[0-9A-Za-z]+$/.test(new URL(url).pathname)
+}
+
 // Serves the page a site context whose features are the site's own with the given ones changed, for a test
 // about a feature the site under test is not served with. The context is fetched once when the application
 // boots, so this has to be called before the page is opened, and it holds for every page load which

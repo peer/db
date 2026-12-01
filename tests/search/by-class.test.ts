@@ -22,6 +22,7 @@ import {
   filter,
   filterValue,
   goHome,
+  isFilterList,
   LOADING_TIMEOUT,
   openFilters,
   resultCount,
@@ -179,13 +180,6 @@ async function expandToClass(page: Page, classId: string, what: string): Promise
     await expect.poll(() => rows.count(), { message: `the class facet loads further classes before it lists ${what}` }).toBeGreaterThan(loaded)
   }
   await expect(checkbox, `the class facet lists ${what}`).toBeVisible()
-}
-
-// Whether an address is the one the facets of a search are listed from. The values of a single facet are
-// fetched from addresses which start the same way and carry the kind and the property path after the session,
-// so only an address which ends with the session counts.
-function isFilterList(url: string): boolean {
-  return /^\/api\/s\/filters\/[0-9A-Za-z]+$/.test(new URL(url).pathname)
 }
 
 // Ticks one class in the class facet and waits until the search has been narrowed to it. The selection updates
