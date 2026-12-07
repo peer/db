@@ -99,7 +99,4 @@ export default defineConfig({
     sourcemap: true,
     target: ["esnext"],
   },
-  esbuild: {
-    legalComments: "none",
-  },
 })

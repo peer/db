@@ -83,6 +83,15 @@ export default defineConfig({
     emptyOutDir: false,
     // Disable minification for E2E tests to improve debugging.
     minify: !process.env.VITE_E2E_TESTS,
+    rolldownOptions: {
+      output: {
+        // The license plugin lists the licenses of all bundled code in NOTICE.txt,
+        // so legal comments are removed from the bundles.
+        comments: {
+          legal: false,
+        },
+      },
+    },
   },
   test: {
     exclude: [...configDefaults.exclude, "**/tests/**"],
@@ -94,8 +103,5 @@ export default defineConfig({
       reporter: ["json", "html", "text"], // JSON required for nyc compatibility.
       reportsDirectory: "./coverage/vitest",
     },
-  },
-  esbuild: {
-    legalComments: "none",
   },
 })
