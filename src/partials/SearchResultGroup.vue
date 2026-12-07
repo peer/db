@@ -38,7 +38,7 @@ const props = withDefaults(
   },
 )
 
-const { t } = useI18n()
+const { t } = useI18n({ useScope: "global" })
 
 // levelExpanded reports whether this heading's group column (across all of its values, at every hierarchy
 // level) is expanded into full result cards; expanded reports whether this particular heading renders as a
