@@ -24,7 +24,7 @@ COPY . /src/peerdb
 COPY --from=node-build /src/peerdb/dist /src/peerdb/dist
 WORKDIR /src/peerdb
 # We want Docker image for build timestamp and version labels to match the ones
-# in the binary so we take them once outside and pass them in.
+# in the binary so we compute them once outside and pass them in.
 ARG BUILD_TIMESTAMP
 ARG VERSION
 ARG PEERDB_BUILD_FLAGS
