@@ -24,6 +24,41 @@
       "decision": "ignore",
       "madeAt": 1796092621048,
       "reason": "escapeParameter is false in src/i18n.ts; vue-i18n is pinned to 11.1.12 because of https://github.com/intlify/vue-i18n/issues/2335"
+    },
+    "1251620|vue-i18n>@intlify/core-base>@intlify/message-compiler>@intlify/shared": {
+      "decision": "ignore",
+      "madeAt": 1796627119632,
+      "reason": "escapeParameter is false in src/i18n.ts and translations are rendered only on the client, without SSR; vue-i18n is pinned to 11.1.12 because of https://github.com/intlify/vue-i18n/issues/2335"
+    },
+    "1251632|vue-i18n>@intlify/core-base>@intlify/message-compiler>@intlify/shared": {
+      "decision": "ignore",
+      "madeAt": 1796627119632,
+      "reason": "escapeParameter is false in src/i18n.ts and translations are rendered only on the client, without SSR; vue-i18n is pinned to 11.1.12 because of https://github.com/intlify/vue-i18n/issues/2335"
+    },
+    "1251640|vue-i18n>@intlify/core-base>@intlify/message-compiler>@intlify/shared": {
+      "decision": "ignore",
+      "madeAt": 1796627119632,
+      "reason": "escapeParameter is false in src/i18n.ts and translations are rendered only on the client, without SSR; vue-i18n is pinned to 11.1.12 because of https://github.com/intlify/vue-i18n/issues/2335"
+    },
+    "1251596|vue-i18n>@intlify/core-base>@intlify/message-compiler>@intlify/shared": {
+      "decision": "ignore",
+      "madeAt": 1796627119632,
+      "reason": "escapeParameter is false in src/i18n.ts and translations are rendered only on the client, without SSR; vue-i18n is pinned to 11.1.12 because of https://github.com/intlify/vue-i18n/issues/2335"
+    },
+    "1251608|vue-i18n>@intlify/core-base>@intlify/message-compiler>@intlify/shared": {
+      "decision": "ignore",
+      "madeAt": 1796627119632,
+      "reason": "escapeParameter is false in src/i18n.ts and translations are rendered only on the client, without SSR; vue-i18n is pinned to 11.1.12 because of https://github.com/intlify/vue-i18n/issues/2335"
+    },
+    "1251616|vue-i18n>@intlify/core-base>@intlify/message-compiler>@intlify/shared": {
+      "decision": "ignore",
+      "madeAt": 1796627119632,
+      "reason": "escapeParameter is false in src/i18n.ts and translations are rendered only on the client, without SSR; vue-i18n is pinned to 11.1.12 because of https://github.com/intlify/vue-i18n/issues/2335"
+    },
+    "1251588|vue-i18n>@intlify/core-base>@intlify/message-compiler>@intlify/shared": {
+      "decision": "ignore",
+      "madeAt": 1796627119632,
+      "reason": "the frontend never calls mergeLocaleMessage, mergeDateTimeFormat, mergeNumberFormat, setLocaleMessage, setDateTimeFormat or setNumberFormat, and passes messages only to createI18n in src/i18n.ts, from bundled locale files; vue-i18n is pinned to 11.1.12 because of https://github.com/intlify/vue-i18n/issues/2335"
     }
   },
   "rules": {},
