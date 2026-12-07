@@ -307,7 +307,7 @@ func DeleteIndex(ctx context.Context, esClient *elasticsearch.TypedClient, name 
 // NewHTTPClient creates a retryable HTTP client with the specified base HTTP client and logger.
 func NewHTTPClient(logger zerolog.Logger, httpClient *http.Client) *http.Client {
 	// TODO: Make contact e-mail into a CLI argument.
-	return indexer.NewHTTPClient(logger, httpClient, fmt.Sprintf("PeerBot/%s (build on %s, git revision %s) (mailto:mitar.peerbot@tnode.com)", cli.Version, cli.BuildTimestamp, cli.Revision)) //nolint:lll
+	return indexer.NewHTTPClient(logger, httpClient, fmt.Sprintf("PeerBot/%s (built on %s, git revision %s) (mailto:mitar.peerbot@tnode.com)", cli.Version, cli.BuildTimestamp, cli.Revision)) //nolint:lll
 }
 
 const fetchDocumentIDsPageSize = 5000
