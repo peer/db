@@ -405,6 +405,8 @@ func (c *ServeCommand) Run(globals *Globals, files fs.FS) errors.E {
 	// We stop the server gracefully on ctrl-c and TERM signal.
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	// After the first signal we restore the default behavior, so that another signal terminates the program while it is stopping.
+	context.AfterFunc(ctx, stop)
 
 	ctx = globals.Logger.WithContext(ctx)
 

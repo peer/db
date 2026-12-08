@@ -32,7 +32,7 @@ require (
 	github.com/rs/zerolog v1.35.1
 	github.com/stretchr/testify v1.12.1
 	github.com/temoto/robotstxt v1.1.2
-	gitlab.com/tozd/go/cli v0.8.1
+	gitlab.com/tozd/go/cli v0.9.0
 	gitlab.com/tozd/go/errors v0.12.0
 	gitlab.com/tozd/go/prosemirror v0.4.0
 	gitlab.com/tozd/go/x v0.0.0-20261130220629-c5455e421e50

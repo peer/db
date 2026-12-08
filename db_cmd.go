@@ -110,6 +110,8 @@ func (c *DBWaitCommand) Run(globals *Globals) errors.E {
 	// We stop gracefully on ctrl-c and TERM signal.
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	// After the first signal we restore the default behavior, so that another signal terminates the program while it is stopping.
+	context.AfterFunc(ctx, stop)
 
 	ctx = globals.Logger.WithContext(ctx)
 
@@ -169,6 +171,8 @@ func (c *DBReindexCommand) Run(globals *Globals) errors.E {
 	// We stop gracefully on ctrl-c and TERM signal.
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	// After the first signal we restore the default behavior, so that another signal terminates the program while it is stopping.
+	context.AfterFunc(ctx, stop)
 
 	ctx = globals.Logger.WithContext(ctx)
 
@@ -336,6 +340,8 @@ func (c *DBRepairCommand) Run(globals *Globals) errors.E {
 	// We stop gracefully on ctrl-c and TERM signal.
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	// After the first signal we restore the default behavior, so that another signal terminates the program while it is stopping.
+	context.AfterFunc(ctx, stop)
 
 	ctx = globals.Logger.WithContext(ctx)
 
@@ -423,6 +429,8 @@ func (c *DBVacuumCommand) Run(globals *Globals) errors.E {
 	// We stop gracefully on ctrl-c and TERM signal.
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	// After the first signal we restore the default behavior, so that another signal terminates the program while it is stopping.
+	context.AfterFunc(ctx, stop)
 
 	ctx = globals.Logger.WithContext(ctx)
 
@@ -490,6 +498,8 @@ func (c *DBExportCommand) Run(globals *Globals) (returnErr errors.E) { //nolint:
 	// We stop gracefully on ctrl-c and TERM signal.
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	// After the first signal we restore the default behavior, so that another signal terminates the program while it is stopping.
+	context.AfterFunc(ctx, stop)
 
 	ctx = globals.Logger.WithContext(ctx)
 
@@ -603,6 +613,8 @@ func (c *DBWipeCommand) Run(globals *Globals) errors.E {
 	// We stop gracefully on ctrl-c and TERM signal.
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	// After the first signal we restore the default behavior, so that another signal terminates the program while it is stopping.
+	context.AfterFunc(ctx, stop)
 
 	ctx = globals.Logger.WithContext(ctx)
 

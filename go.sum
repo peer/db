@@ -252,8 +252,8 @@ github.com/xanzy/ssh-agent v0.3.3 h1:+/15pJfg/RsTxqYcX6fHqOXZwwMP+2VyYWJeWM2qQFM
 github.com/xanzy/ssh-agent v0.3.3/go.mod h1:6dzNDKs0J9rVPHPhaGCukekBHKqfl+L3KghI1Bc68Uw=
 github.com/xyproto/randomstring v1.0.5 h1:YtlWPoRdgMu3NZtP45drfy1GKoojuR7hmRcnhZqKjWU=
 github.com/xyproto/randomstring v1.0.5/go.mod h1:rgmS5DeNXLivK7YprL0pY+lTuhNQW3iGxZ18UQApw/E=
-gitlab.com/tozd/go/cli v0.8.1 h1:Xgqp5wwa7wWL6qg/zLGOC+4C3B5nIGG0L2nRPa+y+ss=
-gitlab.com/tozd/go/cli v0.8.1/go.mod h1:w69bWCz3aPLymbPxvzJvJQQDvXu6re79DXJov/dMs6c=
+gitlab.com/tozd/go/cli v0.9.0 h1:cYTM1lKlXv/fpzG819CE536dl2fDKG4zE6HK0T5sJ6o=
+gitlab.com/tozd/go/cli v0.9.0/go.mod h1:w69bWCz3aPLymbPxvzJvJQQDvXu6re79DXJov/dMs6c=
 gitlab.com/tozd/go/errors v0.12.0 h1:f00zYqjnZsv5ujWaKuIanh1yT/O9UlpNrwbNDdq9/LU=
 gitlab.com/tozd/go/errors v0.12.0/go.mod h1:9oQ31+x7iUOEVsrXLDR+iMD8794G5uqLp6eEnYtvD8M=
 gitlab.com/tozd/go/prosemirror v0.4.0 h1:XmXWwIVfICDAV3pBwhdMLPrwCN6/TYx3goMV8RCH6IU=
