@@ -5,7 +5,7 @@
 [![pipeline status](https://gitlab.com/peerdb/peerdb/badges/main/pipeline.svg?ignore_skipped=true)](https://gitlab.com/peerdb/peerdb/-/pipelines)
 [![coverage report](https://gitlab.com/peerdb/peerdb/badges/main/coverage.svg)](https://gitlab.com/peerdb/peerdb/-/graphs/main/charts)
 
-PeerDB a database software layer which supports different types of collaboration out of the box.
+PeerDB is a database software layer which supports different types of collaboration out of the box.
 Build collaborative applications like you would build traditional applications and leave it to
 PeerDB to take care of collaboration.
 Common user interface components are included.
@@ -683,7 +683,7 @@ fund established by [NLnet](https://nlnet.nl) with financial support from the Eu
 [Next Generation Internet](https://ngi.eu/) programme, under the aegis of DG Communications
 Networks, Content and Technology under grant agreement No 825322.
 
-The project gratefully acknowledge the [HPC RIVR consortium](https://www.hpc-rivr.si) and
+The project gratefully acknowledges the [HPC RIVR consortium](https://www.hpc-rivr.si) and
 [EuroHPC JU](https://eurohpc-ju.europa.eu) for funding this project by providing computing
 resources of the HPC system Vega at the
 [Institute of Information Science](https://www.izum.si).

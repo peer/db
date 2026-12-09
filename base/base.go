@@ -187,7 +187,7 @@ type B struct {
 
 	// FilePostHooks are called after fetching the file from the store. PeerDB seeds the list with
 	// the default permission-enforcing hook before the site customizer runs, so a customizer
-	// appending its own hooks keeps the enforcement. Teplacing it means assigning the list anew.
+	// appending its own hooks keeps the enforcement. Replacing it means assigning the list anew.
 	// The file is an open handle on the contents. A hook that drops or replaces it (returns a different
 	// handle or a non-nil error) is responsible for closing the handle it received. Besides the fetched
 	// file they receive the version of the file's latest version, read raw: for a read of the latest

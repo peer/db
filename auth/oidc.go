@@ -31,7 +31,7 @@ var signInScopes = []string{ //nolint:gochecknoglobals
 	"role.*",
 }
 
-// OIDCAuthenticator authenticates the user against an ODIC-compliant issue
+// OIDCAuthenticator authenticates the user against an ODIC-compliant issuer
 // and validates its tokens.
 type OIDCAuthenticator struct {
 	baseAuthenticator
