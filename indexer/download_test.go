@@ -46,11 +46,55 @@ func download(t *testing.T, cacheDir, url string) string {
 	data, err := io.ReadAll(reader)
 	require.NoError(t, err)
 
-	// Close can return context.Canceled when it is called after all content has been read, but before
-	// the download goroutine has observed the end of the response body.
-	_ = reader.Close()
+	require.NoError(t, reader.Close())
 
 	return string(data)
+}
+
+func TestCachedDownloadCloseBeforeEndOfResponse(t *testing.T) {
+	t.Parallel()
+
+	ts := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		assert.Equal(t, 2, r.ProtoMajor)
+		w.Header().Set("Content-Length", strconv.Itoa(len(downloadBody)))
+		_, _ = w.Write([]byte(downloadBody))
+		assert.NoError(t, http.NewResponseController(w).Flush())
+		// With HTTP/2, the response ends only when the handler returns.
+		<-r.Context().Done()
+	}))
+	ts.EnableHTTP2 = true
+	ts.StartTLS()
+	t.Cleanup(ts.Close)
+
+	logger := zerolog.New(zerolog.NewTestWriter(t))
+
+	reader, _, errE := indexer.CachedDownload(t.Context(), ts.Client(), logger, t.TempDir(), ts.URL+"/file", nil)
+	require.NoError(t, errE, "% -+#.1v", errE)
+
+	data, err := io.ReadAll(reader)
+	require.NoError(t, err)
+	assert.Equal(t, downloadBody, string(data))
+
+	assert.NoError(t, reader.Close())
+}
+
+// A file named "http:" in the working directory makes os.Stat of an HTTP URL fail with ENOTDIR instead of ENOENT.
+func TestCachedDownloadURLWithStatError(t *testing.T) {
+	t.Chdir(t.TempDir())
+	require.NoError(t, os.WriteFile("http:", nil, 0o600))
+
+	ts, requests := newDownloadServer(t)
+
+	assert.Equal(t, downloadBody, download(t, t.TempDir(), ts.URL+"/file"))
+	assert.Equal(t, int32(1), requests.Load())
+}
+
+func TestRemoveCachedDownloadNeitherLocalFileNorURL(t *testing.T) {
+	t.Parallel()
+
+	errE := indexer.RemoveCachedDownload(t.TempDir(), filepath.Join(t.TempDir(), "missing"))
+	assert.EqualError(t, errE, "neither a local file nor a URL")
+	assert.ErrorIs(t, errE, os.ErrNotExist)
 }
 
 func TestRemoveCachedDownload(t *testing.T) {

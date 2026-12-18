@@ -204,7 +204,10 @@ func (r *downloadingReader) Start(ctx context.Context, httpClient *http.Client, 
 		var errE errors.E
 		buf := make([]byte, 32*1024) //nolint:mnd
 
-		for {
+		// We do not wait for the end of the response body once all r.size bytes are written. The reader returns
+		// all content at that point and can be closed before the end arrives (with HTTP/2, the end of the response
+		// can arrive separately from the content), which cancels ctx.
+		for written != r.size {
 			if ctx.Err() != nil {
 				errE = errors.WithStack(ctx.Err())
 				break
@@ -256,14 +259,15 @@ func (r *downloadingReader) Start(ctx context.Context, httpClient *http.Client, 
 	return r.size, nil
 }
 
-// cachePath returns the path of the file in cacheDir under which the download from u is cached.
+// cachePath returns the path of the file in cacheDir under which the download from URL u is cached.
 // When u is a path to an existing local file, it returns u itself and local set to true.
+// It returns an error when u is neither a path to an existing local file nor an absolute URL.
 func cachePath(cacheDir, u string) (string, bool, errors.E) {
 	if cacheDir == "" {
 		return "", false, errors.New("cache directory not provided")
 	}
-	_, err := os.Stat(u)
-	if !errors.Is(err, fs.ErrNotExist) {
+	_, statErr := os.Stat(u)
+	if statErr == nil {
 		return u, true, nil
 	}
 	parsedURL, err := url.Parse(u)
@@ -272,12 +276,18 @@ func cachePath(cacheDir, u string) (string, bool, errors.E) {
 		errors.Details(errE)["url"] = u
 		return "", false, errE
 	}
+	if parsedURL.Scheme == "" || parsedURL.Host == "" {
+		errE := errors.Wrap(statErr, "neither a local file nor a URL")
+		errors.Details(errE)["url"] = u
+		return "", false, errE
+	}
 	p := path.Join(parsedURL.Host, parsedURL.Path, parsedURL.RawQuery)
 	return filepath.Join(cacheDir, x.SafeFilename(p)), false, nil
 }
 
 // CachedDownload downloads the file from the URL to the cache directory and returns a reader for
-// the cached file.
+// the cached file. When url is a path to an existing local file, it returns a reader for that file.
+// It returns an error when url is neither a path to an existing local file nor an absolute URL.
 //
 // The returned reader can be read from while download is in progress and the file is being written.
 //
@@ -296,7 +306,7 @@ func CachedDownload(ctx context.Context, httpClient *http.Client, logger zerolog
 	cachedWriteFile, err := os.OpenFile(cachedPath, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644) //nolint:mnd,gosec
 	if err != nil {
 		if errors.Is(err, fs.ErrExist) {
-			// The simple code path: the cached file already exist.
+			// The simple code path: the cached file already exists.
 			// We open it for reading and return it. We do not attempt to resume downloading
 			// because we assume that the file has already been fully downloaded. We are using
 			// x.NewRetryableResponse to make sure that downloading is transparently retried and we
