@@ -256,23 +256,24 @@ func (r *downloadingReader) Start(ctx context.Context, httpClient *http.Client, 
 	return r.size, nil
 }
 
-func getPathAndURL(cacheDir, u string) (string, string, errors.E) {
+// cachePath returns the path of the file in cacheDir under which the download from u is cached.
+// When u is a path to an existing local file, it returns u itself and local set to true.
+func cachePath(cacheDir, u string) (string, bool, errors.E) {
 	if cacheDir == "" {
-		return "", "", errors.New("cache directory not provided")
+		return "", false, errors.New("cache directory not provided")
 	}
 	_, err := os.Stat(u)
-	if errors.Is(err, fs.ErrNotExist) {
-		_ = os.MkdirAll(cacheDir, 0o755) //nolint:mnd,gosec
-		parsedURL, err := url.Parse(u)
-		if err != nil {
-			errE := errors.WithStack(err)
-			errors.Details(errE)["url"] = u
-			return "", "", errE
-		}
-		p := path.Join(parsedURL.Host, parsedURL.Path, parsedURL.RawQuery)
-		return filepath.Join(cacheDir, x.SafeFilename(p)), u, nil
+	if !errors.Is(err, fs.ErrNotExist) {
+		return u, true, nil
 	}
-	return u, u, nil
+	parsedURL, err := url.Parse(u)
+	if err != nil {
+		errE := errors.WithStack(err)
+		errors.Details(errE)["url"] = u
+		return "", false, errE
+	}
+	p := path.Join(parsedURL.Host, parsedURL.Path, parsedURL.RawQuery)
+	return filepath.Join(cacheDir, x.SafeFilename(p)), false, nil
 }
 
 // CachedDownload downloads the file from the URL to the cache directory and returns a reader for
@@ -283,9 +284,12 @@ func getPathAndURL(cacheDir, u string) (string, string, errors.E) {
 // It should be used only once at a time for a given URL, otherwise the file might be incomplete.
 func CachedDownload(ctx context.Context, httpClient *http.Client, logger zerolog.Logger, cacheDir, url string, header http.Header) (io.ReadCloser, int64, errors.E) {
 	// If url points to a local file, cachedPath is set to url.
-	cachedPath, url, errE := getPathAndURL(cacheDir, url)
+	cachedPath, local, errE := cachePath(cacheDir, url)
 	if errE != nil {
 		return nil, 0, errE
+	}
+	if !local {
+		_ = os.MkdirAll(cacheDir, 0o755) //nolint:mnd,gosec
 	}
 
 	// Then try to create the cached file.
@@ -351,4 +355,29 @@ func CachedDownload(ctx context.Context, httpClient *http.Client, logger zerolog
 	}
 
 	return reader, size, nil
+}
+
+// RemoveCachedDownload removes the file CachedDownload cached for the URL, so that the next CachedDownload
+// for the URL downloads it again. Use it when the cached content is invalid.
+//
+// It does nothing when there is no cached file for the URL, or when url is a path to an existing local file,
+// which CachedDownload reads directly. All readers CachedDownload returned for the URL must be closed before
+// calling it.
+func RemoveCachedDownload(cacheDir, url string) errors.E {
+	cachedPath, local, errE := cachePath(cacheDir, url)
+	if errE != nil {
+		return errE
+	}
+	if local {
+		return nil
+	}
+
+	err := os.Remove(cachedPath)
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		errE := errors.WithStack(err)
+		errors.Details(errE)["path"] = cachedPath
+		return errE
+	}
+
+	return nil
 }
